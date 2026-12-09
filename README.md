@@ -1,0 +1,56 @@
+# InSkill Python
+
+Site francophone gratuit de cours et de tutoriels Python pour inskillpython.com.
+
+## Stack
+
+Astro génère les pages en HTML statique. TypeScript vérifie les composants et les métadonnées. Les leçons sont des fichiers Markdown dans `src/content/lessons`. Les polices sont hébergées avec le site. Les exemples utilisent Python 3 et sa bibliothèque standard.
+
+## Développement
+
+Utiliser Node 24, puis lancer les commandes suivantes depuis ce dossier.
+
+```shell
+npm ci
+npm run dev
+```
+
+## Vérification et construction
+
+```shell
+npm run check
+python scripts/check-examples.py
+npm run build
+npm run check:seo
+```
+
+Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 principal, les URL canoniques, les liens internes, les ancres, le JSON-LD et le sitemap. Le contrôle Python exécute chaque bloc de code dans un dossier temporaire, avec une limite de durée. Le CSV fourni est disponible pour les exemples qui lisent un fichier.
+
+## Publication
+
+La branche de production est `main`. GitHub Actions vérifie le code, les exemples et le HTML généré avant de déclencher la publication Vercel. Une demande de fusion exécute les mêmes vérifications.
+
+Le déclencheur de déploiement Vercel de la branche `main` est enregistré dans le secret GitHub `VERCEL_DEPLOY_HOOK`. Son URL est confidentielle. Vercel reconstruit la branche, avec le fichier de verrouillage des dépendances et les mêmes contrôles de qualité. Le déclencheur de branche publie sa tête courante, les contrôles de construction Vercel restent donc obligatoires. Le déploiement natif sur les push est désactivé pour éviter de publier avant les contrôles GitHub Actions.
+
+Les aperçus Vercel doivent conserver l’en-tête `X-Robots-Tag: noindex`. Le domaine de production doit répondre en HTTPS, avec une redirection permanente du domaine `www` vers le domaine principal.
+
+## Contenu et référencement
+
+Chaque nouvelle leçon définit son titre, sa description, sa catégorie, son ordre, son temps de lecture et sa date de mise à jour. Les exemples doivent être autonomes. Les liens `related` utilisent les identifiants des fichiers Markdown. La date change lorsque le contenu a réellement été modifié.
+
+Les premières recherches ciblées correspondent à des besoins précis, notamment l’installation de Python, les boucles for, la lecture d’un CSV avec un point-virgule, les erreurs d’indentation et les classes avec `self` et `__init__`. Les volumes de recherche et les positions attendues restent à mesurer.
+
+Après raccordement du domaine, vérifier sa propriété dans Google Search Console et envoyer `https://inskillpython.com/sitemap-index.xml`. Inspecter l’accueil et les premières leçons. Suivre les clics, les impressions, les requêtes hors marque et les pages indexées. Comparer les périodes lorsque les données sont suffisantes. Les objectifs de performance terrain au 75e percentile sont LCP ≤ 2,5 s, INP ≤ 200 ms et CLS ≤ 0,1. Un test local ne mesure pas ces résultats terrain.
+
+La progression suivante peut couvrir les modules, les environnements virtuels, les exceptions, NumPy, pandas et la visualisation. Publier chaque page lorsqu’elle contient une explication originale, un exemple vérifié et un exercice utile.
+
+## Références éditoriales
+
+La documentation Python est liée au bas des leçons concernées. Le cours sur les classes fourni dans la conversation a servi à situer les thèmes de programmation objet. Le tutoriel du site possède ses propres explications et exemples. Le notebook partagé sur les boucles a permis de compléter la couverture des dictionnaires, de `break` et de `continue`. Les autres dossiers partagés ont été repérés par leur thème.
+
+- [Documentation Python en français](https://docs.python.org/fr/3/)
+- [Classes, cours de Vincent Archambault](https://archambaultv.github.io/programmation-python/docs/category/classes)
+- [Guide SEO Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=fr)
+- [Documentation des déclencheurs Vercel](https://vercel.com/docs/deploy-hooks)
+
+Le lancement a été préparé avec un public francophone débutant comme hypothèse. Les classements Google dépendent aussi de la pertinence des contenus, de la concurrence et de la réputation acquise par le site.

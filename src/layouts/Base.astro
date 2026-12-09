@@ -1,0 +1,69 @@
+---
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+}
+const { title, description, noindex = false, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const active = Astro.url.pathname.split('/')[1];
+const navigation = [['cours', 'Apprendre'], ['tutoriels', 'Tutoriels'], ['exercices', 'Exercices']];
+const graph = [
+  { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: Astro.site?.href, name: 'InSkill Python', inLanguage: 'fr' },
+  { '@type': 'Organization', '@id': `${Astro.site}#organization`, name: 'InSkill Python', url: Astro.site?.href },
+  ...(schema ? [schema] : []),
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#f6f7f0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content={schema?.['@type'] === 'Article' ? 'article' : 'website'} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="InSkill Python" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="InSkill Python — Apprenez Python, une ligne à la fois." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/" aria-label="InSkill Python, accueil"><span class="logo-mark" aria-hidden="true">&gt;_</span><span>inskill<span class="logo-python">python</span><span class="logo-dot">.</span></span></a>
+        <nav aria-label="Navigation principale" class="desktop-nav">
+          {navigation.map(([path, label]) => <a href={`/${path}/`} aria-current={active === path ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <a class="button button-small header-cta" href="/cours/installer-python/">Je commence <span aria-hidden="true">↗</span></a>
+        <details class="mobile-menu">
+          <summary>Menu <span aria-hidden="true">+</span></summary>
+          <nav aria-label="Navigation mobile">{navigation.map(([path, label]) => <a href={`/${path}/`}>{label}</a>)}</nav>
+        </details>
+      </div>
+    </header>
+    <main id="contenu"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div><a class="logo" href="/">inskill<span class="logo-python">python</span><span class="logo-dot">.</span></a><p>Comprendre. Essayer. Construire.</p></div>
+        <nav aria-label="Navigation de pied de page"><a href="/cours/">Apprendre Python</a><a href="/tutoriels/">Tutoriels</a><a href="/exercices/">Exercices</a><a href="/a-propos/">À propos</a></nav>
+      </div>
+      <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} InSkill Python</span><span>Des ressources en français, accessibles à tous.</span><a href="https://github.com/hrhouma2/inskillpython">Code source ↗</a></div>
+    </footer>
+  </body>
+</html>

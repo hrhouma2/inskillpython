@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LessonCard from '../../components/LessonCard.astro';
+import { lessonUrl, sections } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getCollection('lessons')).map((lesson) => ({ params: { section: lesson.data.category, slug: lesson.id }, props: { lesson } }));
+}
+const { lesson } = Astro.props;
+const { Content, headings } = await render(lesson);
+const allLessons = await getCollection('lessons');
+const related = lesson.data.related.map((id) => allLessons.find((item) => item.id === id)).filter((item) => item !== undefined);
+const section = sections[lesson.data.category];
+const date = new Intl.DateTimeFormat('fr', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(lesson.data.updated);
+const canonical = new URL(lessonUrl(lesson), Astro.site).href;
+const schema = {
+  '@type': 'Article',
+  headline: lesson.data.title,
+  description: lesson.data.description,
+  inLanguage: 'fr',
+  datePublished: lesson.data.updated.toISOString(),
+  dateModified: lesson.data.updated.toISOString(),
+  mainEntityOfPage: canonical,
+  image: new URL('/og.png', Astro.site).href,
+  author: { '@type': 'Organization', name: 'InSkill Python', url: new URL('/a-propos/', Astro.site).href },
+  publisher: { '@id': `${Astro.site}#organization` },
+};
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Accueil', item: Astro.site?.href },
+  { '@type': 'ListItem', position: 2, name: section.name, item: new URL(`/${lesson.data.category}/`, Astro.site).href },
+  { '@type': 'ListItem', position: 3, name: lesson.data.title, item: canonical },
+] };
+---
+<Base title={`${lesson.data.title} | InSkill Python`} description={lesson.data.description} schema={schema}>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb).replace(/</g, '\u003c')} />
+  <div class="container article-container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href={`/${lesson.data.category}/`}>{section.name}</a><span aria-hidden="true">/</span><span>{lesson.data.label}</span></nav>
+    <header class="article-header"><p class="eyebrow">{lesson.data.label.toUpperCase()} <span>· {lesson.data.minutes} MIN DE LECTURE</span></p><h1>{lesson.data.title}</h1><p class="lead">{lesson.data.description}</p><p class="article-byline">Par <a href="/a-propos/">InSkill Python</a><span aria-hidden="true">·</span>Mis à jour le <time datetime={lesson.data.updated.toISOString()}>{date}</time></p></header>
+    <div class="article-grid"><article class="prose"><Content /><p id="copy-status" class="sr-only" role="status"></p></article><aside class="toc"><p class="eyebrow">DANS CETTE LEÇON</p><nav aria-label="Sommaire de la leçon">{headings.filter((heading) => heading.depth === 2).map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav><div class="toc-note"><span aria-hidden="true">&gt;_</span><p>Ouvrez un fichier .py<br />et essayez chaque exemple.</p></div></aside></div>
+  </div>
+  {related.length > 0 && <section class="section container"><div class="section-heading"><h2>La prochaine ligne.</h2></div><div class="card-grid two-columns">{related.map((item) => <LessonCard lesson={item} />)}</div></section>}
+</Base>
+<script>
+  document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
+    const button = document.createElement('button');
+    button.className = 'copy-button';
+    button.textContent = 'Copier';
+    button.setAttribute('aria-label', 'Copier cet exemple de code');
+    button.addEventListener('click', async () => {
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? '');
+        button.textContent = 'Copié !';
+        if (status) status.textContent = 'Code copié dans le presse-papiers.';
+      } catch {
+        if (status) status.textContent = 'Sélectionnez le code pour le copier manuellement.';
+      }
+      setTimeout(() => { button.textContent = 'Copier'; }, 2000);
+    });
+    pre.append(button);
+  });
+</script>
