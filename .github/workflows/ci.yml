@@ -31,8 +31,8 @@ jobs:
           python-version: '3.13'
       - run: npm ci
       - run: npm run check
-      - run: python scripts/check-examples.py
       - run: npm run build
+      - run: python scripts/check-examples.py --archives
       - run: npm run check:seo
         env:
           ASTRO_TELEMETRY_DISABLED: '1'

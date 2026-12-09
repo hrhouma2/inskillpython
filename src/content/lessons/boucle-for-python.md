@@ -5,6 +5,7 @@ category: exercices
 label: Exercices · Boucle for
 minutes: 15
 order: 9
+published: 2026-12-09
 updated: 2026-12-09
 related: [boucles-python, lire-csv-point-virgule-python]
 ---

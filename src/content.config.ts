@@ -11,8 +11,14 @@ const lessons = defineCollection({
     label: z.string(),
     minutes: z.number().positive(),
     order: z.number(),
+    locale: z.enum(['fr', 'ar']).default('fr'),
+    translationKey: z.string().optional(),
+    published: z.coerce.date().optional(),
     updated: z.coerce.date(),
     related: z.array(z.string()).default([]),
+  }).refine((lesson) => !lesson.published || lesson.published <= lesson.updated, {
+    message: 'La mise à jour doit suivre la publication.',
+    path: ['updated'],
   }),
 });
 

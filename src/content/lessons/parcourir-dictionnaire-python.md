@@ -5,6 +5,7 @@ category: tutoriels
 label: Tutoriel · Dictionnaires
 minutes: 7
 order: 11
+published: 2026-12-09
 updated: 2026-12-09
 related: [boucles-python, boucle-for-python]
 ---

@@ -5,6 +5,7 @@ category: cours
 label: Leçon 05 · Listes
 minutes: 7
 order: 5
+published: 2026-12-09
 updated: 2026-12-09
 related: [fonctions-python, boucle-for-python]
 ---

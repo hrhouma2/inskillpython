@@ -5,6 +5,7 @@ category: cours
 label: Leçon 04 · Boucles
 minutes: 8
 order: 4
+published: 2026-12-09
 updated: 2026-12-09
 related: [boucle-for-python, listes-python]
 ---

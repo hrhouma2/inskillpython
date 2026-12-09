@@ -5,6 +5,7 @@ category: tutoriels
 label: Tutoriel · Fichiers CSV
 minutes: 9
 order: 7
+published: 2026-12-09
 updated: 2026-12-09
 related: [boucle-for-python, fonctions-python]
 ---

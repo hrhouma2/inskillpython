@@ -5,6 +5,7 @@ category: cours
 label: Leçon 07 · Tuples
 minutes: 9
 order: 7
+published: 2026-12-09
 updated: 2026-12-09
 related: [listes-python, python-reference-complete]
 ---
@@ -98,6 +99,8 @@ assert final == (2, 4, 6)
 Cette conversion réalise une copie superficielle de la structure. Si un élément est lui-même modifiable, les références à cet élément peuvent rester partagées.
 
 ## Pour pratiquer
+
+Si vous hésitez entre deux représentations, la [comparaison entre liste et tuple](/tutoriels/liste-ou-tuple-python/) montre les opérations adaptées à chaque besoin.
 
 Écrivez une fonction qui reçoit deux points `(x, y)` et renvoie le déplacement `(dx, dy)`. Avec `(1, 4)` et `(5, 9)`, le résultat doit être `(4, 5)`. Testez aussi deux points identiques.
 

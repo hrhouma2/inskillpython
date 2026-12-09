@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import { Code } from 'astro:components';
+import Base from '../layouts/Base.astro';
+import LessonCard from '../components/LessonCard.astro';
+import { localPath, ui, type Locale } from '../lib/i18n';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const text = ui[locale].homePage;
+const lessons = (await getCollection('lessons')).filter((lesson) => lesson.data.locale === locale).sort((a, b) => a.data.order - b.data.order);
+const courses = lessons.filter((lesson) => lesson.data.category === 'cours' && lesson.data.order <= 6);
+const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels');
+---
+<Base locale={locale} title={text.title} description={text.description}>
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> {text.eyebrow}</p>
+      <h1>{text.heading[0]}<br />{text.heading[1]}<br /><span class="highlight">{text.heading[2]}</span></h1>
+      <p class="hero-description">{text.intro}</p>
+      <div class="hero-actions"><a class="button" href={localPath('/cours/installer-python/', locale)}>{text.begin} <span aria-hidden="true">↗</span></a><a class="text-link" href={localPath('/cours/', locale)}>{text.browse} <span aria-hidden="true">→</span></a></div>
+      <p class="hero-note"><span aria-hidden="true">✓</span> {text.free} <span aria-hidden="true">·</span> {text.noAccount} <span aria-hidden="true">·</span> {text.pace}</p>
+    </div>
+    <div class="hero-visual">
+      <div class="editor" dir="ltr">
+        <div class="editor-top"><span><span class="editor-dot" aria-hidden="true"></span> {locale === 'ar' ? 'hello.py' : 'bonjour.py'}</span><span>Python 3</span></div>
+        <div class="editor-code"><Code code={text.example} lang="python" theme="github-dark-high-contrast" /></div>
+        <div class="editor-output" dir={locale === 'ar' ? 'rtl' : 'ltr'}><div class="output-label"><span class="status-dot" aria-hidden="true"></span> {text.result}</div><samp>{text.output[0]}<br />{text.output[1]}</samp></div>
+        <div class="editor-bottom" dir={locale === 'ar' ? 'rtl' : 'ltr'}><span>{text.editorNote}</span><span aria-hidden="true">↵</span></div>
+      </div>
+      <div class="visual-caption"><span class="caption-line" aria-hidden="true"></span><span>{text.editorCaption}</span></div>
+    </div>
+  </section>
+  <div class="principles"><div class="container principles-inner">{text.principles.map((principle) => <span>{principle}</span>)}</div></div>
+  <section class="container reference-banner"><div><p class="eyebrow">{text.guideEyebrow}</p><h2>{text.guideTitle}</h2><p>{text.guideIntro}</p></div><a class="button" href={localPath('/guides/python-reference-complete/', locale)}>{text.guideAction} <span aria-hidden="true">↗</span></a></section>
+  <section class="section container" aria-labelledby="cours-title">
+    <div class="section-heading"><div><p class="eyebrow">{text.courseEyebrow}</p><h2 id="cours-title">{text.courseTitle[0]}<br />{text.courseTitle[1]}</h2></div><p>{text.courseIntro}</p></div>
+    <div class="card-grid">{courses.map((lesson) => <LessonCard lesson={lesson} />)}</div>
+  </section>
+  <section class="practice-band"><div class="container practice-inner"><div><p class="eyebrow">{text.practiceEyebrow}</p><h2>{text.practiceTitle[0]}<br />{text.practiceTitle[1]}</h2><p>{text.practiceIntro}</p><a class="button button-lime" href={localPath('/exercices/boucle-for-python/', locale)}>{text.practiceAction} <span aria-hidden="true">↗</span></a></div><div class="practice-preview"><p class="mono muted">{text.challenge}</p><p class="challenge-text">{text.challengeTitle[0]}<br />{text.challengeTitle[1]}</p><code dir="ltr">ventes = [12, 8, 15, 5]</code><div class="challenge-answer"><span>{text.challengeAnswer}</span><span aria-hidden="true">→</span></div></div></div></section>
+  <section class="section container" aria-labelledby="tutoriels-title"><div class="section-heading"><div><p class="eyebrow">{text.tutorialsEyebrow}</p><h2 id="tutoriels-title">{text.tutorialsTitle}</h2></div><a class="text-link" href={localPath('/tutoriels/', locale)}>{text.allTutorials} <span aria-hidden="true">↗</span></a></div><div class="card-grid two-columns">{tutorials.map((lesson) => <LessonCard lesson={lesson} />)}</div></section>
+  <section class="start-banner container"><div><p class="eyebrow">{text.finalEyebrow}</p><h2>{text.finalTitle}</h2></div><a class="button" href={localPath('/cours/installer-python/', locale)}>{text.install} <span aria-hidden="true">↗</span></a></section>
+</Base>

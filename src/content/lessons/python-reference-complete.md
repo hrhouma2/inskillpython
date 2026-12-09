@@ -5,6 +5,7 @@ category: guides
 label: Guide · Référence Python 3
 minutes: 65
 order: 20
+published: 2026-12-09
 updated: 2026-12-09
 related: [tuples-python, motifs-python]
 ---
@@ -619,6 +620,8 @@ assert gestionnaire is not None
 Une application longue peut traiter `KeyboardInterrupt` à son point d’entrée pour terminer son travail proprement. Les gestionnaires de signaux Python s’exécutent dans le thread principal. Une modification avec `signal.signal` doit respecter les contraintes du système et de l’application. La [documentation de signal](https://docs.python.org/3/library/signal.html) précise les limites, notamment sous Windows.
 
 ## Mini-projet pour relier les notions
+
+Le [mini-projet d’analyse de notes et d’export JSON](/tutoriels/mini-projet-notes-json-python/) propose un programme complet, téléchargeable et vérifié, pour mettre ces notions en pratique.
 
 Créez un petit suivi de notes. Une liste contiendra plusieurs dictionnaires, chaque dictionnaire représentant un prénom et une note. Une fonction validera une note entre `0` et `20`. Une autre calculera la moyenne. Le programme affichera les personnes ayant atteint `10`, puis sauvegardera les résultats en JSON.
 

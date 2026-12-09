@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LessonCard from './LessonCard.astro';
+import { sections, sectionsFor } from '../lib/content';
+import { localPath, ui, type Locale } from '../lib/i18n';
+interface Props { section: keyof typeof sections; locale: Locale; }
+const { section, locale } = Astro.props;
+const data = sectionsFor(locale)[section];
+const text = ui[locale];
+const lessons = (await getCollection('lessons')).filter((lesson) => lesson.data.category === section && lesson.data.locale === locale).sort((a, b) => a.data.order - b.data.order);
+---
+<Base locale={locale} title={`${data.name} ${text.categorySuffix} | InSkill Python`} description={data.description}>
+  <section class="container category-hero"><nav class="breadcrumbs" aria-label={text.breadcrumbs}><a href={localPath('/', locale)}>{text.home}</a><span aria-hidden="true">/</span><span>{data.name}</span></nav><p class="eyebrow">{data.name.toUpperCase()}</p><h1>{data.title}</h1><p class="lead">{data.intro}</p></section>
+  <section class="container category-list" aria-label={data.name}><div class:list={['card-grid', { 'two-columns': section !== 'cours' }]}>{lessons.map((lesson) => <LessonCard lesson={lesson} />)}</div></section>
+</Base>

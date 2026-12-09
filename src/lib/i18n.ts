@@ -1,0 +1,68 @@
+export type Locale = 'fr' | 'ar';
+
+export function localPath(path: string, locale: Locale) {
+  return locale === 'ar' ? `/ar${path}` : path;
+}
+
+export const ui = {
+  fr: {
+    skip: 'Aller au contenu', home: 'Accueil', logoHome: 'inskillpython, accueil',
+    navigation: 'Navigation principale', mobileNavigation: 'Navigation mobile', footerNavigation: 'Navigation de pied de page',
+    learn: 'Apprendre', reference: 'Fiche Python', tutorials: 'Tutoriels', exercises: 'Exercices',
+    start: 'Je commence', menu: 'Menu', about: 'À propos', learnPython: 'Apprendre Python',
+    footerMotto: 'Comprendre. Essayer. Construire.', footerNote: 'Des ressources en français, accessibles à tous.', source: 'Code source',
+    breadcrumbs: 'Fil d’Ariane', by: 'Par', updated: 'Mis à jour le', reading: 'MIN DE LECTURE', minutes: 'min',
+    practice: 'Passer à la pratique', openLesson: 'Ouvrir la leçon', next: 'La prochaine ligne.',
+    toc: 'DANS CETTE LEÇON', tocLabel: 'Sommaire de la leçon', tryFile: 'Ouvrez un fichier .py', tryExample: 'et essayez chaque exemple.',
+    oneExample: 'exemple vérifié', manyExamples: 'exemples vérifiés', standardLibrary: 'Bibliothèque standard', download: 'Télécharger le code',
+    copy: 'Copier', copied: 'Copié !', copyLabel: 'Copier cet exemple de code', copiedStatus: 'Code copié dans le presse-papiers.', copyError: 'Sélectionnez le code pour le copier manuellement.',
+    categorySuffix: 'gratuits en français',
+    errorTitle: 'Page introuvable | InSkill Python', errorDescription: 'Cette page est introuvable. Retrouvez les cours et exercices Python gratuits depuis le parcours débutant.',
+    errorEyebrow: 'ERREUR 404', errorHeading: ['Cette ligne', 'reste à écrire.'], errorText: 'La page demandée est introuvable. Retrouvez votre chemin dans le parcours Python.', errorAction: 'Voir les cours',
+    homePage: {
+      title: 'Apprendre Python gratuitement en français | InSkill Python', description: 'Apprenez Python avec des cours gratuits en français, des tutoriels concrets et des exercices corrigés. Commencez à coder, une ligne à la fois.',
+      eyebrow: 'APPRENDRE PYTHON EN FRANÇAIS', heading: ['Python.', 'Une ligne', 'à la fois.'],
+      intro: 'Vos premières variables. Votre première boucle. Votre premier « ça marche ! ». Avancez avec des explications claires et du code à essayer.',
+      begin: 'Commencer à apprendre', browse: 'Explorer les cours', free: 'Gratuit', noAccount: 'Sans inscription', pace: 'À votre rythme',
+      result: 'RÉSULTAT', editorNote: '5 lignes. Et déjà une idée de plus.', editorCaption: 'Lisez le code. Essayez. Changez une ligne.',
+      output: ["J'apprends Python !", "J'apprends encore Python !"],
+      example: '# Votre première boucle Python\nlangages = ["Python", "encore Python"]\n\nfor langage in langages:\n    print(f"J\'apprends {langage} !")',
+      principles: ['Comprendre les bases', 'Pratiquer avec des exemples', 'Construire votre autonomie'],
+      guideEyebrow: 'LA GRANDE FICHE PYTHON 3', guideTitle: 'Toutes les bases, au même endroit.', guideIntro: 'Syntaxe, collections, fonctions, modules et outils du quotidien. Un sommaire pour retrouver chaque notion.', guideAction: 'Ouvrir la fiche',
+      courseEyebrow: 'LE PARCOURS DÉBUTANT', courseTitle: ['Des bases solides.', 'La suite vous appartient.'], courseIntro: 'Vous partez de zéro ? Suivez ces leçons dans l’ordre et faites tourner chaque exemple sur votre ordinateur.',
+      practiceEyebrow: 'À VOUS DE JOUER', practiceTitle: ['Une boucle.', 'Trois petits défis.'], practiceIntro: 'Parcourez une liste, faites un calcul, lisez un fichier. Un indice et un corrigé vous accompagnent à chaque étape.', practiceAction: 'Essayer les exercices', challenge: 'LE DÉFI', challengeTitle: ['Quel est le total', 'de ces ventes ?'], challengeAnswer: 'À vous de trouver',
+      tutorialsEyebrow: 'LE CODE AU QUOTIDIEN', tutorialsTitle: 'Débloquez votre prochaine ligne.', allTutorials: 'Tous les tutoriels',
+      finalEyebrow: 'LE PLUS DUR, C’EST LA PREMIÈRE LIGNE.', finalTitle: 'On l’écrit ensemble ?', install: 'Installer Python',
+    },
+  },
+  ar: {
+    skip: 'انتقل إلى المحتوى', home: 'الرئيسية', logoHome: 'inskillpython، الصفحة الرئيسية',
+    navigation: 'التنقل الرئيسي', mobileNavigation: 'قائمة الهاتف', footerNavigation: 'روابط أسفل الصفحة',
+    learn: 'تعلّم', reference: 'مرجع بايثون', tutorials: 'تطبيقات عملية', exercises: 'تمارين',
+    start: 'ابدأ الآن', menu: 'القائمة', about: 'عن الموقع', learnPython: 'تعلّم بايثون',
+    footerMotto: 'افهم. جرّب. أنجز.', footerNote: 'موارد عربية مجانية ومتاحة للجميع.', source: 'الشيفرة المصدرية',
+    breadcrumbs: 'مسار الصفحة', by: 'إعداد', updated: 'آخر تحديث', reading: 'دقيقة للقراءة', minutes: 'دقيقة',
+    practice: 'ابدأ التمرين', openLesson: 'افتح الدرس', next: 'خطوتك التالية.',
+    toc: 'في هذا الدرس', tocLabel: 'محتويات الدرس', tryFile: 'افتح ملفًا بامتداد .py', tryExample: 'وجرّب كل مثال بنفسك.',
+    oneExample: 'مثال تم التحقق منه', manyExamples: 'أمثلة تم التحقق منها', standardLibrary: 'المكتبة القياسية', download: 'نزّل ملفات الأمثلة',
+    copy: 'نسخ', copied: 'تم النسخ', copyLabel: 'انسخ هذا المثال البرمجي', copiedStatus: 'تم نسخ الشيفرة إلى الحافظة.', copyError: 'حدّد الشيفرة لنسخها يدويًا.',
+    categorySuffix: 'مجانًا بالعربية',
+    errorTitle: 'الصفحة غير موجودة | InSkill Python', errorDescription: 'تعذّر العثور على هذه الصفحة. استكشف دروس بايثون المجانية والتمارين المحلولة من المسار التمهيدي.',
+    errorEyebrow: 'خطأ 404', errorHeading: ['صفحة جديدة', 'تنتظر أن تُكتب.'], errorText: 'تعذّر العثور على الصفحة المطلوبة. تابع رحلتك من دروس بايثون.', errorAction: 'استعرض الدروس',
+    homePage: {
+      title: 'تعلّم بايثون مجانًا بالعربية | InSkill Python', description: 'تعلّم Python بالعربية من الصفر مع دروس مجانية وأمثلة قابلة للتشغيل وتمارين محلولة. تقدّم خطوة بخطوة إلى أول برنامج لك.',
+      eyebrow: 'تعلّم بايثون بالعربية', heading: ['بايثون.', 'سطرًا', 'بعد سطر.'],
+      intro: 'أول متغيّر. أول حلقة. وأول لحظة ينجح فيها برنامجك. تقدّم مع شرح واضح وأمثلة تستطيع تجربتها بنفسك.',
+      begin: 'ابدأ التعلّم', browse: 'استكشف الدروس', free: 'مجانًا', noAccount: 'دون تسجيل', pace: 'بالسرعة التي تناسبك',
+      result: 'النتيجة', editorNote: 'خمسة أسطر، وفكرة جديدة تتضح.', editorCaption: 'اقرأ الشيفرة، جرّبها، ثم غيّر سطرًا.',
+      output: ['أتعلم Python!', 'أتعلم المزيد من Python!'],
+      example: '# أول حلقة في بايثون\nlanguages = ["Python", "المزيد من Python"]\n\nfor language in languages:\n    print(f"أتعلم {language}!")',
+      principles: ['افهم الأساسيات', 'تدرّب بأمثلة واضحة', 'ابنِ قدرتك على الإنجاز'],
+      guideEyebrow: 'المرجع الشامل لبايثون 3', guideTitle: 'أساسيات اللغة في صفحة واحدة.', guideIntro: 'الصياغة والمجموعات والدوال والوحدات وأدوات العمل اليومية، مع فهرس يوصلك إلى كل مفهوم.', guideAction: 'افتح المرجع',
+      courseEyebrow: 'مسار المبتدئين', courseTitle: ['أساس واضح.', 'وخطوتك التالية بين يديك.'], courseIntro: 'تبدأ من الصفر؟ اتبع ترتيب الدروس وشغّل كل مثال على جهازك.',
+      practiceEyebrow: 'حان دورك', practiceTitle: ['حلقة واحدة.', 'وثلاثة تحدّيات.'], practiceIntro: 'مرّ على قائمة، احسب مجموعًا، واقرأ ملفًا. ستجد تلميحًا وحلًا مشروحًا في كل خطوة.', practiceAction: 'جرّب التمارين', challenge: 'التحدّي', challengeTitle: ['ما مجموع', 'هذه المبيعات؟'], challengeAnswer: 'اكتشف النتيجة بنفسك',
+      tutorialsEyebrow: 'بايثون في التطبيق', tutorialsTitle: 'حلّ سؤالك البرمجي التالي.', allTutorials: 'كل التطبيقات العملية',
+      finalEyebrow: 'البداية سطر واحد.', finalTitle: 'هل نكتبه معًا؟', install: 'ثبّت بايثون',
+    },
+  },
+} as const;

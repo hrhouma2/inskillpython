@@ -1,12 +1,20 @@
 # InSkill Python
 
-Site francophone gratuit de cours et de tutoriels Python pour inskillpython.com.
+Site gratuit de cours et de tutoriels Python en français et en arabe pour inskillpython.com.
 
 La grande fiche de référence est publiée sous `/guides/python-reference-complete/`. Elle couvre la syntaxe, les types, les collections, le contrôle de flux, les fonctions, les imports, les espaces de noms, les décorateurs, les exceptions et les principaux modules standard du programme NTU partagé. Le parcours comprend aussi une leçon sur les tuples et un atelier de 40 motifs originaux avec résultats attendus.
 
 ## Stack
 
 Astro génère les pages en HTML statique. TypeScript vérifie les composants et les métadonnées. Les leçons sont des fichiers Markdown dans `src/content/lessons`. Les polices sont hébergées avec le site. Les exemples utilisent Python 3 et sa bibliothèque standard.
+
+## Langues
+
+Le français utilise la racine du site et l’arabe standard le préfixe `/ar/`. Chaque page possède une URL canonique propre et des liens `hreflang` réciproques `fr`, `ar` et `x-default`. Le sélecteur de langue ouvre la page correspondante. La navigation reste dans la langue choisie, sans redirection automatique selon le navigateur.
+
+Les 16 leçons françaises possèdent une traduction sous `src/content/lessons/ar`. Chaque traduction définit `locale: ar` et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, et la présentation du code reste de gauche à droite. Les archives arabes contiennent une notice en arabe.
+
+Pour ajouter une leçon, publier les deux versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Le contrôle SEO vérifie les paires de pages, les liens de langue et la parité des sections et du code. Les exemples des deux langues sont exécutés avant chaque publication.
 
 ## Développement
 
@@ -21,12 +29,12 @@ npm run dev
 
 ```shell
 npm run check
-python scripts/check-examples.py
 npm run build
+python scripts/check-examples.py --archives
 npm run check:seo
 ```
 
-Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 principal, les URL canoniques, les liens internes, les ancres, le JSON-LD et le sitemap. Le contrôle Python exécute chaque bloc de code dans un dossier temporaire, avec une limite de durée. Le CSV fourni est disponible pour les exemples qui lisent un fichier.
+Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 principal, les URL canoniques, les liens internes, les ancres, le JSON-LD et le sitemap. Le contrôle Python exécute chaque bloc de code dans un dossier temporaire, avec une limite de durée. L’option `--archives` compare aussi les fichiers ZIP générés au code des leçons. Le CSV fourni est disponible pour les exemples qui lisent un fichier. Pour vérifier uniquement les exemples avant construction, la commande `python scripts/check-examples.py` reste disponible.
 
 ## Publication
 
@@ -40,7 +48,9 @@ Les aperçus Vercel doivent conserver l’en-tête `X-Robots-Tag: noindex`. Le d
 
 ## Contenu et référencement
 
-Chaque nouvelle leçon définit son titre, sa description, sa catégorie, son ordre, son temps de lecture et sa date de mise à jour. Les exemples doivent être autonomes. Les liens `related` utilisent les identifiants des fichiers Markdown. La date change lorsque le contenu a réellement été modifié.
+Chaque nouvelle leçon définit son titre, sa description, sa catégorie, son ordre, son temps de lecture, sa date de première publication `published` et sa date de mise à jour `updated`. La première publication reste fixe. La date de mise à jour change lorsque le contenu a réellement été modifié. Les anciens contenus sans champ `published` utilisent leur date disponible. Les exemples doivent être autonomes. Les liens `related` utilisent les identifiants des fichiers Markdown.
+
+Chaque page contenant des blocs Python propose une archive `/exemples/<identifiant>.zip`, construite directement à partir de ces blocs. Chaque programme est indépendant. Une notice accompagne le code et le CSV nécessaire est joint aux exemples qui le lisent. Les archives sont exclues du sitemap et portent un en-tête `noindex`.
 
 Les premières recherches ciblées correspondent à des besoins précis, notamment l’installation de Python, les boucles for, la lecture d’un CSV avec un point-virgule, les erreurs d’indentation et les classes avec `self` et `__init__`. Les volumes de recherche et les positions attendues restent à mesurer.
 

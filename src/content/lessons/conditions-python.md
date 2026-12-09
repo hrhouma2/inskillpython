@@ -5,6 +5,7 @@ category: cours
 label: Leçon 03 · Conditions
 minutes: 7
 order: 3
+published: 2026-12-09
 updated: 2026-12-09
 related: [boucles-python, indentation-python]
 ---

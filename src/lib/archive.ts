@@ -1,0 +1,52 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { readFile } from 'node:fs/promises';
+import { strToU8, zipSync, type Zippable } from 'fflate';
+import { lessonKey, lessonUrl } from './content';
+import type { Locale } from './i18n';
+
+export async function archivePaths(locale: Locale) {
+  return (await getCollection('lessons'))
+    .filter((lesson) => lesson.data.locale === locale && /^```python[^\n]*\n/m.test(lesson.body ?? ''))
+    .map((lesson) => ({ params: { slug: lessonKey(lesson) }, props: { lesson } }));
+}
+
+export async function createArchive(lesson: CollectionEntry<'lessons'>) {
+  const source = (lesson.body ?? '').replaceAll('\r\n', '\n');
+  const blocks = [...source.matchAll(/^```python[^\n]*\n([\s\S]*?)^```/gm)];
+  const files: Zippable = {};
+  blocks.forEach((block, index) => {
+    files[`exemple-${String(index + 1).padStart(2, '0')}.py`] = strToU8(block[1]);
+  });
+  if (blocks.some((block) => block[1].includes('ventes.csv'))) {
+    files['ventes.csv'] = new Uint8Array(await readFile('public/exemples/ventes.csv'));
+  }
+  files['README.md'] = strToU8([
+    `# ${lesson.data.title}`,
+    '',
+    `https://inskillpython.com${lessonUrl(lesson)}`,
+    '',
+    ...(lesson.data.locale === 'ar' ? [
+    `${blocks.length} أمثلة مستقلة تم التحقق منها باستخدام Python 3.13.`,
+    'فك ضغط الملفات في مجلد ثم افتح الطرفية داخله.',
+    'على Windows شغّل `py exemple-01.py`.',
+    'على macOS أو Linux شغّل `python3 exemple-01.py`.',
+    'تتحقق تعليمات assert المضمّنة من النتائج المتوقعة.',
+    'تشرح صفحة الدرس كل مثال والملفات التي يقرؤها أو ينشئها.',
+    ] : [
+    `${blocks.length} exemples indépendants, vérifiés sous Python 3.13.`,
+    'Décompressez cette archive dans un dossier, puis ouvrez-y un terminal.',
+    'Sous Windows, lancez par exemple `py exemple-01.py`.',
+    'Sous macOS ou Linux, utilisez `python3 exemple-01.py`.',
+    'Les assertions intégrées vérifient les résultats attendus.',
+    'La page source explique chaque exemple et les fichiers qu’il utilise ou produit.',
+    ]),
+    '',
+  ].join('\n'));
+  const archive = zipSync(files, { level: 6, mtime: lesson.data.published ?? lesson.data.updated });
+  return new Response(Uint8Array.from(archive).buffer, {
+    headers: {
+      'Content-Type': 'application/zip',
+      'Content-Disposition': `attachment; filename="${lessonKey(lesson)}.zip"`,
+    },
+  });
+}

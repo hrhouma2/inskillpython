@@ -5,6 +5,7 @@ category: tutoriels
 label: Tutoriel · Programmation objet
 minutes: 10
 order: 10
+published: 2026-12-09
 updated: 2026-12-09
 related: [fonctions-python, listes-python]
 ---

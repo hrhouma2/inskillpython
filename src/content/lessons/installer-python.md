@@ -5,6 +5,7 @@ category: cours
 label: Leçon 01 · Installation
 minutes: 8
 order: 1
+published: 2026-12-09
 updated: 2026-12-09
 related: [variables-types-python, indentation-python]
 ---

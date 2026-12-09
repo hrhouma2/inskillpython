@@ -5,6 +5,7 @@ category: tutoriels
 label: Tutoriel · Débogage
 minutes: 6
 order: 8
+published: 2026-12-09
 updated: 2026-12-09
 related: [conditions-python, boucles-python]
 ---

@@ -1,15 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import LessonCard from '../../components/LessonCard.astro';
+import Category from '../../components/Category.astro';
 import { sections } from '../../lib/content';
 export function getStaticPaths() {
-  return Object.entries(sections).map(([section, data]) => ({ params: { section }, props: { section, data } }));
+  return Object.keys(sections).map((section) => ({ params: { section }, props: { section: section as keyof typeof sections } }));
 }
-const { section, data } = Astro.props;
-const lessons = (await getCollection('lessons')).filter((lesson) => lesson.data.category === section).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title={`${data.name} gratuits en français | InSkill Python`} description={data.description}>
-  <section class="container category-hero"><nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>{data.name}</span></nav><p class="eyebrow">{data.name.toUpperCase()}</p><h1>{data.title}</h1><p class="lead">{data.intro}</p></section>
-  <section class="container category-list" aria-label={data.name}><div class:list={['card-grid', { 'two-columns': section !== 'cours' }]}>{lessons.map((lesson) => <LessonCard lesson={lesson} />)}</div></section>
-</Base>
+<Category section={Astro.props.section} locale="fr" />

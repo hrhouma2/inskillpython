@@ -1,18 +1,24 @@
 """Exécute chaque bloc Python publié dans un environnement temporaire."""
 
+import argparse
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from zipfile import ZipFile
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--archives', action='store_true', help='Vérifier aussi les archives du site construit')
+options = parser.parse_args()
 
 root = Path(__file__).resolve().parents[1]
 count = 0
 
-for lesson in sorted((root / "src/content/lessons").glob("*.md")):
+for lesson in sorted((root / "src/content/lessons").rglob("*.md")):
     source = lesson.read_text(encoding="utf-8")
-    blocks = re.finditer(r"^```python[^\n]*\n(.*?)^```", source, re.MULTILINE | re.DOTALL)
+    blocks = list(re.finditer(r"^```python[^\n]*\n(.*?)^```", source, re.MULTILINE | re.DOTALL))
     for number, block in enumerate(blocks, start=1):
         code = block.group(1)
         with tempfile.TemporaryDirectory() as temporary:
@@ -34,6 +40,16 @@ for lesson in sorted((root / "src/content/lessons").glob("*.md")):
             if expected and result.stdout.rstrip("\r\n") != expected.group(1).rstrip("\r\n"):
                 raise AssertionError(f"{lesson.name}, bloc {number} résultat inattendu")
             count += 1
+    if options.archives and blocks:
+        directory = root / ('dist/ar/exemples' if lesson.parent.name == 'ar' else 'dist/exemples')
+        with ZipFile(directory / f'{lesson.stem}.zip') as archive:
+            assert 'README.md' in archive.namelist(), f'{lesson.name} notice absente'
+            assert archive.testzip() is None, f'{lesson.name} archive endommagée'
+            for number, block in enumerate(blocks, start=1):
+                filename = f'exemple-{number:02d}.py'
+                assert archive.read(filename).decode('utf-8') == block.group(1), f'{lesson.name} code différent'
+            if any('ventes.csv' in block.group(1) for block in blocks):
+                assert archive.read('ventes.csv') == (root / 'public/exemples/ventes.csv').read_bytes()
 
 if count == 0:
     raise RuntimeError("Aucun exemple Python trouvé")

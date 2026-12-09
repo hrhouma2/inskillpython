@@ -5,6 +5,7 @@ category: exercices
 label: Atelier · Boucles imbriquées
 minutes: 70
 order: 21
+published: 2026-12-09
 updated: 2026-12-09
 related: [boucles-python, python-reference-complete]
 ---

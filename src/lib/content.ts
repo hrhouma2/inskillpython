@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { localPath, type Locale } from './i18n';
 
 export const sections = {
   guides: {
@@ -28,5 +29,36 @@ export const sections = {
 };
 
 export function lessonUrl(lesson: CollectionEntry<'lessons'>) {
-  return `/${lesson.data.category}/${lesson.id}/`;
+  return localPath(`/${lesson.data.category}/${lessonKey(lesson)}/`, lesson.data.locale);
+}
+
+export function lessonKey(lesson: CollectionEntry<'lessons'>) {
+  return lesson.data.translationKey ?? lesson.id;
+}
+
+export const arabicSections: typeof sections = {
+  guides: {
+    name: 'أدلة بايثون', title: 'المفاهيم مترابطة في مرجع واحد.',
+    description: 'مرجع شامل لبايثون 3 بالعربية يشرح الصياغة وأنواع البيانات والدوال والوحدات والاستثناءات والمكتبة القياسية بأمثلة عملية.',
+    intro: 'احتفظ بهذا المرجع بجانبك أثناء البرمجة. استخدم الفهرس للوصول إلى المفهوم ثم شغّل مثاله.',
+  },
+  cours: {
+    name: 'دروس بايثون', title: 'تعلّم بايثون خطوة بخطوة.',
+    description: 'مسار مجاني لتعلّم بايثون بالعربية من الصفر. التثبيت والمتغيّرات والشروط والحلقات والقوائم والدوال مع أمثلة قابلة للتشغيل.',
+    intro: 'ابدأ بالأساسيات. يشرح كل درس مفهومًا محددًا ويقدّم مثالًا ومهمة صغيرة للتطبيق.',
+  },
+  tutoriels: {
+    name: 'تطبيقات بايثون العملية', title: 'سؤال واضح، وشيفرة تساعدك على حلّه.',
+    description: 'تطبيقات بايثون بالعربية لقراءة ملفات CSV ومعالجة الأخطاء واختيار المجموعات وبناء مشاريع صغيرة مع نتائج متوقعة وملفات للتحميل.',
+    intro: 'مشكلة عملية وخطوات لحلّها ومثال يمكنك تكييفه مع مشروعك.',
+  },
+  exercices: {
+    name: 'تمارين بايثون', title: 'تعلّم بالممارسة.',
+    description: 'تدرّب على بايثون مع تمارين متدرجة وحلول مشروحة. حلقات for والأشكال والأعداد والحروف مع تلميحات وأمثلة مجرّبة.',
+    intro: 'حاول أولًا. افتح التلميح عند الحاجة ثم قارن خطواتك بالحل المشروح.',
+  },
+};
+
+export function sectionsFor(locale: Locale) {
+  return locale === 'ar' ? arabicSections : sections;
 }

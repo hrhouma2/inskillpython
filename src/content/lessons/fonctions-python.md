@@ -5,6 +5,7 @@ category: cours
 label: Leçon 06 · Fonctions
 minutes: 8
 order: 6
+published: 2026-12-09
 updated: 2026-12-09
 related: [lire-csv-point-virgule-python, boucle-for-python]
 ---
