@@ -2,6 +2,8 @@
 
 Site francophone gratuit de cours et de tutoriels Python pour inskillpython.com.
 
+La grande fiche de référence est publiée sous `/guides/python-reference-complete/`. Elle couvre la syntaxe, les types, les collections, le contrôle de flux, les fonctions, les imports, les espaces de noms, les décorateurs, les exceptions et les principaux modules standard du programme NTU partagé. Le parcours comprend aussi une leçon sur les tuples et un atelier de 40 motifs originaux avec résultats attendus.
+
 ## Stack
 
 Astro génère les pages en HTML statique. TypeScript vérifie les composants et les métadonnées. Les leçons sont des fichiers Markdown dans `src/content/lessons`. Les polices sont hébergées avec le site. Les exemples utilisent Python 3 et sa bibliothèque standard.
@@ -31,6 +33,8 @@ Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 p
 La branche de production est `main`. GitHub Actions vérifie le code, les exemples et le HTML généré avant de déclencher la publication Vercel. Une demande de fusion exécute les mêmes vérifications.
 
 Le déclencheur de déploiement Vercel de la branche `main` est enregistré dans le secret GitHub `VERCEL_DEPLOY_HOOK`. Son URL est confidentielle. Vercel reconstruit la branche, avec le fichier de verrouillage des dépendances et les mêmes contrôles de qualité. Le déclencheur de branche publie sa tête courante, les contrôles de construction Vercel restent donc obligatoires. Le déploiement natif sur les push est désactivé pour éviter de publier avant les contrôles GitHub Actions.
+
+Après le déclenchement, GitHub Actions vérifie que `/version.json` renvoie le commit attendu sur le domaine public. Une publication qui ne devient pas accessible dans le délai prévu fait échouer le job. Cette URL technique renvoie un en-tête `noindex`.
 
 Les aperçus Vercel doivent conserver l’en-tête `X-Robots-Tag: noindex`. Le domaine de production doit répondre en HTTPS, avec une redirection permanente du domaine `www` vers le domaine principal.
 

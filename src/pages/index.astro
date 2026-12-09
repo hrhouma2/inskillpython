@@ -4,7 +4,7 @@ import { Code } from 'astro:components';
 import Base from '../layouts/Base.astro';
 import LessonCard from '../components/LessonCard.astro';
 const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
-const courses = lessons.filter((lesson) => lesson.data.category === 'cours');
+const courses = lessons.filter((lesson) => lesson.data.category === 'cours' && lesson.data.order <= 6);
 const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels');
 const example = `# Votre première boucle Python
 langages = ["Python", "encore Python"]
@@ -32,6 +32,7 @@ for langage in langages:
     </div>
   </section>
   <div class="principles"><div class="container principles-inner"><span>Comprendre les bases</span><span>Pratiquer avec des exemples</span><span>Construire votre autonomie</span></div></div>
+  <section class="container reference-banner"><div><p class="eyebrow">LA GRANDE FICHE PYTHON 3</p><h2>Toutes les bases, au même endroit.</h2><p>Syntaxe, collections, fonctions, modules et outils du quotidien. Un sommaire pour retrouver chaque notion.</p></div><a class="button" href="/guides/python-reference-complete/">Ouvrir la fiche <span aria-hidden="true">↗</span></a></section>
   <section class="section container" aria-labelledby="cours-title">
     <div class="section-heading"><div><p class="eyebrow">LE PARCOURS DÉBUTANT</p><h2 id="cours-title">Des bases solides.<br />La suite vous appartient.</h2></div><p>Vous partez de zéro ? Suivez ces leçons dans l’ordre et faites tourner chaque exemple sur votre ordinateur.</p></div>
     <div class="card-grid">{courses.map((lesson) => <LessonCard lesson={lesson} />)}</div>

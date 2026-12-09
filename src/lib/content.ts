@@ -1,6 +1,12 @@
 import type { CollectionEntry } from 'astro:content';
 
 export const sections = {
+  guides: {
+    name: 'Guides Python',
+    title: 'Les idées reliées, sur une grande fiche.',
+    description: 'Retrouvez les fondamentaux de Python 3 dans un guide complet en français. Syntaxe, structures, fonctions, modules, exceptions et bibliothèque standard.',
+    intro: 'Une référence à garder ouverte pendant que vous codez. Utilisez le sommaire pour retrouver une notion, puis essayez son exemple.',
+  },
   cours: {
     name: 'Cours Python',
     title: 'Apprendre Python, étape par étape.',

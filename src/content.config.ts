@@ -7,7 +7,7 @@ const lessons = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['cours', 'tutoriels', 'exercices']),
+    category: z.enum(['cours', 'tutoriels', 'exercices', 'guides']),
     label: z.string(),
     minutes: z.number().positive(),
     order: z.number(),

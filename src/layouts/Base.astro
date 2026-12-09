@@ -1,5 +1,7 @@
 ---
 import '@fontsource/ibm-plex-mono/latin-400.css';
+import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import headingFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -11,7 +13,7 @@ interface Props {
 const { title, description, noindex = false, schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const active = Astro.url.pathname.split('/')[1];
-const navigation = [['cours', 'Apprendre'], ['tutoriels', 'Tutoriels'], ['exercices', 'Exercices']];
+const navigation = [['cours', 'Apprendre'], ['guides/python-reference-complete', 'Fiche Python'], ['tutoriels', 'Tutoriels'], ['exercices', 'Exercices']];
 const graph = [
   { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: Astro.site?.href, name: 'InSkill Python', inLanguage: 'fr' },
   { '@type': 'Organization', '@id': `${Astro.site}#organization`, name: 'InSkill Python', url: Astro.site?.href },
@@ -29,6 +31,8 @@ const graph = [
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#f6f7f0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={schema?.['@type'] === 'Article' ? 'article' : 'website'} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="InSkill Python" />
@@ -46,9 +50,9 @@ const graph = [
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="logo" href="/" aria-label="InSkill Python, accueil"><span class="logo-mark" aria-hidden="true">&gt;_</span><span>inskill<span class="logo-python">python</span><span class="logo-dot">.</span></span></a>
+        <a class="logo" href="/" aria-label="inskillpython, accueil"><span class="logo-mark" aria-hidden="true">&gt;_</span><span>inskill<span class="logo-python">python</span><span class="logo-dot">.</span></span></a>
         <nav aria-label="Navigation principale" class="desktop-nav">
-          {navigation.map(([path, label]) => <a href={`/${path}/`} aria-current={active === path ? 'page' : undefined}>{label}</a>)}
+          {navigation.map(([path, label]) => <a href={`/${path}/`} aria-current={active === path.split('/')[0] ? 'page' : undefined}>{label}</a>)}
         </nav>
         <a class="button button-small header-cta" href="/cours/installer-python/">Je commence <span aria-hidden="true">↗</span></a>
         <details class="mobile-menu">

@@ -42,11 +42,25 @@ jobs:
     needs: verification
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 12
     steps:
       - name: Déclencher la publication de main
         env:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           test -n "$VERCEL_DEPLOY_HOOK" || { echo 'Le secret VERCEL_DEPLOY_HOOK doit être configuré.'; exit 1; }
-          curl --fail --silent --show-error --request POST "$VERCEL_DEPLOY_HOOK" > /dev/null
+          curl --fail --silent --show-error --connect-timeout 10 --max-time 30 --request POST "$VERCEL_DEPLOY_HOOK" > /dev/null
+      - name: Vérifier la version réellement publiée
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          for attempt in $(seq 1 60); do
+            published=$(curl --fail --silent --connect-timeout 5 --max-time 10 "https://inskillpython.com/version.json?run=${GITHUB_RUN_ID}" | jq -r '.commit // empty') || published=''
+            if [ "$published" = "$EXPECTED_COMMIT" ]; then
+              echo 'La version attendue répond sur inskillpython.com.'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'La version attendue ne répond pas sur le domaine après dix minutes.'
+          exit 1

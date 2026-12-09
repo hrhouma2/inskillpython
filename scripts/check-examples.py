@@ -12,8 +12,9 @@ count = 0
 
 for lesson in sorted((root / "src/content/lessons").glob("*.md")):
     source = lesson.read_text(encoding="utf-8")
-    blocks = re.findall(r"^```python[^\n]*\n(.*?)^```", source, re.MULTILINE | re.DOTALL)
-    for number, code in enumerate(blocks, start=1):
+    blocks = re.finditer(r"^```python[^\n]*\n(.*?)^```", source, re.MULTILINE | re.DOTALL)
+    for number, block in enumerate(blocks, start=1):
+        code = block.group(1)
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             shutil.copy(root / "public/exemples/ventes.csv", directory / "ventes.csv")
@@ -29,6 +30,9 @@ for lesson in sorted((root / "src/content/lessons").glob("*.md")):
             )
             if result.returncode:
                 raise RuntimeError(f"{lesson.name}, bloc {number}\n{result.stderr}")
+            expected = re.match(r"\s*```text\n(.*?)^```", source[block.end():], re.MULTILINE | re.DOTALL)
+            if expected and result.stdout.rstrip("\r\n") != expected.group(1).rstrip("\r\n"):
+                raise AssertionError(f"{lesson.name}, bloc {number} résultat inattendu")
             count += 1
 
 if count == 0:
