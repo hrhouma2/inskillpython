@@ -52,11 +52,15 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
       try {
         await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? '');
         button.textContent = prose?.dataset.copied ?? '';
+        button.setAttribute('aria-label', prose?.dataset.copied ?? '');
         if (status) status.textContent = prose?.dataset.copiedStatus ?? '';
       } catch {
         if (status) status.textContent = prose?.dataset.copyError ?? '';
       }
-      setTimeout(() => { button.textContent = prose?.dataset.copy ?? ''; }, 2000);
+      setTimeout(() => {
+        button.textContent = prose?.dataset.copy ?? '';
+        button.setAttribute('aria-label', prose?.dataset.copyLabel ?? '');
+      }, 2000);
     });
     pre.append(button);
   });

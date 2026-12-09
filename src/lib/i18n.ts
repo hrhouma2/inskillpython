@@ -45,7 +45,7 @@ export const ui = {
     practice: 'ابدأ التمرين', openLesson: 'افتح الدرس', next: 'خطوتك التالية.',
     toc: 'في هذا الدرس', tocLabel: 'محتويات الدرس', tryFile: 'افتح ملفًا بامتداد .py', tryExample: 'وجرّب كل مثال بنفسك.',
     oneExample: 'مثال تم التحقق منه', manyExamples: 'أمثلة تم التحقق منها', standardLibrary: 'المكتبة القياسية', download: 'نزّل ملفات الأمثلة',
-    copy: 'نسخ', copied: 'تم النسخ', copyLabel: 'انسخ هذا المثال البرمجي', copiedStatus: 'تم نسخ الشيفرة إلى الحافظة.', copyError: 'حدّد الشيفرة لنسخها يدويًا.',
+    copy: 'نسخ', copied: 'تم النسخ', copyLabel: 'نسخ هذا المثال البرمجي', copiedStatus: 'تم نسخ الشيفرة إلى الحافظة.', copyError: 'حدّد الشيفرة لنسخها يدويًا.',
     categorySuffix: 'مجانًا بالعربية',
     errorTitle: 'الصفحة غير موجودة | InSkill Python', errorDescription: 'تعذّر العثور على هذه الصفحة. استكشف دروس بايثون المجانية والتمارين المحلولة من المسار التمهيدي.',
     errorEyebrow: 'خطأ 404', errorHeading: ['صفحة جديدة', 'تنتظر أن تُكتب.'], errorText: 'تعذّر العثور على الصفحة المطلوبة. تابع رحلتك من دروس بايثون.', errorAction: 'استعرض الدروس',
