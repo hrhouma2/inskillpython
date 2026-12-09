@@ -7,7 +7,7 @@ minutes: 8
 order: 1
 published: 2026-12-09
 updated: 2026-12-09
-related: [variables-types-python, indentation-python]
+related: [variables-types-python, indentation-python, environnement-virtuel-python]
 locale: ar
 translationKey: installer-python
 ---

@@ -20,10 +20,16 @@ export async function createArchive(lesson: CollectionEntry<'lessons'>) {
   if (blocks.some((block) => block[1].includes('ventes.csv'))) {
     files['ventes.csv'] = new Uint8Array(await readFile('public/exemples/ventes.csv'));
   }
+  if (Object.keys(lesson.data.exampleInputs).length) {
+    files['entrees-exemples.json'] = strToU8(JSON.stringify(lesson.data.exampleInputs, null, 2));
+  }
   files['README.md'] = strToU8([
     `# ${lesson.data.title}`,
     '',
     `https://inskillpython.com${lessonUrl(lesson)}`,
+    ...(Object.keys(lesson.data.exampleInputs).length ? [lesson.data.locale === 'ar'
+      ? 'تطلب بعض الأمثلة إدخال قيم من الطرفية. يحتوي entrees-exemples.json على المدخلات المستخدمة للتحقق، مرقّمة بحسب ملفات الأمثلة.'
+      : 'Certains exemples demandent une saisie au terminal. entrees-exemples.json contient les entrées de vérification, numérotées comme les fichiers.'] : []),
     '',
     ...(lesson.data.locale === 'ar' ? [
     `${blocks.length} أمثلة مستقلة تم التحقق منها باستخدام Python 3.13.`,

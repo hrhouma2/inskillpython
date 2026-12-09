@@ -22,10 +22,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const active = frenchPath.split('/')[1];
 const navigation = [['cours', text.learn], ['guides/python-reference-complete', text.reference], ['tutoriels', text.tutorials], ['exercices', text.exercises]];
 const imageUrl = new URL(locale === 'ar' ? '/og-ar.png' : '/og.png', Astro.site).href;
+const pageSchema = {
+  '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical,
+  name: title, description, inLanguage: locale,
+  isPartOf: { '@id': `${Astro.site}#website` },
+  ...(schema?.['@type'] === 'CollectionPage' ? schema : {}),
+};
 const graph = [
   { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: Astro.site?.href, name: 'InSkill Python', inLanguage: ['fr', 'ar'] },
   { '@type': 'Organization', '@id': `${Astro.site}#organization`, name: 'InSkill Python', url: Astro.site?.href },
-  ...(schema ? [schema] : []),
+  pageSchema,
+  ...(schema && schema['@type'] !== 'CollectionPage' ? [schema] : []),
 ];
 ---
 <!doctype html>
@@ -60,6 +67,13 @@ const graph = [
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={locale === 'ar' ? 'InSkill Python — تعلّم بايثون سطرًا بعد سطر.' : 'InSkill Python — Apprenez Python, une ligne à la fois.'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {schema?.['@type'] === 'Article' && <>
+      <meta property="article:published_time" content={String(schema.datePublished)} />
+      <meta property="article:modified_time" content={String(schema.dateModified)} />
+    </>}
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\u003c')} />
   </head>
   <body>

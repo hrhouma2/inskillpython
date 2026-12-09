@@ -2,15 +2,29 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LessonCard from './LessonCard.astro';
-import { sections, sectionsFor } from '../lib/content';
+import { lessonUrl, sections, sectionsFor } from '../lib/content';
+import ArabicCategoryGuide from './ArabicCategoryGuide.astro';
 import { localPath, ui, type Locale } from '../lib/i18n';
 interface Props { section: keyof typeof sections; locale: Locale; }
 const { section, locale } = Astro.props;
 const data = sectionsFor(locale)[section];
 const text = ui[locale];
 const lessons = (await getCollection('lessons')).filter((lesson) => lesson.data.category === section && lesson.data.locale === locale).sort((a, b) => a.data.order - b.data.order);
+const canonical = new URL(localPath(`/${section}/`, locale), Astro.site).href;
+const schema = {
+  '@type': 'CollectionPage', mainEntity: {
+    '@type': 'ItemList', name: data.name, numberOfItems: lessons.length,
+    itemListElement: lessons.map((lesson, index) => ({ '@type': 'ListItem', position: index + 1, name: lesson.data.title, url: new URL(lessonUrl(lesson), Astro.site).href })),
+  },
+};
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: text.home, item: new URL(localPath('/', locale), Astro.site).href },
+  { '@type': 'ListItem', position: 2, name: data.name, item: canonical },
+] };
 ---
-<Base locale={locale} title={`${data.name} ${text.categorySuffix} | InSkill Python`} description={data.description}>
+<Base locale={locale} title={`${locale === 'ar' ? data.title.replace(/\.$/, '') : `${data.name} ${text.categorySuffix}`} | InSkill Python`} description={data.description} schema={schema}>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb).replace(/</g, '\u003c')} />
   <section class="container category-hero"><nav class="breadcrumbs" aria-label={text.breadcrumbs}><a href={localPath('/', locale)}>{text.home}</a><span aria-hidden="true">/</span><span>{data.name}</span></nav><p class="eyebrow">{data.name.toUpperCase()}</p><h1>{data.title}</h1><p class="lead">{data.intro}</p></section>
   <section class="container category-list" aria-label={data.name}><div class:list={['card-grid', { 'two-columns': section !== 'cours' }]}>{lessons.map((lesson) => <LessonCard lesson={lesson} />)}</div></section>
+  {locale === 'ar' && <ArabicCategoryGuide section={section} />}
 </Base>

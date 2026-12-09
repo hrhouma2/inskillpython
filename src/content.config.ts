@@ -16,6 +16,7 @@ const lessons = defineCollection({
     published: z.coerce.date().optional(),
     updated: z.coerce.date(),
     related: z.array(z.string()).default([]),
+    exampleInputs: z.record(z.string(), z.string()).default({}),
   }).refine((lesson) => !lesson.published || lesson.published <= lesson.updated, {
     message: 'La mise à jour doit suivre la publication.',
     path: ['updated'],

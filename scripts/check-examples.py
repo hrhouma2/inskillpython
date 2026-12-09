@@ -1,6 +1,7 @@
 """Exécute chaque bloc Python publié dans un environnement temporaire."""
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -18,6 +19,8 @@ count = 0
 
 for lesson in sorted((root / "src/content/lessons").rglob("*.md")):
     source = lesson.read_text(encoding="utf-8")
+    input_metadata = re.search(r'^exampleInputs: (\{.*\})$', source, re.MULTILINE)
+    example_inputs = json.loads(input_metadata.group(1)) if input_metadata else {}
     blocks = list(re.finditer(r"^```python[^\n]*\n(.*?)^```", source, re.MULTILINE | re.DOTALL))
     for number, block in enumerate(blocks, start=1):
         code = block.group(1)
@@ -29,6 +32,7 @@ for lesson in sorted((root / "src/content/lessons").rglob("*.md")):
             result = subprocess.run(
                 [sys.executable, "-I", "-X", "utf8", str(program)],
                 capture_output=True,
+                input=example_inputs.get(str(number), ''),
                 text=True,
                 encoding="utf-8",
                 timeout=10,
@@ -50,6 +54,8 @@ for lesson in sorted((root / "src/content/lessons").rglob("*.md")):
                 assert archive.read(filename).decode('utf-8') == block.group(1), f'{lesson.name} code différent'
             if any('ventes.csv' in block.group(1) for block in blocks):
                 assert archive.read('ventes.csv') == (root / 'public/exemples/ventes.csv').read_bytes()
+            if example_inputs:
+                assert json.loads(archive.read('entrees-exemples.json')) == example_inputs
 
 if count == 0:
     raise RuntimeError("Aucun exemple Python trouvé")

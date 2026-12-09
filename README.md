@@ -12,7 +12,7 @@ Astro génère les pages en HTML statique. TypeScript vérifie les composants et
 
 Le français utilise la racine du site et l’arabe standard le préfixe `/ar/`. Chaque page possède une URL canonique propre et des liens `hreflang` réciproques `fr`, `ar` et `x-default`. Le sélecteur de langue ouvre la page correspondante. La navigation reste dans la langue choisie, sans redirection automatique selon le navigateur.
 
-Les 16 leçons françaises possèdent une traduction sous `src/content/lessons/ar`. Chaque traduction définit `locale: ar` et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, et la présentation du code reste de gauche à droite. Les archives arabes contiennent une notice en arabe.
+Les 21 ressources françaises possèdent une traduction sous `src/content/lessons/ar`. Chaque traduction définit `locale: ar` et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, et la présentation du code reste de gauche à droite. Les archives arabes contiennent une notice en arabe.
 
 Pour ajouter une leçon, publier les deux versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Le contrôle SEO vérifie les paires de pages, les liens de langue et la parité des sections et du code. Les exemples des deux langues sont exécutés avant chaque publication.
 
@@ -38,6 +38,8 @@ Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 p
 
 ## Publication
 
+La construction enrichit le sitemap avec les dates éditoriales `dateModified` des articles. Les pages de catégorie utilisent la date la plus récente des articles qu’elles présentent. Aucune date de construction n’est utilisée comme date éditoriale. Le contrôle SEO vérifie ces dates, les listes de contenus structurées et l’accessibilité de chaque page par les liens depuis l’accueil. Les catégories arabes proposent un parcours et des conseils de mise en pratique.
+
 La branche de production est `main`. GitHub Actions vérifie le code, les exemples et le HTML généré avant de déclencher la publication Vercel. Une demande de fusion exécute les mêmes vérifications.
 
 Le déclencheur de déploiement Vercel de la branche `main` est enregistré dans le secret GitHub `VERCEL_DEPLOY_HOOK`. Son URL est confidentielle. Vercel reconstruit la branche, avec le fichier de verrouillage des dépendances et les mêmes contrôles de qualité. Le déclencheur de branche publie sa tête courante, les contrôles de construction Vercel restent donc obligatoires. Le déploiement natif sur les push est désactivé pour éviter de publier avant les contrôles GitHub Actions.
@@ -49,6 +51,8 @@ Les aperçus Vercel doivent conserver l’en-tête `X-Robots-Tag: noindex`. Le d
 ## Contenu et référencement
 
 Chaque nouvelle leçon définit son titre, sa description, sa catégorie, son ordre, son temps de lecture, sa date de première publication `published` et sa date de mise à jour `updated`. La première publication reste fixe. La date de mise à jour change lorsque le contenu a réellement été modifié. Les anciens contenus sans champ `published` utilisent leur date disponible. Les exemples doivent être autonomes. Les liens `related` utilisent les identifiants des fichiers Markdown.
+
+Les exemples interactifs définissent leurs saisies de vérification dans `exampleInputs`, un objet JSON sur une ligne dont les clés correspondent aux numéros des blocs Python, à partir de 1. Le contrôle transmet ces valeurs à l’entrée standard du programme. L’archive conserve ces données dans `entrees-exemples.json`. Les exemples restent de vrais programmes interactifs lorsqu’ils sont exécutés dans un terminal.
 
 Chaque page contenant des blocs Python propose une archive `/exemples/<identifiant>.zip`, construite directement à partir de ces blocs. Chaque programme est indépendant. Une notice accompagne le code et le CSV nécessaire est joint aux exemples qui le lisent. Les archives sont exclues du sitemap et portent un en-tête `noindex`.
 

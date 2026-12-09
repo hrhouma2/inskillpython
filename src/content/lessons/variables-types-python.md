@@ -7,7 +7,7 @@ minutes: 7
 order: 2
 published: 2026-12-09
 updated: 2026-12-09
-related: [conditions-python, listes-python]
+related: [conditions-python, listes-python, input-python]
 ---
 Une variable est un nom associé à une valeur. Elle vous permet de réutiliser cette valeur et de rendre vos calculs compréhensibles. En Python, le signe `=` réalise une affectation.
 

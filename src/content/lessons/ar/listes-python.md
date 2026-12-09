@@ -7,7 +7,7 @@ minutes: 7
 order: 5
 published: 2026-12-09
 updated: 2026-12-09
-related: [fonctions-python, boucle-for-python]
+related: [fonctions-python, boucle-for-python, dictionnaires-python]
 locale: ar
 translationKey: listes-python
 ---

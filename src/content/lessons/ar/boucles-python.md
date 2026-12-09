@@ -7,7 +7,7 @@ minutes: 8
 order: 4
 published: 2026-12-09
 updated: 2026-12-09
-related: [boucle-for-python, listes-python]
+related: [boucle-for-python, listes-python, exercices-python-debutant]
 locale: ar
 translationKey: boucles-python
 ---

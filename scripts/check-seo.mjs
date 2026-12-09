@@ -8,6 +8,8 @@ const origin = 'https://inskillpython.com';
 const pages = new Map();
 const titles = new Set();
 const descriptions = new Set();
+const articleDates = new Map();
+const internalLinks = new Map();
 
 async function readPages(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -22,7 +24,7 @@ async function readPages(directory) {
 }
 
 await readPages(root);
-assert(pages.size >= 46, 'Les pages françaises et arabes doivent être générées');
+assert(pages.size >= 56, 'Les pages françaises et arabes doivent être générées');
 
 for (const [url, $] of pages) {
   const locale = url.startsWith('/ar/') ? 'ar' : 'fr';
@@ -61,12 +63,30 @@ for (const [url, $] of pages) {
   }
   for (const element of $('script[type="application/ld+json"]').toArray()) {
     const data = JSON.parse($(element).text());
+    const page = data['@graph']?.find((item) => ['WebPage', 'CollectionPage'].includes(item['@type']));
+    if (data['@graph']) {
+      assert(page, `${url} entité de page manquante`);
+      assert.equal(page.inLanguage, locale);
+      assert.equal(page.url, `${origin}${canonicalPath}`);
+      if (page['@type'] === 'CollectionPage') {
+        const entries = page.mainEntity.itemListElement;
+        assert.equal(page.mainEntity.numberOfItems, $('.category-list .lesson-card').length);
+        assert.equal(entries.length, page.mainEntity.numberOfItems);
+        entries.forEach((entry, index) => {
+          assert.equal(entry.position, index + 1);
+          const card = $('.category-list .lesson-card').eq(index);
+          assert.equal(entry.url, new URL(card.attr('href'), origin).href);
+          assert.equal(entry.name, card.find('h3').text());
+        });
+      }
+    }
     const article = data['@graph']?.find((item) => item['@type'] === 'Article');
     if (article) {
       assert(Date.parse(article.datePublished) <= Date.parse(article.dateModified), `${url} dates incohérentes`);
       assert.equal(article.mainEntityOfPage, `${origin}${url}`);
       assert.equal(article.inLanguage, locale);
       assert(article.author?.url && article.author?.name, `${url} attribution manquante`);
+      articleDates.set(`${origin}${url}`, article.dateModified);
     }
   }
   for (const element of $('a[href], link[rel="icon"], meta[property="og:image"]').toArray()) {
@@ -83,15 +103,39 @@ for (const [url, $] of pages) {
       await access(path.join(root, decodeURIComponent(target.pathname)));
     }
   }
+  internalLinks.set(url, $('a[href]').toArray().map((node) => new URL($(node).attr('href'), `${origin}${url}`)).filter((target) => target.origin === origin && pages.has(target.pathname)).map((target) => target.pathname));
+  if (locale === 'ar') {
+    for (const node of $('main a[href]').toArray()) {
+      const target = new URL($(node).attr('href'), `${origin}${url}`);
+      if (target.origin === origin && pages.has(target.pathname)) assert(target.pathname.startsWith('/ar/'), `${url} lien de contenu hors de la version arabe`);
+    }
+  }
 }
+
+const reached = new Set();
+const queue = ['/'];
+while (queue.length) {
+  const url = queue.pop();
+  if (reached.has(url)) continue;
+  reached.add(url);
+  queue.push(...(internalLinks.get(url) ?? []));
+}
+for (const url of pages.keys()) if (!/\/404(?:\.html|\/)$/u.test(url)) assert(reached.has(url), `${url} page orpheline`);
 
 const sitemapIndex = await readFile(path.join(root, 'sitemap-index.xml'), 'utf8');
 assert(sitemapIndex.includes(`${origin}/sitemap-0.xml`));
 const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
+const xml = load(sitemap, { xmlMode: true });
+for (const node of xml('url').toArray()) {
+  const url = xml(node).find('loc').text();
+  const date = xml(node).find('lastmod').text();
+  if (articleDates.has(url)) assert.equal(date, articleDates.get(url), `${url} date de sitemap incorrecte`);
+  if (date) assert(Number.isFinite(Date.parse(date)) && Date.parse(date) <= Date.now(), `${url} date de sitemap invalide`);
+}
 for (const url of pages.keys()) {
   if (!/\/404(?:\.html|\/)$/u.test(url)) assert(sitemap.includes(`${origin}${url}</loc>`), `${url} absente du sitemap`);
 }
 assert(!sitemap.includes('/404'));
 assert(!sitemap.includes('.zip'), 'Les archives doivent rester hors du sitemap');
 assert(!sitemap.includes('/version.json'), 'La version technique doit rester hors du sitemap');
-console.log(`${pages.size} pages contrôlées. Traductions, RTL, hreflang, métadonnées, liens, ancres, JSON-LD et sitemap valides.`);
+console.log(`${pages.size} pages contrôlées. Traductions, RTL, hreflang, métadonnées, maillage, ancres, JSON-LD et dates du sitemap valides.`);

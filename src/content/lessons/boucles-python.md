@@ -7,7 +7,7 @@ minutes: 8
 order: 4
 published: 2026-12-09
 updated: 2026-12-09
-related: [boucle-for-python, listes-python]
+related: [boucle-for-python, listes-python, exercices-python-debutant]
 ---
 Une boucle répète un bloc d’instructions. En Python, `for` parcourt les éléments d’un objet comme une liste. La boucle `while` répète des instructions tant qu’une condition reste vraie.
 

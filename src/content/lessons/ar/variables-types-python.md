@@ -7,7 +7,7 @@ minutes: 7
 order: 2
 published: 2026-12-09
 updated: 2026-12-09
-related: [conditions-python, listes-python]
+related: [conditions-python, listes-python, input-python]
 locale: ar
 translationKey: variables-types-python
 ---

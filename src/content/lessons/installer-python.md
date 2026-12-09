@@ -7,7 +7,7 @@ minutes: 8
 order: 1
 published: 2026-12-09
 updated: 2026-12-09
-related: [variables-types-python, indentation-python]
+related: [variables-types-python, indentation-python, environnement-virtuel-python]
 ---
 Python est un langage de programmation qui permet d’écrire des scripts, d’automatiser des tâches et de travailler avec des données. Pour commencer, vous avez besoin de l’interpréteur Python et d’un éditeur de texte. L’interpréteur exécute votre programme.
 

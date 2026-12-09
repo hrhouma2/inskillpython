@@ -31,6 +31,17 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
     </div>
   </section>
   <div class="principles"><div class="container principles-inner">{text.principles.map((principle) => <span>{principle}</span>)}</div></div>
+  {locale === 'ar' && <section class="section container arabic-start" aria-labelledby="arabic-path">
+    <div class="section-heading"><div><p class="eyebrow">ابدأ من سؤالك</p><h2 id="arabic-path">تعلّم Python من الصفر<br />ثم طبّق ما فهمته.</h2></div><p>مسار للمبتدئ، ومرجع لمن يراجع، وتمارين لمن يريد كتابة الشيفرة بنفسه. اختر نقطة البداية المناسبة لك.</p></div>
+    <div class="topic-grid">
+      <a href="/ar/cours/"><strong>دروس بايثون للمبتدئين</strong><span>عشرة دروس مرتبة من التثبيت إلى معالجة الأخطاء.</span></a>
+      <a href="/ar/exercices/exercices-python-debutant/"><strong>15 تمرين بايثون مع الحلول</strong><span>تلميح وحل مشروح للتحقق من فهم الأساسيات.</span></a>
+      <a href="/ar/cours/input-python/"><strong>إدخال البيانات باستخدام input</strong><span>اقرأ النص وحوّله إلى عدد وتحقق من صلاحيته.</span></a>
+      <a href="/ar/cours/dictionnaires-python/"><strong>القواميس dict في بايثون</strong><span>أنشئ سجلات واقرأ المفاتيح والقيم وعدّلها.</span></a>
+      <a href="/ar/cours/exceptions-python/"><strong>فهم try وexcept</strong><span>اقرأ رسالة الخطأ وتعامل مع الحالات المتوقعة.</span></a>
+      <a href="/ar/tutoriels/mini-projet-notes-json-python/"><strong>أول مشروع بايثون صغير</strong><span>حلّل درجات واحفظ تقريرًا في ملف JSON.</span></a>
+    </div>
+  </section>}
   <section class="container reference-banner"><div><p class="eyebrow">{text.guideEyebrow}</p><h2>{text.guideTitle}</h2><p>{text.guideIntro}</p></div><a class="button" href={localPath('/guides/python-reference-complete/', locale)}>{text.guideAction} <span aria-hidden="true">↗</span></a></section>
   <section class="section container" aria-labelledby="cours-title">
     <div class="section-heading"><div><p class="eyebrow">{text.courseEyebrow}</p><h2 id="cours-title">{text.courseTitle[0]}<br />{text.courseTitle[1]}</h2></div><p>{text.courseIntro}</p></div>

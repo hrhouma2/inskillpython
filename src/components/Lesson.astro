@@ -10,13 +10,18 @@ const locale = lesson.data.locale;
 const text = ui[locale];
 const { Content, headings } = await render(lesson);
 const allLessons = (await getCollection('lessons')).filter((item) => item.data.locale === locale);
+const course = allLessons.filter((item) => item.data.category === 'cours').sort((a, b) => a.data.order - b.data.order);
+const courseIndex = course.findIndex((item) => item.id === lesson.id);
+const previous = courseIndex > 0 ? course[courseIndex - 1] : undefined;
+const next = courseIndex >= 0 ? course[courseIndex + 1] : undefined;
 const related = lesson.data.related.map((id) => allLessons.find((item) => lessonKey(item) === id)).filter((item) => item !== undefined);
 const section = sectionsFor(locale)[lesson.data.category];
 const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(lesson.data.updated);
 const canonical = new URL(lessonUrl(lesson), Astro.site).href;
 const exampleCount = (lesson.body?.match(/^```python[^\n]*$/gm) ?? []).length;
 const schema = {
-  '@type': 'Article', headline: lesson.data.title, description: lesson.data.description,
+  '@type': 'Article', '@id': `${canonical}#article`, headline: lesson.data.title, description: lesson.data.description,
+  isPartOf: { '@id': `${canonical}#webpage` }, articleSection: section.name,
   inLanguage: locale,
   datePublished: (lesson.data.published ?? lesson.data.updated).toISOString(),
   dateModified: lesson.data.updated.toISOString(), mainEntityOfPage: canonical,
@@ -37,6 +42,10 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
     <header class="article-header"><p class="eyebrow">{lesson.data.label.toUpperCase()} <span>· {lesson.data.minutes} {text.reading}</span></p><h1>{lesson.data.title}</h1><p class="lead">{lesson.data.description}</p><p class="article-byline">{text.by} <a href={localPath('/a-propos/', locale)}>InSkill Python</a><span aria-hidden="true">·</span>{text.updated} <time datetime={lesson.data.updated.toISOString()}>{date}</time></p></header>
     {exampleCount > 0 && <div class="lesson-tools"><p><strong>{exampleCount} {exampleCount === 1 ? text.oneExample : text.manyExamples}</strong><span><bdi>Python 3.13</bdi> · {text.standardLibrary}</span></p><a class="download-link" href={localPath(`/exemples/${lessonKey(lesson)}.zip`, locale)} download>{text.download} <span aria-hidden="true">↓</span></a></div>}
     <div class="article-grid"><article class="prose" data-copy={text.copy} data-copied={text.copied} data-copy-label={text.copyLabel} data-copied-status={text.copiedStatus} data-copy-error={text.copyError}><Content /><p id="copy-status" class="sr-only" role="status"></p></article><aside class="toc"><p class="eyebrow">{text.toc}</p><nav aria-label={text.tocLabel}>{headings.filter((heading) => heading.depth === 2).map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav><div class="toc-note"><span aria-hidden="true">&gt;_</span><p>{text.tryFile}<br />{text.tryExample}</p></div></aside></div>
+    {(previous || next) && <nav class="course-navigation" aria-label={locale === 'ar' ? 'التنقل بين الدروس' : 'Navigation entre les leçons'}>
+      {previous && <a href={lessonUrl(previous)}><span>{locale === 'ar' ? 'الدرس السابق' : 'Leçon précédente'}</span><strong>{previous.data.title}</strong></a>}
+      {next && <a href={lessonUrl(next)}><span>{locale === 'ar' ? 'الدرس التالي' : 'Leçon suivante'}</span><strong>{next.data.title}</strong></a>}
+    </nav>}
   </div>
   {related.length > 0 && <section class="section container"><div class="section-heading"><h2>{text.next}</h2></div><div class="card-grid two-columns">{related.map((item) => <LessonCard lesson={item} />)}</div></section>}
 </Base>
