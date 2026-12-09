@@ -82,7 +82,7 @@ const graph = [
           {navigation.map(([path, label]) => <a href={localPath(`/${path}/`, locale)} aria-current={active === path.split('/')[0] ? 'page' : undefined}>{label}</a>)}
         </nav>
         <details class="language-menu">
-          <summary aria-label={`${text.languages} (${localeInfo[locale].short})`}>{localeInfo[locale].short}<span class="language-chevron" aria-hidden="true"></span></summary>
+          <summary>{localeInfo[locale].short}<span class="sr-only"> — {text.languages}</span><span class="language-chevron" aria-hidden="true"></span></summary>
           <nav aria-label={text.languages}>{locales.filter((language) => language !== locale).map((language) => <a class="language-switch" href={localPath(noindex ? '/' : frenchPath, language)} lang={language} hreflang={language}>{localeInfo[language].label}</a>)}</nav>
         </details>
         <a class="button button-small header-cta" href={localPath('/cours/installer-python/', locale)}>{text.start} <span aria-hidden="true">↗</span></a>
