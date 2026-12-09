@@ -1,6 +1,6 @@
 # InSkill Python
 
-Site gratuit de cours et de tutoriels Python en français et en arabe pour inskillpython.com.
+Site gratuit de cours et de tutoriels Python en français, en arabe et en portugais du Brésil pour inskillpython.com.
 
 La grande fiche de référence est publiée sous `/guides/python-reference-complete/`. Elle couvre la syntaxe, les types, les collections, le contrôle de flux, les fonctions, les imports, les espaces de noms, les décorateurs, les exceptions et les principaux modules standard du programme NTU partagé. Le parcours comprend aussi une leçon sur les tuples et un atelier de 40 motifs originaux avec résultats attendus.
 
@@ -10,11 +10,11 @@ Astro génère les pages en HTML statique. TypeScript vérifie les composants et
 
 ## Langues
 
-Le français utilise la racine du site et l’arabe standard le préfixe `/ar/`. Chaque page possède une URL canonique propre et des liens `hreflang` réciproques `fr`, `ar` et `x-default`. Le sélecteur de langue ouvre la page correspondante. La navigation reste dans la langue choisie, sans redirection automatique selon le navigateur.
+Le français utilise la racine du site, l’arabe standard le préfixe `/ar/` et le portugais du Brésil `/pt-br/`. Le registre `src/lib/locales.mjs` définit les langues, leurs préfixes et leurs images de partage. Chaque page possède une URL canonique propre et des liens `hreflang` réciproques `fr`, `ar`, `pt-BR` et `x-default`. Le menu de langue ouvre la page correspondante. La navigation reste dans la langue choisie, sans redirection automatique selon le navigateur.
 
-Les 21 ressources françaises possèdent une traduction sous `src/content/lessons/ar`. Chaque traduction définit `locale: ar` et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, et la présentation du code reste de gauche à droite. Les archives arabes contiennent une notice en arabe.
+Les 21 ressources françaises possèdent des traductions sous `src/content/lessons/ar` et `src/content/lessons/pt-br`. Chaque traduction définit `locale: ar` ou `locale: pt-BR` et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, et la présentation du code reste de gauche à droite. Les archives contiennent une notice dans la langue de la page.
 
-Pour ajouter une leçon, publier les deux versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Le contrôle SEO vérifie les paires de pages, les liens de langue et la parité des sections et du code. Les exemples des deux langues sont exécutés avant chaque publication.
+Pour ajouter une leçon, publier les trois versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les exemples des trois langues sont exécutés avant chaque publication.
 
 ## Développement
 

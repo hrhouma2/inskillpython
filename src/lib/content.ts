@@ -60,5 +60,28 @@ export const arabicSections: typeof sections = {
 };
 
 export function sectionsFor(locale: Locale) {
-  return locale === 'ar' ? arabicSections : sections;
+  return locale === 'ar' ? arabicSections : locale === 'pt-BR' ? portugueseSections : sections;
 }
+
+export const portugueseSections: typeof sections = {
+  guides: {
+    name: 'Guias de Python', title: 'Referência de Python 3 em português com exemplos.',
+    description: 'Consulte a referência completa de Python 3 em português do Brasil. Sintaxe, tipos, coleções, funções, módulos, exceções e biblioteca padrão com exemplos.',
+    intro: 'Mantenha este guia por perto enquanto programa. Use o índice para encontrar um conceito e execute o exemplo para conferir o que entendeu.',
+  },
+  cours: {
+    name: 'Aulas de Python', title: 'Aprenda Python do zero com aulas para iniciantes.',
+    description: 'Aprenda Python do zero em uma trilha gratuita de dez aulas. Instalação, variáveis, laços, funções, entrada de dados, dicionários e exceções com exemplos testados.',
+    intro: 'Comece pelos fundamentos. Cada aula explica um conceito, apresenta um exemplo e propõe uma pequena tarefa para praticar.',
+  },
+  tutoriels: {
+    name: 'Tutoriais de Python', title: 'Tutoriais e pequenos projetos de Python explicados.',
+    description: 'Tutoriais de Python em português do Brasil para ler CSV, corrigir erros, escolher coleções, usar venv e criar um projeto com JSON. Código para baixar.',
+    intro: 'Um problema concreto, os passos para resolvê-lo e um exemplo que você pode adaptar ao seu projeto.',
+  },
+  exercices: {
+    name: 'Exercícios de Python', title: 'Exercícios de Python para iniciantes com soluções.',
+    description: 'Pratique Python com 15 exercícios para iniciantes, 40 padrões e desafios de laços for. Dicas, soluções explicadas, resultados esperados e arquivos para baixar.',
+    intro: 'Tente primeiro. Abra uma dica quando precisar e depois compare seu raciocínio com a solução comentada.',
+  },
+};

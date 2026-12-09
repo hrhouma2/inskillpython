@@ -7,6 +7,10 @@
   "git": { "deploymentEnabled": false },
   "headers": [
     {
+      "source": "/pt-br/exemples/:file.zip",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/ar/exemples/:file.zip",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },

@@ -3,7 +3,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import headingFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import { localPath, ui, type Locale } from '../lib/i18n';
+import { basePath, localeInfo, locales, localPath, ui, type Locale } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -14,14 +14,12 @@ interface Props {
 }
 const { title, description, noindex = false, schema, locale = 'fr' } = Astro.props;
 const text = ui[locale];
-const frenchPath = Astro.url.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
-const otherLocale = locale === 'fr' ? 'ar' : 'fr';
-const alternateUrl = localPath(noindex ? '/' : frenchPath, otherLocale);
+const frenchPath = basePath(Astro.url.pathname);
 const homeUrl = localPath('/', locale);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const active = frenchPath.split('/')[1];
 const navigation = [['cours', text.learn], ['guides/python-reference-complete', text.reference], ['tutoriels', text.tutorials], ['exercices', text.exercises]];
-const imageUrl = new URL(locale === 'ar' ? '/og-ar.png' : '/og.png', Astro.site).href;
+const imageUrl = new URL(localeInfo[locale].image, Astro.site).href;
 const pageSchema = {
   '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical,
   name: title, description, inLanguage: locale,
@@ -29,7 +27,7 @@ const pageSchema = {
   ...(schema?.['@type'] === 'CollectionPage' ? schema : {}),
 };
 const graph = [
-  { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: Astro.site?.href, name: 'InSkill Python', inLanguage: ['fr', 'ar'] },
+  { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: Astro.site?.href, name: 'InSkill Python', inLanguage: locales },
   { '@type': 'Organization', '@id': `${Astro.site}#organization`, name: 'InSkill Python', url: Astro.site?.href },
   pageSchema,
   ...(schema && schema['@type'] !== 'CollectionPage' ? [schema] : []),
@@ -44,20 +42,19 @@ const graph = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {!noindex && <>
-      <link rel="alternate" hreflang="fr" href={new URL(frenchPath, Astro.site).href} />
-      <link rel="alternate" hreflang="ar" href={new URL(localPath(frenchPath, 'ar'), Astro.site).href} />
+      {locales.map((language) => <link rel="alternate" hreflang={language} href={new URL(localPath(frenchPath, language), Astro.site).href} />)}
       <link rel="alternate" hreflang="x-default" href={new URL(frenchPath, Astro.site).href} />
     </>}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#f6f7f0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    {locale === 'fr' && <>
+    {locale !== 'ar' && <>
       <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
       <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     </>}
     <meta property="og:type" content={schema?.['@type'] === 'Article' ? 'article' : 'website'} />
-    <meta property="og:locale" content={locale === 'ar' ? 'ar_AR' : 'fr_FR'} />
-    <meta property="og:locale:alternate" content={locale === 'ar' ? 'fr_FR' : 'ar_AR'} />
+    <meta property="og:locale" content={localeInfo[locale].og} />
+    {locales.filter((language) => language !== locale).map((language) => <meta property="og:locale:alternate" content={localeInfo[language].og} />)}
     <meta property="og:site_name" content="InSkill Python" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -65,7 +62,7 @@ const graph = [
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={locale === 'ar' ? 'InSkill Python — تعلّم بايثون سطرًا بعد سطر.' : 'InSkill Python — Apprenez Python, une ligne à la fois.'} />
+    <meta property="og:image:alt" content={localeInfo[locale].imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -84,7 +81,10 @@ const graph = [
         <nav aria-label={text.navigation} class="desktop-nav">
           {navigation.map(([path, label]) => <a href={localPath(`/${path}/`, locale)} aria-current={active === path.split('/')[0] ? 'page' : undefined}>{label}</a>)}
         </nav>
-        <a class="language-switch" href={alternateUrl} lang={otherLocale} hreflang={otherLocale} aria-label={locale === 'fr' ? 'العربية — lire cette page en arabe' : 'Français — اقرأ هذه الصفحة بالفرنسية'}>{locale === 'fr' ? 'العربية' : 'Français'}</a>
+        <details class="language-menu">
+          <summary aria-label={`${text.languages} (${localeInfo[locale].short})`}>{localeInfo[locale].short} <span aria-hidden="true">⌄</span></summary>
+          <nav aria-label={text.languages}>{locales.filter((language) => language !== locale).map((language) => <a class="language-switch" href={localPath(noindex ? '/' : frenchPath, language)} lang={language} hreflang={language}>{localeInfo[language].label}</a>)}</nav>
+        </details>
         <a class="button button-small header-cta" href={localPath('/cours/installer-python/', locale)}>{text.start} <span aria-hidden="true">↗</span></a>
         <details class="mobile-menu">
           <summary>{text.menu} <span aria-hidden="true">+</span></summary>

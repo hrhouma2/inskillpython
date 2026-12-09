@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Lesson from '../../../components/Lesson.astro';
+import { lessonKey } from '../../../lib/content';
+export async function getStaticPaths() {
+  return (await getCollection('lessons')).filter((lesson) => lesson.data.locale === 'pt-BR').map((lesson) => ({ params: { section: lesson.data.category, slug: lessonKey(lesson) }, props: { lesson } }));
+}
+const { lesson } = Astro.props;
+---
+<Lesson lesson={lesson} />

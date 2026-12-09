@@ -2,6 +2,7 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { load } from 'cheerio';
+import { basePath, localeForPath, localeInfo } from '../src/lib/locales.mjs';
 
 const root = path.resolve('dist');
 const origin = 'https://inskillpython.com';
@@ -24,10 +25,10 @@ async function readPages(directory) {
 }
 
 await readPages(root);
-assert(pages.size >= 56, 'Les pages françaises et arabes doivent être générées');
+assert(pages.size >= 84, 'Les pages des trois langues doivent être générées');
 
 for (const [url, $] of pages) {
-  const locale = url.startsWith('/ar/') ? 'ar' : 'fr';
+  const locale = localeForPath(url);
   const errorPage = /\/404(?:\.html|\/)$/u.test(url);
   assert.equal($('html').attr('lang'), locale, `${url} langue manquante`);
   assert.equal($('html').attr('dir'), locale === 'ar' ? 'rtl' : 'ltr', `${url} sens de lecture incorrect`);
@@ -45,20 +46,26 @@ for (const [url, $] of pages) {
   const robots = $('meta[name="robots"]').attr('content');
   assert(errorPage ? robots?.includes('noindex') : !robots?.includes('noindex'), `${url} indexation incorrecte`);
   if (!errorPage) {
-    const frenchPath = url.replace(/^\/ar(?=\/)/, '') || '/';
-    for (const [language, target] of [['fr', frenchPath], ['ar', `/ar${frenchPath}`], ['x-default', frenchPath]]) {
+    const frenchPath = basePath(url);
+    const alternatePaths = Object.entries(localeInfo).map(([language, info]) => [language, `${info.prefix}${frenchPath}`]);
+    for (const [language, target] of [...alternatePaths, ['x-default', frenchPath]]) {
       assert.equal($(`link[rel="alternate"][hreflang="${language}"]`).attr('href'), `${origin}${target}`, `${url} hreflang ${language} incorrect`);
       assert(pages.has(target), `${url} traduction manquante ${target}`);
     }
-    const otherPath = locale === 'ar' ? frenchPath : `/ar${frenchPath}`;
-    assert.equal($('a.language-switch').attr('href'), otherPath, `${url} sélecteur de langue incorrect`);
-    if (locale === 'ar') {
+    assert.equal($('link[rel="alternate"][hreflang]').length, alternatePaths.length + 1, `${url} langues alternatives incorrectes`);
+    assert.equal($('a.language-switch').length, alternatePaths.length - 1, `${url} sélecteur incomplet`);
+    for (const [language, target] of alternatePaths.filter(([language]) => language !== locale)) {
+      assert.equal($(`a.language-switch[hreflang="${language}"]`).attr('href'), target, `${url} sélecteur de langue incorrect`);
+    }
+    if (locale !== 'fr') {
       const original = pages.get(frenchPath);
       assert.deepEqual($('.prose pre code').toArray().map((node) => $(node).text()), original('.prose pre code').toArray().map((node) => original(node).text()), `${url} exemples différents entre langues`);
       assert.equal($('.prose h2').length, original('.prose h2').length, `${url} sections de traduction manquantes`);
-      const narrative = $('main').clone();
-      narrative.find('pre, code, .logo').remove();
-      assert((narrative.text().match(/[\u0600-\u06ff]/g) ?? []).length > 100, `${url} contenu arabe insuffisant`);
+      if (locale === 'ar') {
+        const narrative = $('main').clone();
+        narrative.find('pre, code, .logo').remove();
+        assert((narrative.text().match(/[\u0600-\u06ff]/g) ?? []).length > 100, `${url} contenu arabe insuffisant`);
+      }
     }
   }
   for (const element of $('script[type="application/ld+json"]').toArray()) {
@@ -104,10 +111,10 @@ for (const [url, $] of pages) {
     }
   }
   internalLinks.set(url, $('a[href]').toArray().map((node) => new URL($(node).attr('href'), `${origin}${url}`)).filter((target) => target.origin === origin && pages.has(target.pathname)).map((target) => target.pathname));
-  if (locale === 'ar') {
+  if (locale !== 'fr') {
     for (const node of $('main a[href]').toArray()) {
       const target = new URL($(node).attr('href'), `${origin}${url}`);
-      if (target.origin === origin && pages.has(target.pathname)) assert(target.pathname.startsWith('/ar/'), `${url} lien de contenu hors de la version arabe`);
+      if (target.origin === origin && pages.has(target.pathname)) assert.equal(localeForPath(target.pathname), locale, `${url} lien de contenu dans une autre langue`);
     }
   }
 }

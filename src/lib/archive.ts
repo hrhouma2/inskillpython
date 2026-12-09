@@ -29,6 +29,8 @@ export async function createArchive(lesson: CollectionEntry<'lessons'>) {
     `https://inskillpython.com${lessonUrl(lesson)}`,
     ...(Object.keys(lesson.data.exampleInputs).length ? [lesson.data.locale === 'ar'
       ? 'تطلب بعض الأمثلة إدخال قيم من الطرفية. يحتوي entrees-exemples.json على المدخلات المستخدمة للتحقق، مرقّمة بحسب ملفات الأمثلة.'
+      : lesson.data.locale === 'pt-BR'
+      ? 'Alguns exemplos pedem uma entrada no terminal. entrees-exemples.json contém os dados de verificação, numerados como os arquivos de exemplo.'
       : 'Certains exemples demandent une saisie au terminal. entrees-exemples.json contient les entrées de vérification, numérotées comme les fichiers.'] : []),
     '',
     ...(lesson.data.locale === 'ar' ? [
@@ -38,6 +40,13 @@ export async function createArchive(lesson: CollectionEntry<'lessons'>) {
     'على macOS أو Linux شغّل `python3 exemple-01.py`.',
     'تتحقق تعليمات assert المضمّنة من النتائج المتوقعة.',
     'تشرح صفحة الدرس كل مثال والملفات التي يقرؤها أو ينشئها.',
+    ] : lesson.data.locale === 'pt-BR' ? [
+    `${blocks.length} exemplos independentes, verificados com Python 3.13.`,
+    'Extraia o arquivo ZIP para uma pasta e abra um terminal nessa pasta.',
+    'No Windows, execute por exemplo `py exemple-01.py`.',
+    'No macOS ou Linux, use `python3 exemple-01.py`.',
+    'As instruções assert verificam os resultados esperados.',
+    'A página da aula explica cada exemplo e os arquivos que ele utiliza ou produz.',
     ] : [
     `${blocks.length} exemples indépendants, vérifiés sous Python 3.13.`,
     'Décompressez cette archive dans un dossier, puis ouvrez-y un terminal.',

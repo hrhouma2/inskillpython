@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui } from '../../lib/i18n';
+const text = ui['pt-BR'];
+---
+<Base locale="pt-BR" title={text.errorTitle} description={text.errorDescription} noindex><section class="container error-page"><p class="eyebrow">{text.errorEyebrow}</p><h1>{text.errorHeading[0]}<br />{text.errorHeading[1]}</h1><p class="lead">{text.errorText}</p><a class="button" href="/pt-br/cours/">{text.errorAction} <span aria-hidden="true">↗</span></a></section></Base>

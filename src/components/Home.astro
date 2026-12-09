@@ -22,7 +22,7 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
     </div>
     <div class="hero-visual">
       <div class="editor" dir="ltr">
-        <div class="editor-top"><span><span class="editor-dot" aria-hidden="true"></span> {locale === 'ar' ? 'hello.py' : 'bonjour.py'}</span><span>Python 3</span></div>
+        <div class="editor-top"><span><span class="editor-dot" aria-hidden="true"></span> {locale === 'ar' ? 'hello.py' : locale === 'pt-BR' ? 'ola.py' : 'bonjour.py'}</span><span>Python 3</span></div>
         <div class="editor-code"><Code code={text.example} lang="python" theme="github-dark-high-contrast" /></div>
         <div class="editor-output" dir={locale === 'ar' ? 'rtl' : 'ltr'}><div class="output-label"><span class="status-dot" aria-hidden="true"></span> {text.result}</div><samp>{text.output[0]}<br />{text.output[1]}</samp></div>
         <div class="editor-bottom" dir={locale === 'ar' ? 'rtl' : 'ltr'}><span>{text.editorNote}</span><span aria-hidden="true">↵</span></div>
@@ -31,6 +31,17 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
     </div>
   </section>
   <div class="principles"><div class="container principles-inner">{text.principles.map((principle) => <span>{principle}</span>)}</div></div>
+  {locale === 'pt-BR' && <section class="section container" aria-labelledby="portuguese-path">
+    <div class="section-heading"><div><p class="eyebrow">COMECE PELA SUA DÚVIDA</p><h2 id="portuguese-path">Aprenda Python do zero.<br />Pratique desde o começo.</h2></div><p>Uma trilha para quem está começando, um guia para consultar e exercícios para escrever seu próprio código.</p></div>
+    <div class="topic-grid">
+      <a href="/pt-br/cours/"><strong>Python para iniciantes</strong><span>Dez aulas em sequência, da instalação ao tratamento de erros.</span></a>
+      <a href="/pt-br/exercices/exercices-python-debutant/"><strong>15 exercícios resolvidos</strong><span>Dicas e soluções explicadas para conferir os fundamentos.</span></a>
+      <a href="/pt-br/cours/input-python/"><strong>Entrada de dados com input</strong><span>Leia um texto, converta um número e valide a entrada.</span></a>
+      <a href="/pt-br/cours/dictionnaires-python/"><strong>Dicionários dict em Python</strong><span>Crie registros e consulte chaves e valores.</span></a>
+      <a href="/pt-br/cours/exceptions-python/"><strong>Entenda try e except</strong><span>Leia a mensagem de erro e trate os casos esperados.</span></a>
+      <a href="/pt-br/tutoriels/mini-projet-notes-json-python/"><strong>Seu primeiro pequeno projeto</strong><span>Analise notas e salve um relatório em JSON.</span></a>
+    </div>
+  </section>}
   {locale === 'ar' && <section class="section container arabic-start" aria-labelledby="arabic-path">
     <div class="section-heading"><div><p class="eyebrow">ابدأ من سؤالك</p><h2 id="arabic-path">تعلّم Python من الصفر<br />ثم طبّق ما فهمته.</h2></div><p>مسار للمبتدئ، ومرجع لمن يراجع، وتمارين لمن يريد كتابة الشيفرة بنفسه. اختر نقطة البداية المناسبة لك.</p></div>
     <div class="topic-grid">

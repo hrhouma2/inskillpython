@@ -1,0 +1,8 @@
+---
+import Category from '../../../components/Category.astro';
+import { sections } from '../../../lib/content';
+export function getStaticPaths() {
+  return Object.keys(sections).map((section) => ({ params: { section }, props: { section: section as keyof typeof sections } }));
+}
+---
+<Category section={Astro.props.section} locale="pt-BR" />

@@ -1,11 +1,15 @@
-export type Locale = 'fr' | 'ar';
+import { localeInfo } from './locales.mjs';
+export { localeInfo, basePath } from './locales.mjs';
+export type Locale = keyof typeof localeInfo;
+export const locales = Object.keys(localeInfo) as Locale[];
 
 export function localPath(path: string, locale: Locale) {
-  return locale === 'ar' ? `/ar${path}` : path;
+  return `${localeInfo[locale].prefix}${path}`;
 }
 
 export const ui = {
   fr: {
+    languages: 'Choisir la langue', courseNavigation: 'Navigation entre les leçons', previousLesson: 'Leçon précédente', nextLesson: 'Leçon suivante',
     skip: 'Aller au contenu', home: 'Accueil', logoHome: 'inskillpython, accueil',
     navigation: 'Navigation principale', mobileNavigation: 'Navigation mobile', footerNavigation: 'Navigation de pied de page',
     learn: 'Apprendre', reference: 'Fiche Python', tutorials: 'Tutoriels', exercises: 'Exercices',
@@ -36,6 +40,7 @@ export const ui = {
     },
   },
   ar: {
+    languages: 'اختيار اللغة', courseNavigation: 'التنقل بين الدروس', previousLesson: 'الدرس السابق', nextLesson: 'الدرس التالي',
     skip: 'انتقل إلى المحتوى', home: 'الرئيسية', logoHome: 'inskillpython، الصفحة الرئيسية',
     navigation: 'التنقل الرئيسي', mobileNavigation: 'قائمة الهاتف', footerNavigation: 'روابط أسفل الصفحة',
     learn: 'تعلّم', reference: 'مرجع بايثون', tutorials: 'تطبيقات عملية', exercises: 'تمارين',
@@ -63,6 +68,37 @@ export const ui = {
       practiceEyebrow: 'حان دورك', practiceTitle: ['حلقة واحدة.', 'وثلاثة تحدّيات.'], practiceIntro: 'مرّ على قائمة، احسب مجموعًا، واقرأ ملفًا. ستجد تلميحًا وحلًا مشروحًا في كل خطوة.', practiceAction: 'جرّب التمارين', challenge: 'التحدّي', challengeTitle: ['ما مجموع', 'هذه المبيعات؟'], challengeAnswer: 'اكتشف النتيجة بنفسك',
       tutorialsEyebrow: 'بايثون في التطبيق', tutorialsTitle: 'حلّ سؤالك البرمجي التالي.', allTutorials: 'كل التطبيقات العملية',
       finalEyebrow: 'البداية سطر واحد.', finalTitle: 'هل نكتبه معًا؟', install: 'ثبّت بايثون',
+    },
+  },
+  'pt-BR': {
+    languages: 'Escolher idioma', courseNavigation: 'Navegação entre aulas', previousLesson: 'Aula anterior', nextLesson: 'Próxima aula',
+    skip: 'Ir para o conteúdo', home: 'Início', logoHome: 'inskillpython, página inicial',
+    navigation: 'Navegação principal', mobileNavigation: 'Menu do celular', footerNavigation: 'Navegação do rodapé',
+    learn: 'Aprender', reference: 'Referência', tutorials: 'Tutoriais', exercises: 'Exercícios',
+    start: 'Começar', menu: 'Menu', about: 'Sobre', learnPython: 'Aprender Python',
+    footerMotto: 'Entenda. Experimente. Crie.', footerNote: 'Recursos gratuitos em português do Brasil.', source: 'Código-fonte',
+    breadcrumbs: 'Caminho da página', by: 'Por', updated: 'Atualizado em', reading: 'MIN DE LEITURA', minutes: 'min',
+    practice: 'Resolver exercício', openLesson: 'Abrir aula', next: 'Sua próxima linha.',
+    toc: 'NESTA AULA', tocLabel: 'Conteúdo da aula', tryFile: 'Abra um arquivo .py', tryExample: 'e experimente cada exemplo.',
+    oneExample: 'exemplo verificado', manyExamples: 'exemplos verificados', standardLibrary: 'Biblioteca padrão', download: 'Baixar o código',
+    copy: 'Copiar', copied: 'Copiado!', copyLabel: 'Copiar este exemplo de código', copiedStatus: 'Código copiado para a área de transferência.', copyError: 'Selecione o código para copiá-lo manualmente.',
+    categorySuffix: 'gratuitos em português',
+    errorTitle: 'Página não encontrada | InSkill Python', errorDescription: 'Não encontramos esta página. Continue pelos cursos gratuitos de Python e pelos exercícios resolvidos para iniciantes.',
+    errorEyebrow: 'ERRO 404', errorHeading: ['Esta linha', 'ainda vai ser escrita.'], errorText: 'Não encontramos a página solicitada. Retome seu caminho pela trilha de Python.', errorAction: 'Ver as aulas',
+    homePage: {
+      title: 'Aprenda Python do zero em português grátis | InSkill Python', description: 'Aprenda Python do zero em português do Brasil com aulas gratuitas, exemplos para baixar e exercícios resolvidos. Das variáveis ao seu primeiro projeto.',
+      eyebrow: 'APRENDA PYTHON EM PORTUGUÊS', heading: ['Python.', 'Uma linha', 'por vez.'],
+      intro: 'Sua primeira variável. Seu primeiro laço. A primeira vez que tudo funciona. Avance com explicações claras e código para experimentar.',
+      begin: 'Começar a aprender', browse: 'Explorar as aulas', free: 'Grátis', noAccount: 'Sem cadastro', pace: 'No seu ritmo',
+      result: 'RESULTADO', editorNote: '5 linhas. E uma ideia a mais.', editorCaption: 'Leia o código. Experimente. Mude uma linha.',
+      output: ['Olá, Lina!', 'Olá, Sam!'],
+      example: '# Seu primeiro laço em Python\nnomes = ["Lina", "Sam"]\n\nfor nome in nomes:\n    print(f"Olá, {nome}!")',
+      principles: ['Entenda os fundamentos', 'Pratique com exemplos', 'Ganhe autonomia para criar'],
+      guideEyebrow: 'O GUIA COMPLETO DE PYTHON 3', guideTitle: 'Os fundamentos em um só lugar.', guideIntro: 'Sintaxe, coleções, funções, módulos e ferramentas do dia a dia. Use o índice para encontrar cada assunto.', guideAction: 'Abrir o guia',
+      courseEyebrow: 'A TRILHA PARA INICIANTES', courseTitle: ['Uma base sólida.', 'O próximo passo é seu.'], courseIntro: 'Está começando do zero? Siga as aulas na ordem e execute cada exemplo no seu computador.',
+      practiceEyebrow: 'SUA VEZ DE PROGRAMAR', practiceTitle: ['Um laço.', 'Três pequenos desafios.'], practiceIntro: 'Percorra uma lista, faça um cálculo e leia um arquivo. Cada etapa tem uma dica e uma solução explicada.', practiceAction: 'Experimentar os exercícios', challenge: 'O DESAFIO', challengeTitle: ['Qual é o total', 'destas vendas?'], challengeAnswer: 'Descubra você mesmo',
+      tutorialsEyebrow: 'CÓDIGO NO DIA A DIA', tutorialsTitle: 'Destrave sua próxima linha.', allTutorials: 'Todos os tutoriais',
+      finalEyebrow: 'A PRIMEIRA LINHA É O COMEÇO.', finalTitle: 'Vamos escrever juntos?', install: 'Instalar Python',
     },
   },
 } as const;

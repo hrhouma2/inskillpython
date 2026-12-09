@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LessonCard from './LessonCard.astro';
 import { lessonKey, lessonUrl, sectionsFor } from '../lib/content';
-import { localPath, ui } from '../lib/i18n';
+import { localeInfo, localPath, ui } from '../lib/i18n';
 interface Props { lesson: CollectionEntry<'lessons'>; }
 const { lesson } = Astro.props;
 const locale = lesson.data.locale;
@@ -25,7 +25,7 @@ const schema = {
   inLanguage: locale,
   datePublished: (lesson.data.published ?? lesson.data.updated).toISOString(),
   dateModified: lesson.data.updated.toISOString(), mainEntityOfPage: canonical,
-  image: new URL(locale === 'ar' ? '/og-ar.png' : '/og.png', Astro.site).href,
+  image: new URL(localeInfo[locale].image, Astro.site).href,
   author: { '@type': 'Organization', name: 'InSkill Python', url: new URL(localPath('/a-propos/', locale), Astro.site).href },
   publisher: { '@id': `${Astro.site}#organization` },
 };
@@ -42,9 +42,9 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
     <header class="article-header"><p class="eyebrow">{lesson.data.label.toUpperCase()} <span>· {lesson.data.minutes} {text.reading}</span></p><h1>{lesson.data.title}</h1><p class="lead">{lesson.data.description}</p><p class="article-byline">{text.by} <a href={localPath('/a-propos/', locale)}>InSkill Python</a><span aria-hidden="true">·</span>{text.updated} <time datetime={lesson.data.updated.toISOString()}>{date}</time></p></header>
     {exampleCount > 0 && <div class="lesson-tools"><p><strong>{exampleCount} {exampleCount === 1 ? text.oneExample : text.manyExamples}</strong><span><bdi>Python 3.13</bdi> · {text.standardLibrary}</span></p><a class="download-link" href={localPath(`/exemples/${lessonKey(lesson)}.zip`, locale)} download>{text.download} <span aria-hidden="true">↓</span></a></div>}
     <div class="article-grid"><article class="prose" data-copy={text.copy} data-copied={text.copied} data-copy-label={text.copyLabel} data-copied-status={text.copiedStatus} data-copy-error={text.copyError}><Content /><p id="copy-status" class="sr-only" role="status"></p></article><aside class="toc"><p class="eyebrow">{text.toc}</p><nav aria-label={text.tocLabel}>{headings.filter((heading) => heading.depth === 2).map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav><div class="toc-note"><span aria-hidden="true">&gt;_</span><p>{text.tryFile}<br />{text.tryExample}</p></div></aside></div>
-    {(previous || next) && <nav class="course-navigation" aria-label={locale === 'ar' ? 'التنقل بين الدروس' : 'Navigation entre les leçons'}>
-      {previous && <a href={lessonUrl(previous)}><span>{locale === 'ar' ? 'الدرس السابق' : 'Leçon précédente'}</span><strong>{previous.data.title}</strong></a>}
-      {next && <a href={lessonUrl(next)}><span>{locale === 'ar' ? 'الدرس التالي' : 'Leçon suivante'}</span><strong>{next.data.title}</strong></a>}
+    {(previous || next) && <nav class="course-navigation" aria-label={text.courseNavigation}>
+      {previous && <a href={lessonUrl(previous)}><span>{text.previousLesson}</span><strong>{previous.data.title}</strong></a>}
+      {next && <a href={lessonUrl(next)}><span>{text.nextLesson}</span><strong>{next.data.title}</strong></a>}
     </nav>}
   </div>
   {related.length > 0 && <section class="section container"><div class="section-heading"><h2>{text.next}</h2></div><div class="card-grid two-columns">{related.map((item) => <LessonCard lesson={item} />)}</div></section>}
