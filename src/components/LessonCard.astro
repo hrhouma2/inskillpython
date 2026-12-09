@@ -2,13 +2,13 @@
 import type { CollectionEntry } from 'astro:content';
 import { lessonUrl } from '../lib/content';
 import { ui } from '../lib/i18n';
-interface Props { lesson: CollectionEntry<'lessons'>; }
-const { lesson } = Astro.props;
+interface Props { lesson: CollectionEntry<'lessons'>; heading?: 'h2' | 'h3'; }
+const { lesson, heading: Heading = 'h3' } = Astro.props;
 const text = ui[lesson.data.locale];
 ---
 <a class="lesson-card" href={lessonUrl(lesson)}>
   <div class="card-meta"><span>{lesson.data.label}</span><span>{lesson.data.minutes} {text.minutes}</span></div>
-  <h3>{lesson.data.title}</h3>
+  <Heading>{lesson.data.title}</Heading>
   <p>{lesson.data.description}</p>
   <span class="card-action">{lesson.data.category === 'exercices' ? text.practice : text.openLesson} <span aria-hidden="true">↗</span></span>
 </a>

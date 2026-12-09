@@ -76,7 +76,7 @@ for (const [url, $] of pages) {
           assert.equal(entry.position, index + 1);
           const card = $('.category-list .lesson-card').eq(index);
           assert.equal(entry.url, new URL(card.attr('href'), origin).href);
-          assert.equal(entry.name, card.find('h3').text());
+          assert.equal(entry.name, card.find('h2').text());
         });
       }
     }
