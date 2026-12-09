@@ -6,7 +6,8 @@ interface Props { lesson: CollectionEntry<'lessons'>; heading?: 'h2' | 'h3'; }
 const { lesson, heading: Heading = 'h3' } = Astro.props;
 const text = ui[lesson.data.locale];
 ---
-<a class="lesson-card" href={lessonUrl(lesson)}>
+<a class="lesson-card reveal" href={lessonUrl(lesson)}>
+  <span class="lesson-emblem" aria-hidden="true">{({ cours: '>_', tutoriels: '{ }', exercices: '↗', guides: '[ ]' })[lesson.data.category]}</span>
   <div class="card-meta"><span>{lesson.data.label}</span><span>{lesson.data.minutes} {text.minutes}</span></div>
   <Heading>{lesson.data.title}</Heading>
   <p>{lesson.data.description}</p>

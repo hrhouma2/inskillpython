@@ -5,6 +5,11 @@ import Base from '../layouts/Base.astro';
 import LessonCard from '../components/LessonCard.astro';
 import { localPath, ui, type Locale } from '../lib/i18n';
 import { gamesText } from '../lib/games';
+import { visualText } from '../lib/visuals';
+import { Image } from 'astro:assets';
+import mascot from '../assets/python-mascot.png';
+import arcade from '../assets/python-arcade.png';
+import MotionToggle from './MotionToggle.astro';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const text = ui[locale].homePage;
@@ -21,14 +26,17 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
       <div class="hero-actions"><a class="button" href={localPath('/cours/installer-python/', locale)}>{text.begin} <span aria-hidden="true">↗</span></a><a class="text-link" href={localPath('/cours/', locale)}>{text.browse} <span aria-hidden="true">→</span></a></div>
       <p class="hero-note"><span aria-hidden="true">✓</span> {text.free} <span aria-hidden="true">·</span> {text.noAccount} <span aria-hidden="true">·</span> {text.pace}</p>
     </div>
-    <div class="hero-visual">
-      <div class="editor" dir="ltr">
+    <div class="hero-visual hero-studio">
+      <div class="mascot-orbit" aria-hidden="true"></div>
+      <Image class="mascot-art" src={mascot} alt={visualText[locale].mascotAlt} width={650} widths={[360, 520, 650, 1000]} sizes="(max-width: 800px) 90vw, 48vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
+      <span class="studio-sticker" aria-hidden="true">&lt;/&gt;</span>
+      <div class="editor studio-editor" dir="ltr">
         <div class="editor-top"><span><span class="editor-dot" aria-hidden="true"></span> {locale === 'ar' ? 'hello.py' : locale === 'pt-BR' ? 'ola.py' : 'bonjour.py'}</span><span>Python 3</span></div>
         <div class="editor-code"><Code code={text.example} lang="python" theme="github-dark-high-contrast" /></div>
         <div class="editor-output" dir={locale === 'ar' ? 'rtl' : 'ltr'}><div class="output-label"><span class="status-dot" aria-hidden="true"></span> {text.result}</div><samp>{text.output[0]}<br />{text.output[1]}</samp></div>
         <div class="editor-bottom" dir={locale === 'ar' ? 'rtl' : 'ltr'}><span>{text.editorNote}</span><span aria-hidden="true">↵</span></div>
       </div>
-      <div class="visual-caption"><span class="caption-line" aria-hidden="true"></span><span>{text.editorCaption}</span></div>
+      <div class="studio-caption"><span>{visualText[locale].codeLive}</span><MotionToggle locale={locale} /></div>
     </div>
   </section>
   <div class="principles"><div class="container principles-inner">{text.principles.map((principle) => <span>{principle}</span>)}</div></div>
@@ -55,7 +63,7 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
     </div>
   </section>}
   <section class="container reference-banner"><div><p class="eyebrow">{text.guideEyebrow}</p><h2>{text.guideTitle}</h2><p>{text.guideIntro}</p></div><a class="button" href={localPath('/guides/python-reference-complete/', locale)}>{text.guideAction} <span aria-hidden="true">↗</span></a></section>
-  <section class="container reference-banner"><div><p class="eyebrow">{gamesText[locale].eyebrow}</p><h2>{gamesText[locale].homeTitle}</h2><p>{gamesText[locale].homeIntro}</p></div><a class="button" href={localPath('/jeux/', locale)}>{gamesText[locale].nav} <span aria-hidden="true">↗</span></a></section>
+  <section class="container arcade-banner reveal"><div><p class="eyebrow">{gamesText[locale].eyebrow}</p><h2>{gamesText[locale].homeTitle}</h2><p>{gamesText[locale].homeIntro}</p><a class="button button-lime" href={localPath('/jeux/', locale)}>{gamesText[locale].nav} <span aria-hidden="true">↗</span></a></div><Image src={arcade} alt={visualText[locale].arcadeAlt} width={520} widths={[320,520,900]} sizes="(max-width: 760px) 90vw, 42vw" format="webp" quality={78} loading="lazy" /></section>
   <section class="section container" aria-labelledby="cours-title">
     <div class="section-heading"><div><p class="eyebrow">{text.courseEyebrow}</p><h2 id="cours-title">{text.courseTitle[0]}<br />{text.courseTitle[1]}</h2></div><p>{text.courseIntro}</p></div>
     <div class="card-grid">{courses.map((lesson) => <LessonCard lesson={lesson} />)}</div>

@@ -1,0 +1,9 @@
+---
+import type { Locale } from '../lib/i18n';
+import { visualText } from '../lib/visuals';
+interface Props { locale: Locale }
+const text = visualText[Astro.props.locale];
+---
+<button type="button" class="motion-toggle" data-motion-toggle data-on={text.on} data-off={text.off} data-reduced={text.reduced} aria-label={text.on} aria-pressed="true">
+  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><g class="motion-pause"><rect x="5" y="4" width="3" height="12" rx="1"/><rect x="12" y="4" width="3" height="12" rx="1"/></g><path class="motion-play" d="M6 3.5 16 10 6 16.5Z"/></svg><span>{text.motion}</span>
+</button>

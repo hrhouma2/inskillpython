@@ -1,0 +1,21 @@
+---
+import type { Locale } from '../lib/i18n';
+import { visualText } from '../lib/visuals';
+import MotionToggle from './MotionToggle.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = visualText[locale];
+---
+<section class="class-lab reveal" aria-labelledby="class-lab-title">
+  <div class="class-lab-heading"><div><p class="eyebrow">{text.lab}</p><h2 id="class-lab-title">{text.classTitle}</h2></div><MotionToggle locale={locale} /></div>
+  <p>{text.classIntro}</p>
+  <figure class="class-diagram" aria-label={text.illustration}>
+    <div class="class-node model-node"><span class="node-tag">{text.model}</span><code dir="ltr">class Progression:</code><div class="node-methods" dir="ltr"><span>__init__(self, prenom)</span><span>terminer(self, lecon)</span><span>nombre_lecons(self)</span></div></div>
+    <div class="class-connectors" aria-hidden="true"><span></span><span></span><b>↗</b><b>↘</b></div>
+    <div class="instance-stack">
+      <div class="class-node instance-node"><span class="node-tag">{text.instance} 01</span><code dir="ltr">prenom = "Lina"</code><div class="instance-lessons" dir="ltr"><span>Variables <b>✓</b></span><span>Boucles <b>✓</b></span></div></div>
+      <div class="class-node instance-node"><span class="node-tag">{text.instance} 02</span><code dir="ltr">prenom = "Sam"</code><div class="instance-lessons" dir="ltr"><span>[]</span></div></div>
+    </div>
+    <figcaption>{text.ownData} <span aria-hidden="true">↗</span></figcaption>
+  </figure>
+</section>

@@ -39,6 +39,10 @@ Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 p
 
 ## Publication
 
+Les illustrations 3D sont conservées dans `src/assets` et transformées par Astro en WebP avec plusieurs résolutions. Les images de début de page sont prioritaires ; l’image plus bas dans l’accueil est chargée à la demande. Les aperçus animés sont des éléments HTML/SVG légers. Les illustrations du jeu sont décoratives ; l’état et les annonces accessibles proviennent toujours du moteur Python.
+
+Le bouton « Animations » synchronise les commandes de la page et conserve le choix dans `localStorage` sous `inskill-motion`. La préférence système de réduction des mouvements est prioritaire. Le contenu reste visible sans JavaScript et pendant les transitions. L’animation se met en pause lorsque l’onglet est masqué. Le cours sur les classes propose un schéma illustratif de `Progression` et de deux instances indépendantes.
+
 Les routes `/jeux/`, `/ar/jeux/` et `/pt-br/jeux/` présentent trois jeux et un tutoriel Tkinter. Les règles sont dans `public/jeux/code/*.py` : ce sont les mêmes fichiers qui sont affichés, téléchargés et exécutés par le navigateur. Le contrôle `check-games.py` vérifie les règles, les scores, la validation et les grilles. Sur un poste avec un affichage Tk disponible, `python scripts/check-games.py --gui` vérifie aussi les boutons de la fenêtre réelle.
 
 Pyodide 314.0.8 est chargé depuis le CDN officiel jsDelivr uniquement au clic sur « Lancer le jeu ». Un module worker exécute le Python pour garder l’interface réactive. Les boutons HTML et le rendu sont gérés en JavaScript ; les règles et les scores restent en Python. Aucun compte, score distant ou serveur d’exécution n’est nécessaire. Le chargement affiche ses états, propose une annulation et permet de réessayer après une erreur. Les fichiers Python portent un en-tête `noindex`. Tkinter concerne la version sur ordinateur et n’est pas présenté comme une bibliothèque navigateur.

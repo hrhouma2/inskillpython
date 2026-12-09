@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LessonCard from './LessonCard.astro';
+import ClassDiagram from './ClassDiagram.astro';
 import { lessonKey, lessonUrl, sectionsFor } from '../lib/content';
 import { localeInfo, localPath, ui } from '../lib/i18n';
 interface Props { lesson: CollectionEntry<'lessons'>; }
@@ -41,6 +42,7 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
     <nav class="breadcrumbs" aria-label={text.breadcrumbs}><a href={localPath('/', locale)}>{text.home}</a><span aria-hidden="true">/</span><a href={localPath(`/${lesson.data.category}/`, locale)}>{section.name}</a><span aria-hidden="true">/</span><span>{lesson.data.label}</span></nav>
     <header class="article-header"><p class="eyebrow">{lesson.data.label.toUpperCase()} <span>· {lesson.data.minutes} {text.reading}</span></p><h1>{lesson.data.title}</h1><p class="lead">{lesson.data.description}</p><p class="article-byline">{text.by} <a href={localPath('/a-propos/', locale)}>InSkill Python</a><span aria-hidden="true">·</span>{text.updated} <time datetime={lesson.data.updated.toISOString()}>{date}</time></p></header>
     {exampleCount > 0 && <div class="lesson-tools"><p><strong>{exampleCount} {exampleCount === 1 ? text.oneExample : text.manyExamples}</strong><span><bdi>Python 3.13</bdi> · {text.standardLibrary}</span></p><a class="download-link" href={localPath(`/exemples/${lessonKey(lesson)}.zip`, locale)} download>{text.download} <span aria-hidden="true">↓</span></a></div>}
+    {lessonKey(lesson) === 'classes-objets-python' && <ClassDiagram locale={locale} />}
     <div class="article-grid"><article class="prose" data-copy={text.copy} data-copied={text.copied} data-copy-label={text.copyLabel} data-copied-status={text.copiedStatus} data-copy-error={text.copyError}><Content /><p id="copy-status" class="sr-only" role="status"></p></article><aside class="toc"><p class="eyebrow">{text.toc}</p><nav aria-label={text.tocLabel}>{headings.filter((heading) => heading.depth === 2).map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav><div class="toc-note"><span aria-hidden="true">&gt;_</span><p>{text.tryFile}<br />{text.tryExample}</p></div></aside></div>
     {(previous || next) && <nav class="course-navigation" aria-label={text.courseNavigation}>
       {previous && <a href={lessonUrl(previous)}><span>{text.previousLesson}</span><strong>{previous.data.title}</strong></a>}

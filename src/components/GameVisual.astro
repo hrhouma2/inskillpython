@@ -1,0 +1,13 @@
+---
+import GameGlyph from './GameGlyph.astro';
+interface Props { game: string; preview?: boolean }
+const { game, preview = false } = Astro.props;
+---
+<div class:list={['game-visual', `visual-${game}`, { 'game-preview': preview }]} aria-hidden="true" dir="ltr">
+  <div class="scene-grid"></div><span class="scene-tag">{game === 'tkinter-plus-ou-moins' ? 'TKINTER / UI' : 'PYTHON / PLAY'}</span>
+  {game === 'plus-ou-moins' && <><div class="number-orbit orbit-one"></div><div class="number-orbit orbit-two"></div><div class="number-display" data-visual-number>?</div><span class="number-chip chip-a">01</span><span class="number-chip chip-b">100</span><div class="number-track"><span></span></div></>}
+  {game === 'pierre-feuille-ciseaux' && <><div class="rps-visual-hand hand-rock"><GameGlyph kind="rock" /></div><div class="rps-visual-hand hand-paper"><GameGlyph kind="paper" /></div><div class="rps-visual-hand hand-scissors"><GameGlyph kind="scissors" /></div><span class="scene-vs">×</span></>}
+  {game === 'morpion' && <div class="demo-board">{['X','O','X','','X','O','O','','X'].map((symbol, index) => <span class:list={['demo-cell', { 'demo-x': symbol === 'X', 'demo-o': symbol === 'O' }]} style={`--step: ${index}`}><b>{symbol}</b></span>)}<div class="demo-win-line"></div></div>}
+  {game === 'tkinter-plus-ou-moins' && <div class="window-visual"><GameGlyph kind="window" /><div class="mini-window-controls"><span>42</span><i></i></div></div>}
+  <span class="scene-corner">&gt;_</span>
+</div>

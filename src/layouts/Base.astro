@@ -3,6 +3,8 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import headingFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/visual.css';
+import MotionToggle from '../components/MotionToggle.astro';
 import { basePath, localeInfo, locales, localPath, ui, type Locale } from '../lib/i18n';
 import { gamesText } from '../lib/games';
 
@@ -48,6 +50,7 @@ const graph = [
     </>}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#f6f7f0" />
+    <script is:inline>try { document.documentElement.dataset.motion = matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('inskill-motion') === 'off' ? 'off' : 'on'; } catch { document.documentElement.dataset.motion = 'off'; }</script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     {locale !== 'ar' && <>
       <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
@@ -99,7 +102,8 @@ const graph = [
         <div><a class="logo" href={homeUrl}>inskill<span class="logo-python">python</span><span class="logo-dot">.</span></a><p>{text.footerMotto}</p></div>
         <nav aria-label={text.footerNavigation}><a href={localPath('/cours/', locale)}>{text.learnPython}</a><a href={localPath('/tutoriels/', locale)}>{text.tutorials}</a><a href={localPath('/exercices/', locale)}>{text.exercises}</a><a href={localPath('/jeux/', locale)}>{gamesText[locale].nav}</a><a href={localPath('/a-propos/', locale)}>{text.about}</a></nav>
       </div>
-      <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} InSkill Python</span><span>{text.footerNote}</span><a href="https://github.com/hrhouma2/inskillpython">{text.source} ↗</a></div>
+      <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} InSkill Python</span><span>{text.footerNote}</span><MotionToggle locale={locale} /><a href="https://github.com/hrhouma2/inskillpython">{text.source} ↗</a></div>
     </footer>
   </body>
 </html>
+<script>import '../scripts/visual-effects';</script>

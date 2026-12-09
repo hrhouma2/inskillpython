@@ -2,6 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { localPath, ui, type Locale } from '../lib/i18n';
 import { gamePages, gameLessons, gamesText } from '../lib/games';
+import { visualText } from '../lib/visuals';
+import { Image } from 'astro:assets';
+import arcade from '../assets/python-arcade.png';
+import MotionToggle from './MotionToggle.astro';
+import GameVisual from './GameVisual.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = gamesText[locale];
@@ -11,12 +16,13 @@ const schema = { '@type': 'CollectionPage', mainEntity: {
 } };
 ---
 <Base locale={locale} title={`${text.title} | InSkill Python`} description={text.description} schema={schema}>
-  <section class="container category-hero">
+  <section class="container category-hero arcade-hero">
     <nav class="breadcrumbs" aria-label={ui[locale].breadcrumbs}><a href={localPath('/', locale)}>{ui[locale].home}</a><span aria-hidden="true">/</span><span>{text.nav}</span></nav>
-    <p class="eyebrow">{text.eyebrow}</p><h1>{text.title}</h1><p class="lead">{text.intro}</p>
+    <div class="arcade-hero-grid"><div><p class="eyebrow">{text.eyebrow}</p><h1>{text.title}</h1><p class="lead">{text.intro}</p><a class="button" href="#les-jeux">{text.play} <span aria-hidden="true">↓</span></a></div><div class="arcade-art"><Image src={arcade} alt={visualText[locale].arcadeAlt} width={680} widths={[360,520,680,1000]} sizes="(max-width: 800px) 92vw, 49vw" format="webp" quality={80} loading="eager" fetchpriority="high" /><MotionToggle locale={locale} /></div></div>
   </section>
-  <section class="container category-list" aria-label={text.nav}><div class="card-grid two-columns">
-    {gamePages.map((slug, index) => <a class="lesson-card" href={localPath(`/jeux/${slug}/`, locale)}>
+  <section id="les-jeux" class="container category-list arcade-list" aria-label={text.nav}><div class="card-grid two-columns">
+    {gamePages.map((slug, index) => <a class="lesson-card arcade-card reveal" href={localPath(`/jeux/${slug}/`, locale)}>
+      <GameVisual game={slug} preview />
       <div class="card-meta"><span>{slug === 'tkinter-plus-ou-moins' ? text.guide : 'Python · Pyodide'}</span><span>0{index + 1}</span></div>
       <h2>{gameLessons[locale][slug].title}</h2><p>{gameLessons[locale][slug].description}</p>
       <div class="card-action">{slug === 'tkinter-plus-ou-moins' ? text.openGuide : text.play}<span aria-hidden="true">↗</span></div>
