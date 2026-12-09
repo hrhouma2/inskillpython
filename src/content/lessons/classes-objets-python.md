@@ -77,4 +77,4 @@ Commencez avec un modèle simple. Vous pourrez ensuite explorer l’encapsulatio
 
 Ajoutez une méthode `recommencer` qui vide la liste des leçons terminées. Testez une progression vide, une progression avec deux leçons et l’ajout répété du même titre.
 
-Le [cours de Vincent Archambault sur les classes](https://archambaultv.github.io/programmation-python/docs/category/classes) propose une progression vers l’encapsulation, les méthodes spéciales, l’héritage et la composition. La [documentation Python sur les classes](https://docs.python.org/fr/3/tutorial/classes.html) détaille les mécanismes du langage.
+Le [cours de Vincent Archambault-Bouffard sur les classes](https://archambaultv.github.io/programmation-python/docs/category/classes) propose une progression vers l’encapsulation, les méthodes spéciales, l’héritage et la composition. La [documentation Python sur les classes](https://docs.python.org/fr/3/tutorial/classes.html) détaille les mécanismes du langage.

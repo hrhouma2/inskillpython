@@ -53,7 +53,7 @@ La progression suivante peut couvrir les modules, les environnements virtuels, l
 La documentation Python est liée au bas des leçons concernées. Le cours sur les classes fourni dans la conversation a servi à situer les thèmes de programmation objet. Le tutoriel du site possède ses propres explications et exemples. Le notebook partagé sur les boucles a permis de compléter la couverture des dictionnaires, de `break` et de `continue`. Les autres dossiers partagés ont été repérés par leur thème.
 
 - [Documentation Python en français](https://docs.python.org/fr/3/)
-- [Classes, cours de Vincent Archambault](https://archambaultv.github.io/programmation-python/docs/category/classes)
+- [Classes, cours de Vincent Archambault-Bouffard](https://archambaultv.github.io/programmation-python/docs/category/classes)
 - [Guide SEO Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=fr)
 - [Documentation des déclencheurs Vercel](https://vercel.com/docs/deploy-hooks)
 
