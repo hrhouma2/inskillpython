@@ -4,6 +4,7 @@ import { Code } from 'astro:components';
 import Base from '../layouts/Base.astro';
 import LessonCard from '../components/LessonCard.astro';
 import { localPath, ui, type Locale } from '../lib/i18n';
+import { gamesText } from '../lib/games';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const text = ui[locale].homePage;
@@ -54,6 +55,7 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
     </div>
   </section>}
   <section class="container reference-banner"><div><p class="eyebrow">{text.guideEyebrow}</p><h2>{text.guideTitle}</h2><p>{text.guideIntro}</p></div><a class="button" href={localPath('/guides/python-reference-complete/', locale)}>{text.guideAction} <span aria-hidden="true">↗</span></a></section>
+  <section class="container reference-banner"><div><p class="eyebrow">{gamesText[locale].eyebrow}</p><h2>{gamesText[locale].homeTitle}</h2><p>{gamesText[locale].homeIntro}</p></div><a class="button" href={localPath('/jeux/', locale)}>{gamesText[locale].nav} <span aria-hidden="true">↗</span></a></section>
   <section class="section container" aria-labelledby="cours-title">
     <div class="section-heading"><div><p class="eyebrow">{text.courseEyebrow}</p><h2 id="cours-title">{text.courseTitle[0]}<br />{text.courseTitle[1]}</h2></div><p>{text.courseIntro}</p></div>
     <div class="card-grid">{courses.map((lesson) => <LessonCard lesson={lesson} />)}</div>

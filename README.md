@@ -31,12 +31,17 @@ npm run dev
 npm run check
 npm run build
 python scripts/check-examples.py --archives
+python scripts/check-games.py
 npm run check:seo
 ```
 
 Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 principal, les URL canoniques, les liens internes, les ancres, le JSON-LD et le sitemap. Le contrôle Python exécute chaque bloc de code dans un dossier temporaire, avec une limite de durée. L’option `--archives` compare aussi les fichiers ZIP générés au code des leçons. Le CSV fourni est disponible pour les exemples qui lisent un fichier. Pour vérifier uniquement les exemples avant construction, la commande `python scripts/check-examples.py` reste disponible.
 
 ## Publication
+
+Les routes `/jeux/`, `/ar/jeux/` et `/pt-br/jeux/` présentent trois jeux et un tutoriel Tkinter. Les règles sont dans `public/jeux/code/*.py` : ce sont les mêmes fichiers qui sont affichés, téléchargés et exécutés par le navigateur. Le contrôle `check-games.py` vérifie les règles, les scores, la validation et les grilles. Sur un poste avec un affichage Tk disponible, `python scripts/check-games.py --gui` vérifie aussi les boutons de la fenêtre réelle.
+
+Pyodide 314.0.8 est chargé depuis le CDN officiel jsDelivr uniquement au clic sur « Lancer le jeu ». Un module worker exécute le Python pour garder l’interface réactive. Les boutons HTML et le rendu sont gérés en JavaScript ; les règles et les scores restent en Python. Aucun compte, score distant ou serveur d’exécution n’est nécessaire. Le chargement affiche ses états, propose une annulation et permet de réessayer après une erreur. Les fichiers Python portent un en-tête `noindex`. Tkinter concerne la version sur ordinateur et n’est pas présenté comme une bibliothèque navigateur.
 
 La construction enrichit le sitemap avec les dates éditoriales `dateModified` des articles. Les pages de catégorie utilisent la date la plus récente des articles qu’elles présentent. Aucune date de construction n’est utilisée comme date éditoriale. Le contrôle SEO vérifie ces dates, les listes de contenus structurées et l’accessibilité de chaque page par les liens depuis l’accueil. Les catégories arabes proposent un parcours et des conseils de mise en pratique.
 

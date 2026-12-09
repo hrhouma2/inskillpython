@@ -7,6 +7,10 @@
   "git": { "deploymentEnabled": false },
   "headers": [
     {
+      "source": "/jeux/code/:file.py",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
       "source": "/pt-br/exemples/:file.zip",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },

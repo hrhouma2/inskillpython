@@ -1,0 +1,7 @@
+---
+import PythonGame from '../../../components/PythonGame.astro';
+import { gamePages } from '../../../lib/games';
+export function getStaticPaths() { return gamePages.map((slug) => ({ params: { slug }, props: { slug } })); }
+const { slug } = Astro.props;
+---
+<PythonGame locale="pt-BR" slug={slug} />

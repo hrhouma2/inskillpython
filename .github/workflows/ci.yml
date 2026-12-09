@@ -33,6 +33,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: python scripts/check-examples.py --archives
+      - run: python scripts/check-games.py
       - run: npm run check:seo
         env:
           ASTRO_TELEMETRY_DISABLED: '1'

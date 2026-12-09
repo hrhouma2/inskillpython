@@ -4,6 +4,7 @@ import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-norm
 import headingFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { basePath, localeInfo, locales, localPath, ui, type Locale } from '../lib/i18n';
+import { gamesText } from '../lib/games';
 
 interface Props {
   title: string;
@@ -18,7 +19,7 @@ const frenchPath = basePath(Astro.url.pathname);
 const homeUrl = localPath('/', locale);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const active = frenchPath.split('/')[1];
-const navigation = [['cours', text.learn], ['guides/python-reference-complete', text.reference], ['tutoriels', text.tutorials], ['exercices', text.exercises]];
+const navigation = [['cours', text.learn], ['guides/python-reference-complete', text.reference], ['tutoriels', text.tutorials], ['exercices', text.exercises], ['jeux', gamesText[locale].nav]];
 const imageUrl = new URL(localeInfo[locale].image, Astro.site).href;
 const pageSchema = {
   '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical,
@@ -96,7 +97,7 @@ const graph = [
     <footer class="site-footer">
       <div class="container footer-main">
         <div><a class="logo" href={homeUrl}>inskill<span class="logo-python">python</span><span class="logo-dot">.</span></a><p>{text.footerMotto}</p></div>
-        <nav aria-label={text.footerNavigation}><a href={localPath('/cours/', locale)}>{text.learnPython}</a><a href={localPath('/tutoriels/', locale)}>{text.tutorials}</a><a href={localPath('/exercices/', locale)}>{text.exercises}</a><a href={localPath('/a-propos/', locale)}>{text.about}</a></nav>
+        <nav aria-label={text.footerNavigation}><a href={localPath('/cours/', locale)}>{text.learnPython}</a><a href={localPath('/tutoriels/', locale)}>{text.tutorials}</a><a href={localPath('/exercices/', locale)}>{text.exercises}</a><a href={localPath('/jeux/', locale)}>{gamesText[locale].nav}</a><a href={localPath('/a-propos/', locale)}>{text.about}</a></nav>
       </div>
       <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} InSkill Python</span><span>{text.footerNote}</span><a href="https://github.com/hrhouma2/inskillpython">{text.source} ↗</a></div>
     </footer>

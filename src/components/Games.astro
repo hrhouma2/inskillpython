@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { localPath, ui, type Locale } from '../lib/i18n';
+import { gamePages, gameLessons, gamesText } from '../lib/games';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const text = gamesText[locale];
+const schema = { '@type': 'CollectionPage', mainEntity: {
+  '@type': 'ItemList', name: text.nav, numberOfItems: gamePages.length,
+  itemListElement: gamePages.map((slug, index) => ({ '@type': 'ListItem', position: index + 1, name: gameLessons[locale][slug].title, url: new URL(localPath(`/jeux/${slug}/`, locale), Astro.site).href })),
+} };
+---
+<Base locale={locale} title={`${text.title} | InSkill Python`} description={text.description} schema={schema}>
+  <section class="container category-hero">
+    <nav class="breadcrumbs" aria-label={ui[locale].breadcrumbs}><a href={localPath('/', locale)}>{ui[locale].home}</a><span aria-hidden="true">/</span><span>{text.nav}</span></nav>
+    <p class="eyebrow">{text.eyebrow}</p><h1>{text.title}</h1><p class="lead">{text.intro}</p>
+  </section>
+  <section class="container category-list" aria-label={text.nav}><div class="card-grid two-columns">
+    {gamePages.map((slug, index) => <a class="lesson-card" href={localPath(`/jeux/${slug}/`, locale)}>
+      <div class="card-meta"><span>{slug === 'tkinter-plus-ou-moins' ? text.guide : 'Python · Pyodide'}</span><span>0{index + 1}</span></div>
+      <h2>{gameLessons[locale][slug].title}</h2><p>{gameLessons[locale][slug].description}</p>
+      <div class="card-action">{slug === 'tkinter-plus-ou-moins' ? text.openGuide : text.play}<span aria-hidden="true">↗</span></div>
+    </a>)}
+  </div></section>
+  <section class="container section prose"><h2>{text.libraries}</h2><p>{text.libraryIntro}</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">{text.tool}</th><th scope="col">{text.use}</th></tr></thead><tbody>{text.libraryRows.map(([name, detail]) => <tr><th scope="row">{name}</th><td>{detail}</td></tr>)}</tbody></table></div>
+    <p>{text.runtimeNote}</p>
+    <p>{text.sources} : <a href="https://pyodide.org/en/stable/">Pyodide</a> · <a href="https://docs.python.org/3/library/tkinter.html">Tkinter</a> · <a href="https://pygame-web.github.io/wiki/pygbag/">Pygbag</a>.</p>
+  </section>
+</Base>
