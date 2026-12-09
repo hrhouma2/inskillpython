@@ -7,6 +7,6 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') })],
   markdown: {
-    shikiConfig: { theme: 'github-dark' },
+    shikiConfig: { theme: 'github-dark-high-contrast' },
   },
 });

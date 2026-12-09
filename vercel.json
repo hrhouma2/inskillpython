@@ -4,6 +4,7 @@
   "buildCommand": "npm run check && npm run build && npm run check:seo",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "git": { "deploymentEnabled": false },
   "headers": [
     {
       "source": "/(.*)",
