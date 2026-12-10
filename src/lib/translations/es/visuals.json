@@ -1,0 +1,18 @@
+{
+  "motion": "Animaciones",
+  "on": "Animaciones activadas",
+  "off": "Animaciones desactivadas",
+  "reduced": "Animaciones reducidas según las preferencias de tu dispositivo",
+  "playground": "Tu espacio de juegos Python",
+  "codeLive": "Código. Ideas. Tu turno de jugar.",
+  "mascotAlt": "Mascota de una pitón verde en 3D rodeada de bloques de código y un tablero de tres en raya.",
+  "arcadeAlt": "Control de videojuegos verde, serpiente Python, tablero de tres en raya y objetos de piedra-papel-tijeras en 3D.",
+  "lab": "EL LABORATORIO PYTHON",
+  "learn": "Aprende construyendo.",
+  "classTitle": "Una clase. Dos objetos. Cada uno con sus datos.",
+  "classIntro": "La clase define el modelo. Cada instancia conserva sus propios datos. Completar una lección para Lina aquí no modifica el progreso de Sam.",
+  "model": "El modelo",
+  "instance": "Instancia",
+  "ownData": "Datos independientes",
+  "illustration": "Diagrama ilustrativo de la clase Progression"
+}

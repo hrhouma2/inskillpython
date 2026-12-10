@@ -5,6 +5,8 @@ import LessonCard from './LessonCard.astro';
 import { lessonUrl, sections, sectionsFor } from '../lib/content';
 import ArabicCategoryGuide from './ArabicCategoryGuide.astro';
 import PortugueseCategoryGuide from './PortugueseCategoryGuide.astro';
+import InternationalCategoryGuide from './InternationalCategoryGuide.astro';
+import { extraLocales, type ExtraLocale } from '../lib/locale-packs';
 import { localPath, ui, type Locale } from '../lib/i18n';
 interface Props { section: keyof typeof sections; locale: Locale; }
 const { section, locale } = Astro.props;
@@ -29,4 +31,5 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
   <section class="container category-list" aria-label={data.name}><div class:list={['card-grid', { 'two-columns': section !== 'cours' }]}>{lessons.map((lesson) => <LessonCard lesson={lesson} heading="h2" />)}</div></section>
   {locale === 'ar' && <ArabicCategoryGuide section={section} />}
   {locale === 'pt-BR' && <PortugueseCategoryGuide section={section} />}
+  {extraLocales.includes(locale as ExtraLocale) && <InternationalCategoryGuide locale={locale as ExtraLocale} section={section} />}
 </Base>

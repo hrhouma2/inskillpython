@@ -1,0 +1,94 @@
+{
+  "nav": "Juegos",
+  "title": "Juegos de Python en línea: juega, lee y aprende",
+  "description": "Juega a adivinar el número, piedra-papel-tijeras y tres en raya con Python en el navegador. Código fuente gratuito y guía de Tkinter para computadora.",
+  "eyebrow": "APRENDE JUGANDO",
+  "intro": "Un clic para jugar. Descubre las reglas escritas en Python, lee el código y crea tu propia versión.",
+  "play": "Jugar y comprender",
+  "guide": "Guía para computadora",
+  "openGuide": "Descubrir Tkinter",
+  "runtimeNote": "Python calcula las reglas y las puntuaciones con Pyodide. HTML y JavaScript controlan los botones y la presentación. Python solo se descarga al iniciar un juego; la primera carga necesita conexión a Internet.",
+  "start": "Iniciar el juego Python",
+  "loading": "Cargando Python… El primer inicio puede tardar un momento.",
+  "cancel": "Cancelar la carga",
+  "cancelled": "Carga cancelada. Puedes volver a intentarlo.",
+  "error": "No se pudo iniciar Python. Revisa tu conexión y vuelve a intentarlo.",
+  "retry": "Reintentar",
+  "reset": "Nueva partida",
+  "noJs": "Activa JavaScript para jugar aquí o descarga el archivo Python para jugar en tu computadora.",
+  "realPython": "Python en tu navegador",
+  "rules": "Cómo jugar",
+  "understand": "Cómo funciona el código",
+  "challenge": "Ahora modifica el juego",
+  "source": "El código Python del juego",
+  "download": "Descargar el archivo .py",
+  "terminal": "En tu computadora",
+  "terminalNote": "Instala Python, descarga el archivo y ejecuta el comando de abajo desde su carpeta. Esta versión funciona en la terminal y sus mensajes están en inglés. El navegador usa exactamente la misma clase Game.",
+  "tkinterTerminal": "Este archivo abre una ventana en tu computadora y no funciona en el navegador. Comprueba Tkinter con python -m tkinter. Si falta el módulo en Linux, instala el paquete Tkinter de tu distribución. Los mensajes del programa están en inglés.",
+  "related": "Sigue aprendiendo",
+  "moreGames": "Todos los juegos de Python",
+  "input": "Tu número, del 1 al 100",
+  "submit": "Comprobar",
+  "attempts": "Intentos",
+  "history": "Números probados",
+  "ready": "¡Tu turno!",
+  "higher": "Prueba un número mayor.",
+  "lower": "Prueba un número menor.",
+  "win": "¡Bien, encontraste el número!",
+  "invalid": "Introduce un número entero del 1 al 100.",
+  "rock": "Piedra",
+  "paper": "Papel",
+  "scissors": "Tijeras",
+  "player": "Tú",
+  "computer": "Computadora",
+  "rounds": "Rondas",
+  "rpsWin": "¡Ganaste esta ronda!",
+  "rpsLoss": "La computadora gana esta ronda.",
+  "draw": "Empate.",
+  "board": "Tablero de tres en raya: juegas con X",
+  "cell": "Casilla",
+  "empty": "vacía",
+  "turn": "Juegas con X. Elige una casilla libre.",
+  "xWins": "¡Alineaste tres X!",
+  "oWins": "La computadora alineó tres O.",
+  "libraries": "¿Cuándo usar Pyodide, Tkinter o Pygame?",
+  "libraryIntro": "Elige la herramienta según dónde deba funcionar tu programa.",
+  "libraryRows": [
+    [
+      "Pyodide",
+      "Ejecuta Python en el navegador y es el motor de estos tres juegos. La interfaz web se construye por separado."
+    ],
+    [
+      "Tkinter / ttk",
+      "Crea ventanas, botones y campos en Windows, macOS o Linux. Tkinter no está disponible en Pyodide."
+    ],
+    [
+      "Pygame-ce + Pygbag",
+      "Permite crear juegos 2D, adaptarlos y empaquetarlos para la web. Un siguiente paso para juegos con animación."
+    ]
+  ],
+  "tool": "Herramienta",
+  "use": "Uso",
+  "sources": "Documentación oficial",
+  "guideSteps": [
+    [
+      "Una ventana y sus widgets",
+      "Tk crea la ventana principal. Frame agrupa los elementos, Entry recibe el número, Button inicia una acción y Label muestra el resultado. ttk ofrece widgets con el aspecto del sistema."
+    ],
+    [
+      "Una función llamada en el momento adecuado",
+      "command=self.guess entrega una función al botón sin llamarla. No añadas paréntesis: se ejecutará al hacer clic. La tecla Enter utiliza la misma validación."
+    ],
+    [
+      "Un bucle de eventos",
+      "mainloop espera los clics y las teclas. Evita input(), time.sleep() y los bucles largos dentro de un callback porque bloquean la ventana. Para animar, programa el siguiente paso pequeño con after()."
+    ],
+    [
+      "Reglas separadas de la ventana",
+      "compare_guess no conoce los botones ni la ventana: valida el texto y devuelve un estado. Separar las reglas facilita las pruebas y permite cambiar la interfaz más adelante."
+    ]
+  ],
+  "guideChallenge": "Añade un límite de intentos y después un selector de dificultad. Mantén la validación en una función independiente y desactiva el botón al terminar.",
+  "homeTitle": "Juega con Python y descubre cómo funciona.",
+  "homeIntro": "Tres juegos gratuitos en el navegador, su código fuente y tu primera ventana de Tkinter para construir."
+}

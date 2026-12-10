@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "cours": {
+      "name": "Lecciones de Python",
+      "title": "Aprende Python desde cero, paso a paso.",
+      "description": "Lecciones gratuitas de Python para principiantes: instalación, variables, condiciones, bucles, listas, funciones, tuplas, entrada, diccionarios y excepciones.",
+      "intro": "Empieza por los fundamentos. Cada lección explica una idea, muestra un ejemplo que funciona y propone una pequeña tarea."
+    },
+    "tutoriels": {
+      "name": "Tutoriales de Python",
+      "title": "Tutoriales prácticos y pequeños proyectos de Python.",
+      "description": "Lee archivos CSV separados por punto y coma, corrige la indentación, elige colecciones, usa entornos virtuales y crea un proyecto con JSON en Python.",
+      "intro": "Elige un problema concreto, sigue los pasos y adapta el ejemplo a tu proyecto."
+    },
+    "exercices": {
+      "name": "Ejercicios de Python",
+      "title": "Ejercicios de Python para principiantes con soluciones.",
+      "description": "Practica con 15 ejercicios de Python para principiantes, 40 patrones y tres retos de bucles for. Pistas, soluciones explicadas y código descargable.",
+      "intro": "Inténtalo primero. Abre una pista cuando la necesites y compara tu razonamiento con la solución explicada."
+    },
+    "guides": {
+      "name": "Guías de Python",
+      "title": "Referencia de Python 3 con ejemplos prácticos.",
+      "description": "Consulta la referencia de Python 3: sintaxis, tipos, colecciones, funciones, módulos, excepciones y biblioteca estándar con ejemplos probados.",
+      "intro": "Mantén esta referencia cerca mientras programas. Usa el índice para encontrar un concepto y ejecuta su ejemplo."
+    }
+  },
+  "sectionGuides": {
+    "cours": {
+      "title": "Un recorrido que puedes seguir",
+      "text": "Empieza por instalar Python y guardar un programa. Estudia variables y decisiones, después bucles, listas y funciones. Continúa con tuplas, entrada de datos, diccionarios y errores. Antes de avanzar, cambia un ejemplo, predice el resultado y prueba una entrada vacía o un valor límite. No necesitas comprar programas ni crear una cuenta."
+    },
+    "exercices": {
+      "title": "Cómo aprovechar las soluciones",
+      "text": "Anota las entradas y el resultado esperado, resuelve un caso pequeño a mano y prueba tu código antes de abrir la solución. Los 15 ejercicios iniciales cubren cálculos, textos y colecciones. Los tres retos de bucles y los 40 patrones ayudan a razonar sobre la repetición. Varias soluciones pueden funcionar: comprueba sus resultados y explica tu algoritmo."
+    },
+    "tutoriels": {
+      "title": "De una idea a un programa útil",
+      "text": "Lee un CSV para trabajar con datos de una hoja de cálculo o crea el proyecto de notas y JSON para reunir validación, cálculo y archivos. Los tutoriales de colecciones ayudan a elegir listas, tuplas y diccionarios. Usa un entorno virtual para las dependencias e investiga los errores con el tutorial de indentación. Empieza con pocos datos cuyo resultado puedas calcular."
+    },
+    "guides": {
+      "title": "¿Referencia o curso para principiantes?",
+      "text": "Consulta la guía completa para recordar un método, operador o módulo de la biblioteca estándar. Si nunca has ejecutado un programa, empieza por las lecciones. Ejecuta un ejemplo, cambia la entrada y explica el nuevo resultado. Los archivos descargables permiten explorar los ejemplos junto a tu proyecto sin volver a la página."
+    }
+  },
+  "about": {
+    "title": "Acerca del proyecto y nuestro método de enseñanza | InSkill Python",
+    "description": "Descubre cómo se preparan y verifican las lecciones y ejemplos de InSkill Python. Recursos gratuitos, código probado y ejercicios explicados en español.",
+    "eyebrow": "ACERCA DEL PROYECTO",
+    "heading": "A programar se aprende programando.",
+    "lead": "InSkill Python ofrece recursos gratuitos para convertir una explicación en un programa que comprendes. Elige tu idioma y aprende a tu ritmo.",
+    "headings": [
+      "Nuestro método",
+      "Cómo se prepara el contenido",
+      "Ejemplos que puedes comprobar",
+      "Recursos que evolucionan",
+      "Empieza aquí",
+      "Datos de navegación"
+    ],
+    "paragraphs": [
+      "Cada lección se centra en un concepto. Empieza con un ejemplo breve, observa su resultado y modifica el programa. Los ejercicios incluyen pistas y soluciones explicadas para comprender el razonamiento en lugar de memorizar una respuesta.",
+      "Las explicaciones y los ejercicios se preparan con asistencia de IA. Las páginas citan sus referencias y utilizan ejemplos originales. La documentación de Python permite verificar los mecanismos y las API. Los identificadores, comentarios y resultados de los ejemplos mantienen su forma original para compararlos entre idiomas. Las explicaciones, pistas y navegación están traducidas.",
+      "Los bloques Python de las lecciones se ejecutan con Python 3.13 en GitHub Actions antes de publicar. Se comparan los resultados esperados cuando aparecen. Las descargas se generan desde el código publicado y se verifica su coherencia. Los ejemplos interactivos reciben entradas de prueba sin perder su uso en la terminal. En los juegos, Pyodide ejecuta las reglas Python y HTML y JavaScript controlan la interfaz.",
+      "Las páginas muestran su fecha de actualización y conservan por separado la primera publicación. El repositorio público contiene el código fuente y el historial editorial. Puedes informar de un error o sugerir una mejora mediante GitHub. Comprueba los términos técnicos en la documentación enlazada.",
+      "Instala Python y sigue las lecciones para principiantes. Mantén la referencia completa cerca y practica con los ejercicios resueltos. Puedes descargar los ejemplos y modificarlos en tu computadora sin cuenta ni suscripción.",
+      "Puedes leer sin cuenta ni formulario de registro. No hay herramientas de medición publicitaria instaladas. Vercel aloja el sitio. La preferencia de animación se guarda localmente en tu navegador. Al iniciar un juego se descarga Pyodide desde jsDelivr; los servicios externos y los sitios enlazados aplican sus propias políticas."
+    ],
+    "repository": "Código fuente e historial",
+    "report": "Informar de un error en GitHub",
+    "checks": "Verificaciones de publicación",
+    "languages": "Idiomas disponibles"
+  },
+  "archive": {
+    "input": "Algunos ejemplos piden datos por la terminal. entrees-exemples.json contiene las entradas de verificación, numeradas como los archivos de ejemplo.",
+    "count": "{count} ejemplos independientes, verificados con Python 3.13.",
+    "extract": "Extrae el archivo ZIP en una carpeta y abre una terminal allí.",
+    "windows": "En Windows, ejecuta por ejemplo `py exemple-01.py`.",
+    "unix": "En macOS o Linux, usa `python3 exemple-01.py`.",
+    "assertions": "Las instrucciones assert comprueban los resultados esperados.",
+    "explanation": "La lección explica cada ejemplo y los archivos que lee o crea."
+  }
+}

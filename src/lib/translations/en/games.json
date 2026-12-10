@@ -1,0 +1,94 @@
+{
+  "nav": "Games",
+  "title": "Python games online: play, read and learn",
+  "description": "Play three games running real Python in your browser: guess the number, rock-paper-scissors and tic-tac-toe. Free source code and a desktop Tkinter guide.",
+  "eyebrow": "LEARN BY PLAYING",
+  "intro": "Click to play. Explore the Python rules behind each game, read the source and build your own version.",
+  "play": "Play and understand",
+  "guide": "Desktop guide",
+  "openGuide": "Discover Tkinter",
+  "runtimeNote": "Python calculates the rules and scores through Pyodide. HTML and JavaScript handle the buttons and display. Python downloads only when you start a game; the first load needs an internet connection.",
+  "start": "Start the Python game",
+  "loading": "Loading Python… The first start may take a moment.",
+  "cancel": "Cancel loading",
+  "cancelled": "Loading cancelled. You can try again.",
+  "error": "Python could not start. Check your connection and try again.",
+  "retry": "Try again",
+  "reset": "New game",
+  "noJs": "Enable JavaScript to play here, or download the Python file to play on your computer.",
+  "realPython": "Python in your browser",
+  "rules": "How to play",
+  "understand": "How the code works",
+  "challenge": "Your turn to change the game",
+  "source": "The game's Python source",
+  "download": "Download the .py file",
+  "terminal": "On your computer",
+  "terminalNote": "Install Python, download the file, and run the command below in its folder. This version runs in the terminal and its messages are in English. The browser uses exactly the same Game class.",
+  "tkinterTerminal": "This file opens a window on your computer, not in the browser. Check Tkinter with python -m tkinter. If the module is missing on Linux, install the Tkinter package for your distribution. The program's messages are in English.",
+  "related": "Keep learning",
+  "moreGames": "All Python games",
+  "input": "Your number, from 1 to 100",
+  "submit": "Check",
+  "attempts": "Attempts",
+  "history": "Numbers tried",
+  "ready": "Your turn!",
+  "higher": "Try a higher number.",
+  "lower": "Try a lower number.",
+  "win": "Well done, you found it!",
+  "invalid": "Enter a whole number from 1 to 100.",
+  "rock": "Rock",
+  "paper": "Paper",
+  "scissors": "Scissors",
+  "player": "You",
+  "computer": "Computer",
+  "rounds": "Rounds",
+  "rpsWin": "You win this round!",
+  "rpsLoss": "The computer wins this round.",
+  "draw": "Draw.",
+  "board": "Tic-tac-toe board: you play X",
+  "cell": "Cell",
+  "empty": "empty",
+  "turn": "You play X. Choose an empty cell.",
+  "xWins": "You made a line of three Xs!",
+  "oWins": "The computer made a line of three Os.",
+  "libraries": "When should you use Pyodide, Tkinter or Pygame?",
+  "libraryIntro": "Choose the tool according to where your program needs to run.",
+  "libraryRows": [
+    [
+      "Pyodide",
+      "Runs Python in the browser. It powers these three games. The web interface is built separately."
+    ],
+    [
+      "Tkinter / ttk",
+      "Creates windows, buttons and input fields on Windows, macOS or Linux. Tkinter is not available in Pyodide."
+    ],
+    [
+      "Pygame-ce + Pygbag",
+      "Create 2D games, then adapt and package them for the web. A useful next step for games with animation."
+    ]
+  ],
+  "tool": "Tool",
+  "use": "Use",
+  "sources": "Official documentation",
+  "guideSteps": [
+    [
+      "A window and its widgets",
+      "Tk creates the main window. Frame groups the widgets, Entry receives a number, Button triggers an action and Label shows the result. ttk provides widgets with the system's appearance."
+    ],
+    [
+      "A function called at the right time",
+      "command=self.guess passes a function to the button without calling it. Leave out the parentheses so it runs when clicked. The Enter key uses the same validation."
+    ],
+    [
+      "An event loop",
+      "mainloop waits for clicks and key presses. Avoid input(), time.sleep() and long loops inside callbacks because they freeze the window. Schedule the next small animation step with after()."
+    ],
+    [
+      "Rules separate from the window",
+      "compare_guess does not know about buttons or windows. It validates text and returns a state. Separating the rules makes them easier to test and lets you change the interface later."
+    ]
+  ],
+  "guideChallenge": "Add a limit on attempts, then a difficulty setting. Keep validation in a separate function and disable the button when the game ends.",
+  "homeTitle": "Play with Python. Then look under the hood.",
+  "homeIntro": "Three free browser games, their source code, and your first desktop window to build with Tkinter."
+}

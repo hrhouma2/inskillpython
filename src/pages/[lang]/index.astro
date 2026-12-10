@@ -1,0 +1,7 @@
+---
+import Home from '../../components/Home.astro';
+import { extraLocalePaths } from '../../lib/locale-packs';
+export const getStaticPaths = extraLocalePaths;
+const { locale } = Astro.props;
+---
+<Home locale={locale} />

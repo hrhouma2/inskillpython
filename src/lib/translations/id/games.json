@@ -1,0 +1,94 @@
+{
+  "nav": "Gim",
+  "title": "Gim Python daring: main, baca, dan pelajari",
+  "description": "Mainkan tebak angka, batu-gunting-kertas, dan tic-tac-toe dengan Python di peramban. Kode sumber gratis dan panduan Tkinter untuk komputer.",
+  "eyebrow": "BELAJAR SAMBIL BERMAIN",
+  "intro": "Klik untuk bermain. Pelajari aturan yang ditulis dalam Python, baca kode sumbernya, lalu bangun versi Anda sendiri.",
+  "play": "Main dan pahami",
+  "guide": "Panduan untuk komputer",
+  "openGuide": "Kenali Tkinter",
+  "runtimeNote": "Aturan dan skor dihitung oleh Python melalui Pyodide. HTML dan JavaScript menangani tombol dan tampilan. Python hanya diunduh saat Anda memulai gim; pemuatan pertama memerlukan koneksi internet.",
+  "start": "Mulai gim Python",
+  "loading": "Memuat Python… Peluncuran pertama mungkin memerlukan waktu.",
+  "cancel": "Batalkan pemuatan",
+  "cancelled": "Pemuatan dibatalkan. Anda dapat mencoba lagi.",
+  "error": "Python gagal dijalankan. Periksa koneksi Anda dan coba lagi.",
+  "retry": "Coba lagi",
+  "reset": "Permainan baru",
+  "noJs": "Aktifkan JavaScript untuk bermain di sini atau unduh berkas Python untuk bermain di komputer.",
+  "realPython": "Python di peramban Anda",
+  "rules": "Cara bermain",
+  "understand": "Cara kerja kode",
+  "challenge": "Giliran Anda mengubah gim",
+  "source": "Kode Python gim ini",
+  "download": "Unduh berkas .py",
+  "terminal": "Di komputer Anda",
+  "terminalNote": "Instal Python, unduh berkas, lalu jalankan perintah di bawah dari folder berkas tersebut. Versi ini berjalan di terminal dan pesannya berbahasa Inggris. Peramban menggunakan kelas Game yang sama persis.",
+  "tkinterTerminal": "Berkas ini membuka jendela di komputer, bukan di peramban. Periksa Tkinter dengan python -m tkinter. Jika modul tidak tersedia di Linux, instal paket Tkinter dari distribusi Anda. Pesan program berbahasa Inggris.",
+  "related": "Lanjut belajar",
+  "moreGames": "Semua gim Python",
+  "input": "Angka Anda, dari 1 sampai 100",
+  "submit": "Periksa",
+  "attempts": "Percobaan",
+  "history": "Angka yang dicoba",
+  "ready": "Giliran Anda!",
+  "higher": "Coba angka yang lebih besar.",
+  "lower": "Coba angka yang lebih kecil.",
+  "win": "Bagus, angkanya ditemukan!",
+  "invalid": "Masukkan bilangan bulat dari 1 sampai 100.",
+  "rock": "Batu",
+  "paper": "Kertas",
+  "scissors": "Gunting",
+  "player": "Anda",
+  "computer": "Komputer",
+  "rounds": "Ronde",
+  "rpsWin": "Anda menang ronde ini!",
+  "rpsLoss": "Komputer menang ronde ini.",
+  "draw": "Seri.",
+  "board": "Papan tic-tac-toe: Anda bermain X",
+  "cell": "Kotak",
+  "empty": "kosong",
+  "turn": "Anda bermain X. Pilih kotak kosong.",
+  "xWins": "Anda membuat satu baris tiga X!",
+  "oWins": "Komputer membuat satu baris tiga O.",
+  "libraries": "Kapan memakai Pyodide, Tkinter, atau Pygame?",
+  "libraryIntro": "Pilih alat sesuai tempat program Anda akan dijalankan.",
+  "libraryRows": [
+    [
+      "Pyodide",
+      "Menjalankan Python di peramban. Inilah mesin ketiga gim ini. Antarmuka web dibuat secara terpisah."
+    ],
+    [
+      "Tkinter / ttk",
+      "Membuat jendela, tombol, dan kolom input di Windows, macOS, atau Linux. Tkinter tidak tersedia di Pyodide."
+    ],
+    [
+      "Pygame-ce + Pygbag",
+      "Membuat gim 2D, lalu menyesuaikan dan mengemasnya untuk web. Langkah selanjutnya untuk gim beranimasi."
+    ]
+  ],
+  "tool": "Alat",
+  "use": "Kegunaan",
+  "sources": "Dokumentasi resmi",
+  "guideSteps": [
+    [
+      "Jendela dan widget",
+      "Tk membuat jendela utama. Frame mengelompokkan elemen, Entry menerima angka, Button memulai tindakan, dan Label menampilkan hasil. ttk menyediakan widget dengan tampilan sistem."
+    ],
+    [
+      "Fungsi yang dipanggil pada saat yang tepat",
+      "command=self.guess memberikan fungsi ke tombol tanpa memanggilnya. Jangan tambahkan tanda kurung: fungsi akan berjalan saat tombol diklik. Tombol Enter memakai validasi yang sama."
+    ],
+    [
+      "Perulangan peristiwa",
+      "mainloop menunggu klik dan penekanan tombol. Hindari input(), time.sleep(), dan perulangan panjang di dalam callback karena akan membekukan jendela. Jadwalkan langkah animasi kecil berikutnya dengan after()."
+    ],
+    [
+      "Aturan terpisah dari jendela",
+      "compare_guess tidak mengetahui tombol atau jendela. Fungsi ini memvalidasi teks dan mengembalikan status. Pemisahan aturan mempermudah pengujian dan penggantian antarmuka."
+    ]
+  ],
+  "guideChallenge": "Tambahkan batas percobaan dan pilihan tingkat kesulitan. Simpan validasi dalam fungsi terpisah dan nonaktifkan tombol saat gim berakhir.",
+  "homeTitle": "Bermain dengan Python, lalu pelajari cara kerjanya.",
+  "homeIntro": "Tiga gim peramban gratis, kode sumbernya, dan jendela Tkinter pertama yang bisa Anda bangun."
+}

@@ -1,0 +1,7 @@
+---
+import InternationalAbout from '../../components/InternationalAbout.astro';
+import { extraLocalePaths } from '../../lib/locale-packs';
+export const getStaticPaths = extraLocalePaths;
+const { locale } = Astro.props;
+---
+<InternationalAbout locale={locale} />

@@ -31,7 +31,7 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
       <Image class="mascot-art" src={mascot} alt={visualText[locale].mascotAlt} width={650} widths={[360, 520, 650, 1000]} sizes="(max-width: 800px) 90vw, 48vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
       <span class="studio-sticker" aria-hidden="true">&lt;/&gt;</span>
       <div class="editor studio-editor" dir="ltr">
-        <div class="editor-top"><span><span class="editor-dot" aria-hidden="true"></span> {locale === 'ar' ? 'hello.py' : locale === 'pt-BR' ? 'ola.py' : 'bonjour.py'}</span><span>Python 3</span></div>
+        <div class="editor-top"><span><span class="editor-dot" aria-hidden="true"></span> {locale === 'fr' ? 'bonjour.py' : locale === 'pt-BR' ? 'ola.py' : locale === 'es' ? 'hola.py' : 'hello.py'}</span><span>Python 3</span></div>
         <div class="editor-code"><Code code={text.example} lang="python" theme="github-dark-high-contrast" /></div>
         <div class="editor-output" dir={locale === 'ar' ? 'rtl' : 'ltr'}><div class="output-label"><span class="status-dot" aria-hidden="true"></span> {text.result}</div><samp>{text.output[0]}<br />{text.output[1]}</samp></div>
         <div class="editor-bottom" dir={locale === 'ar' ? 'rtl' : 'ltr'}><span>{text.editorNote}</span><span aria-hidden="true">↵</span></div>

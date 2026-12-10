@@ -1,0 +1,18 @@
+{
+  "motion": "动画",
+  "on": "动画已开启",
+  "off": "动画已关闭",
+  "reduced": "已根据设备偏好减少动画",
+  "playground": "你的 Python 游戏空间",
+  "codeLive": "代码、创意，轮到你来尝试。",
+  "mascotAlt": "绿色的三维蟒蛇吉祥物，周围有代码方块和井字棋。",
+  "arcadeAlt": "绿色游戏手柄、Python 蟒蛇、井字棋盘及石头剪刀布物品的三维插画。",
+  "lab": "Python 实验室",
+  "learn": "在创造中学习。",
+  "classTitle": "一个类，两个对象，各自拥有数据。",
+  "classIntro": "类定义模板，每个实例保存自己的数据。在这个示意图中，为 Lina 完成一课不会改变 Sam 的进度。",
+  "model": "模板",
+  "instance": "实例",
+  "ownData": "相互独立的数据",
+  "illustration": "Progression 类的示意图"
+}

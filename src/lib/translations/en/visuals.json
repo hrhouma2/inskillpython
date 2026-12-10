@@ -1,0 +1,18 @@
+{
+  "motion": "Animations",
+  "on": "Animations enabled",
+  "off": "Animations disabled",
+  "reduced": "Animations reduced according to your device preferences",
+  "playground": "Your Python playground",
+  "codeLive": "Code. Ideas. Your turn to play.",
+  "mascotAlt": "A green 3D python mascot surrounded by code blocks and a tic-tac-toe tile.",
+  "arcadeAlt": "A green game controller, Python snake, tic-tac-toe board and rock-paper-scissors objects in 3D.",
+  "lab": "THE PYTHON LAB",
+  "learn": "Learn by building.",
+  "classTitle": "One class. Two objects. A story of their own.",
+  "classIntro": "The class defines the model. Each instance keeps its own data. Completing a lesson for Lina here does not change Sam's progress.",
+  "model": "The model",
+  "instance": "Instance",
+  "ownData": "Independent data",
+  "illustration": "Illustrative diagram of the Progression class"
+}

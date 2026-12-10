@@ -1,0 +1,7 @@
+---
+import Games from '../../../components/Games.astro';
+import {extraLocalePaths} from '../../../lib/locale-packs';
+export const getStaticPaths=extraLocalePaths;
+const {locale}=Astro.props;
+---
+<Games locale={locale} />

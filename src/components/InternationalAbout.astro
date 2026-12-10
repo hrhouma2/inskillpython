@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { localePacks, type ExtraLocale } from '../lib/locale-packs';
+interface Props { locale: ExtraLocale }
+const { locale } = Astro.props;
+const text = localePacks[locale].about;
+---
+<Base locale={locale} title={text.title} description={text.description}>
+  <div class="container article-container">
+    <header class="article-header"><p class="eyebrow">{text.eyebrow}</p><h1>{text.heading}</h1><p class="lead">{text.lead}</p></header>
+    <article class="prose about-prose">
+      {text.headings.map((heading, index) => <><h2>{heading}</h2><p>{text.paragraphs[index]}</p></>)}
+      <ul><li><a href="https://github.com/hrhouma2/inskillpython">{text.repository}</a></li><li><a href="https://github.com/hrhouma2/inskillpython/actions">{text.checks}</a></li><li><a href="https://github.com/hrhouma2/inskillpython/issues">{text.report}</a></li></ul>
+    </article>
+  </div>
+</Base>

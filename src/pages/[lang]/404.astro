@@ -1,0 +1,7 @@
+---
+import ErrorPage from '../../components/ErrorPage.astro';
+import { extraLocalePaths } from '../../lib/locale-packs';
+export const getStaticPaths = extraLocalePaths;
+const { locale } = Astro.props;
+---
+<ErrorPage locale={locale} />

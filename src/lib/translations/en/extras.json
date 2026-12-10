@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "cours": {
+      "name": "Python lessons",
+      "title": "Learn Python from scratch, step by step.",
+      "description": "Free Python lessons for beginners: installation, variables, conditions, loops, lists, functions, tuples, input, dictionaries and exceptions, with tested examples.",
+      "intro": "Start with the foundations. Each lesson explains one idea, shows a working example and gives you something small to build."
+    },
+    "tutoriels": {
+      "name": "Python tutorials",
+      "title": "Practical Python tutorials and small projects.",
+      "description": "Read semicolon-separated CSV files, fix indentation, choose collections, use virtual environments and build a JSON project with free Python tutorials.",
+      "intro": "Choose a concrete problem, follow the steps and adapt the example to your own project."
+    },
+    "exercices": {
+      "name": "Python exercises",
+      "title": "Python exercises for beginners with solutions.",
+      "description": "Practise with 15 beginner Python exercises, 40 pattern exercises and three for-loop challenges. Hints, explained solutions, expected output and downloadable code.",
+      "intro": "Try first. Open a hint when you need it, then compare your reasoning with the explained solution."
+    },
+    "guides": {
+      "name": "Python guides",
+      "title": "Python 3 reference with practical examples.",
+      "description": "A complete Python 3 reference covering syntax, types, collections, functions, modules, exceptions and standard-library tools, with tested examples.",
+      "intro": "Keep this reference beside you while coding. Use the contents to find a concept, then run its example."
+    }
+  },
+  "sectionGuides": {
+    "cours": {
+      "title": "A learning path you can follow",
+      "text": "Begin with installation and a saved program. Learn variables and decisions, then loops, lists and functions. Continue with tuples, input, dictionaries and error handling. Before moving on, change an example, predict the output and test an empty input or a boundary value. You do not need to buy software or register an account."
+    },
+    "exercices": {
+      "title": "Make the solutions useful",
+      "text": "Write down the input and expected result, work through a small case by hand, and try coding before opening the solution. The 15 beginner tasks cover calculations, text and collections. The three loop challenges and 40 patterns help you reason about repetition. Different algorithms can work: compare their results and explain why yours is correct."
+    },
+    "tutoriels": {
+      "title": "Turn a concept into a useful program",
+      "text": "Read a CSV file to work with spreadsheet data, or build the grades-and-JSON project to combine validation, calculation and files. The collection tutorials help you choose lists, tuples and dictionaries. Use a virtual environment for project dependencies, and investigate errors with the indentation tutorial. Start with a small input whose result you can calculate yourself."
+    },
+    "guides": {
+      "title": "Reference or beginner course?",
+      "text": "Use the complete guide to recall a method, operator or standard-library module. If you have never run a program, begin with the lessons instead. Run an example, change its input and explain the new output. The downloadable files let you keep the examples beside your project and explore them without returning to the page."
+    }
+  },
+  "about": {
+    "title": "About the project and our teaching approach | InSkill Python",
+    "description": "Learn how InSkill Python lessons and examples are created and checked. Free Python resources, tested downloadable code and explained exercises in English.",
+    "eyebrow": "ABOUT THE PROJECT",
+    "heading": "You learn to code by coding.",
+    "lead": "InSkill Python offers free resources that turn an explanation into a program you understand. Choose your language and learn at your own pace.",
+    "headings": [
+      "Our teaching approach",
+      "How the content is prepared",
+      "Examples you can check",
+      "Resources that improve over time",
+      "Start here",
+      "Browsing data"
+    ],
+    "paragraphs": [
+      "Each lesson focuses on one concept. Start with a short example, observe its output and change the program. Exercises provide hints and explained solutions to help you understand the reasoning rather than memorise the answer.",
+      "The explanations and exercises are prepared with AI assistance. Pages cite references and use original examples. Python documentation is used to check the language mechanisms and APIs. Lesson identifiers, comments and output are preserved from the original code so examples remain comparable across languages. The surrounding explanations, hints and navigation are translated.",
+      "Lesson Python blocks run automatically with Python 3.13 in GitHub Actions before publication. Expected output is checked when shown. The downloads are generated from the published code and checked for consistency. Interactive examples receive defined test input while retaining their terminal behaviour. Browser games execute Python rules through Pyodide; HTML and JavaScript handle the interface.",
+      "Pages show an update date and retain their first-publication date separately. The public repository contains the source code and editorial history. You can report an error or suggest an improvement through GitHub. Technical terms can be checked against the linked documentation.",
+      "Start by installing Python, then follow the beginner lessons. Keep the complete reference nearby and practise with the solved exercises. You can download the examples and modify them on your computer without an account or subscription.",
+      "You can read without an account or registration form. No advertising analytics are installed. Vercel hosts the site. Your animation preference is saved locally in your browser. Starting a game downloads Pyodide from jsDelivr; external services and linked sites apply their own policies."
+    ],
+    "repository": "Source code and history",
+    "report": "Report an error on GitHub",
+    "checks": "Publication checks",
+    "languages": "Available languages"
+  },
+  "archive": {
+    "input": "Some examples request terminal input. entrees-exemples.json contains the verification inputs, numbered like the example files.",
+    "count": "{count} independent examples, verified with Python 3.13.",
+    "extract": "Extract the archive into a folder and open a terminal there.",
+    "windows": "On Windows, run for example `py exemple-01.py`.",
+    "unix": "On macOS or Linux, use `python3 exemple-01.py`.",
+    "assertions": "The included assert statements check expected results.",
+    "explanation": "The lesson explains each example and the files it reads or creates."
+  }
+}

@@ -45,7 +45,8 @@ for lesson in sorted((root / "src/content/lessons").rglob("*.md")):
                 raise AssertionError(f"{lesson.name}, bloc {number} résultat inattendu")
             count += 1
     if options.archives and blocks:
-        prefix = lesson.parent.name if lesson.parent.name in {'ar', 'pt-br'} else ''
+        relative_parent = lesson.relative_to(root / 'src/content/lessons').parent
+        prefix = '' if str(relative_parent) == '.' else relative_parent.as_posix()
         directory = root / 'dist' / prefix / 'exemples'
         with ZipFile(directory / f'{lesson.stem}.zip') as archive:
             assert 'README.md' in archive.namelist(), f'{lesson.name} notice absente'

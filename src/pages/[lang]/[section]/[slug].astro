@@ -1,0 +1,10 @@
+---
+import {getCollection} from 'astro:content';
+import Lesson from '../../../components/Lesson.astro';
+import {extraLocales} from '../../../lib/locale-packs';
+import {lessonKey} from '../../../lib/content';
+import {localeInfo} from '../../../lib/i18n';
+export async function getStaticPaths() { return (await getCollection('lessons')).filter(lesson => extraLocales.some(locale => locale === lesson.data.locale)).map(lesson => ({params:{lang:localeInfo[lesson.data.locale].prefix.slice(1),section:lesson.data.category,slug:lessonKey(lesson)},props:{lesson}})); }
+const { lesson } = Astro.props;
+---
+<Lesson lesson={lesson} />

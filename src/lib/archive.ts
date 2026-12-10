@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { strToU8, zipSync, type Zippable } from 'fflate';
 import { lessonKey, lessonUrl } from './content';
 import type { Locale } from './i18n';
+import { localePacks, type ExtraLocale } from './locale-packs';
 
 export async function archivePaths(locale: Locale) {
   return (await getCollection('lessons'))
@@ -23,7 +24,13 @@ export async function createArchive(lesson: CollectionEntry<'lessons'>) {
   if (Object.keys(lesson.data.exampleInputs).length) {
     files['entrees-exemples.json'] = strToU8(JSON.stringify(lesson.data.exampleInputs, null, 2));
   }
-  files['README.md'] = strToU8([
+  const notice = lesson.data.locale in localePacks ? localePacks[lesson.data.locale as ExtraLocale].archive : undefined;
+  const translatedNotice = notice ? [
+    `# ${lesson.data.title}`, '', `https://inskillpython.com${lessonUrl(lesson)}`, '',
+    ...(Object.keys(lesson.data.exampleInputs).length ? [notice.input, ''] : []),
+    notice.count.replace('{count}', String(blocks.length)), notice.extract, notice.windows, notice.unix, notice.assertions, notice.explanation, '',
+  ].join('\n') : undefined;
+  files['README.md'] = strToU8(translatedNotice ?? [
     `# ${lesson.data.title}`,
     '',
     `https://inskillpython.com${lessonUrl(lesson)}`,

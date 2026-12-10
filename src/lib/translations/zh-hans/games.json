@@ -1,0 +1,94 @@
+{
+  "nav": "游戏",
+  "title": "在线 Python 游戏：边玩边学",
+  "description": "在浏览器中用 Python 玩猜数字、石头剪刀布和井字棋。免费查看源代码，并学习用 Tkinter 创建电脑窗口。",
+  "eyebrow": "在游戏中学习",
+  "intro": "点击即可开始。理解用 Python 编写的规则，阅读源代码，再制作自己的版本。",
+  "play": "开始游戏并理解代码",
+  "guide": "电脑端指南",
+  "openGuide": "认识 Tkinter",
+  "runtimeNote": "Python 通过 Pyodide 计算游戏规则和得分，HTML 与 JavaScript 负责按钮和显示。只有启动游戏时才会下载 Python；首次加载需要连接互联网。",
+  "start": "启动 Python 游戏",
+  "loading": "正在加载 Python… 首次启动可能需要一些时间。",
+  "cancel": "取消加载",
+  "cancelled": "已取消加载。你可以重试。",
+  "error": "无法启动 Python。请检查网络连接后重试。",
+  "retry": "重试",
+  "reset": "新的一局",
+  "noJs": "请启用 JavaScript 在此游戏，或下载 Python 文件到自己的电脑运行。",
+  "realPython": "浏览器中的 Python",
+  "rules": "游戏规则",
+  "understand": "代码如何运行",
+  "challenge": "动手修改游戏",
+  "source": "游戏的 Python 源代码",
+  "download": "下载 .py 文件",
+  "terminal": "在自己的电脑上运行",
+  "terminalNote": "安装 Python，下载文件，然后在文件所在的文件夹运行下方命令。这个版本在终端中运行，提示文字为英语。浏览器使用完全相同的 Game 类。",
+  "tkinterTerminal": "这个文件会在电脑上打开窗口，不能在浏览器中运行。可用 python -m tkinter 检查 Tkinter。Linux 中若缺少该模块，请安装发行版提供的 Tkinter 软件包。程序提示文字为英语。",
+  "related": "继续学习",
+  "moreGames": "全部 Python 游戏",
+  "input": "输入 1 到 100 之间的数字",
+  "submit": "检查",
+  "attempts": "尝试次数",
+  "history": "尝试过的数字",
+  "ready": "轮到你了！",
+  "higher": "试一个更大的数字。",
+  "lower": "试一个更小的数字。",
+  "win": "猜对了，做得好！",
+  "invalid": "请输入 1 到 100 之间的整数。",
+  "rock": "石头",
+  "paper": "布",
+  "scissors": "剪刀",
+  "player": "你",
+  "computer": "电脑",
+  "rounds": "回合",
+  "rpsWin": "这一回合你赢了！",
+  "rpsLoss": "这一回合电脑获胜。",
+  "draw": "平局。",
+  "board": "井字棋棋盘：你使用 X",
+  "cell": "格子",
+  "empty": "空",
+  "turn": "你使用 X。请选择空格子。",
+  "xWins": "你连成了三个 X！",
+  "oWins": "电脑连成了三个 O。",
+  "libraries": "什么时候用 Pyodide、Tkinter 或 Pygame？",
+  "libraryIntro": "根据程序需要运行的环境来选择工具。",
+  "libraryRows": [
+    [
+      "Pyodide",
+      "在浏览器中运行 Python，是这三个游戏使用的运行时。网页界面单独构建。"
+    ],
+    [
+      "Tkinter / ttk",
+      "在 Windows、macOS 或 Linux 上创建窗口、按钮和输入框。Pyodide 不提供 Tkinter。"
+    ],
+    [
+      "Pygame-ce + Pygbag",
+      "创建二维游戏，再修改并打包到网页。适合下一步尝试带动画的游戏。"
+    ]
+  ],
+  "tool": "工具",
+  "use": "用途",
+  "sources": "官方文档",
+  "guideSteps": [
+    [
+      "窗口与控件",
+      "Tk 创建主窗口，Frame 组合控件，Entry 接收数字，Button 触发操作，Label 显示结果。ttk 提供采用系统外观的控件。"
+    ],
+    [
+      "在合适的时机调用函数",
+      "command=self.guess 把函数交给按钮，而不是立即调用。不要加括号，这样点击时才执行。Enter 键使用同一套验证逻辑。"
+    ],
+    [
+      "事件循环",
+      "mainloop 等待点击与按键。回调中不要使用 input()、time.sleep() 或长循环，否则窗口会卡住。动画应使用 after() 安排下一小步。"
+    ],
+    [
+      "让规则独立于窗口",
+      "compare_guess 不需要知道按钮和窗口，只验证文本并返回状态。把规则独立出来，便于测试，也便于日后更换界面。"
+    ]
+  ],
+  "guideChallenge": "加入尝试次数限制和难度选择。把验证保留在独立函数中，游戏结束时禁用按钮。",
+  "homeTitle": "先用 Python 玩游戏，再看看它如何工作。",
+  "homeIntro": "三个免费的浏览器游戏、完整源代码，以及你可以亲手创建的第一个 Tkinter 窗口。"
+}

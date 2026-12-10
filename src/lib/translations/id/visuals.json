@@ -1,0 +1,18 @@
+{
+  "motion": "Animasi",
+  "on": "Animasi aktif",
+  "off": "Animasi nonaktif",
+  "reduced": "Animasi dikurangi sesuai preferensi perangkat Anda",
+  "playground": "Arena bermain Python Anda",
+  "codeLive": "Kode. Ide. Giliran Anda bermain.",
+  "mascotAlt": "Maskot ular piton hijau dalam 3D, dikelilingi balok kode dan papan tic-tac-toe.",
+  "arcadeAlt": "Ilustrasi 3D pengendali gim hijau, ular Python, papan tic-tac-toe, dan benda batu-gunting-kertas.",
+  "lab": "LABORATORIUM PYTHON",
+  "learn": "Belajar dengan membangun.",
+  "classTitle": "Satu kelas. Dua objek. Masing-masing punya data.",
+  "classIntro": "Kelas menentukan model. Setiap instance menyimpan datanya sendiri. Menyelesaikan pelajaran untuk Lina di sini tidak mengubah kemajuan Sam.",
+  "model": "Model",
+  "instance": "Instance",
+  "ownData": "Data yang terpisah",
+  "illustration": "Diagram ilustratif kelas Progression"
+}

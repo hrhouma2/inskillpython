@@ -1,0 +1,73 @@
+{
+  "plus-ou-moins": {
+    "title": "Guess the number in Python: play in your browser",
+    "description": "Play a Python number-guessing game from 1 to 100. Learn random, conditions, input validation and state, then download the tested source code.",
+    "rules": "A number from 1 to 100 is chosen at the start. Enter an integer and Python tells you whether the secret is higher or lower. Invalid input does not use an attempt. A new game chooses a new number.",
+    "concepts": "random · int · if / elif · class",
+    "steps": [
+      [
+        "State kept between attempts",
+        "Game stores the secret, attempts and history. The constructor chooses the number once. Choosing it again at every click would move the target during play."
+      ],
+      [
+        "Validate before counting",
+        "int converts the text to an integer. A ValueError or a value outside 1 to 100 produces invalid. The attempt counter increases only after those checks."
+      ],
+      [
+        "A result independent of the screen",
+        "move calculates higher, lower or win. snapshot exposes the result without revealing the secret. The interface translates those states into readable messages."
+      ]
+    ],
+    "challenge": "Change the limit to 1,000 in the downloaded code, then add a maximum of ten attempts. Compare random guesses with a strategy that halves the remaining interval."
+  },
+  "pierre-feuille-ciseaux": {
+    "title": "Rock-paper-scissors in Python: play online",
+    "description": "Play rock-paper-scissors against the computer with Python in your browser. Learn random.choice, a dictionary of rules and score calculation.",
+    "rules": "Choose rock, paper or scissors. The computer chooses randomly. Rock beats scissors, scissors beat paper and paper beats rock. A draw gives no point. New game resets every counter.",
+    "concepts": "random.choice · tuple · dict · conditions",
+    "steps": [
+      [
+        "Choices in a tuple",
+        "choices contains the three valid moves. random.choice picks one for the computer without predicting your strategy."
+      ],
+      [
+        "Rules in a dictionary",
+        "beats maps each move to the move it beats. After checking for a draw, one dictionary lookup determines whether the player won."
+      ],
+      [
+        "Rounds and scores",
+        "Each valid move increases rounds. Only one score can increase, and both scores remain unchanged on a draw."
+      ]
+    ],
+    "challenge": "Add a match that ends when someone wins three rounds. Show the final winner and block more moves until the next reset."
+  },
+  "morpion": {
+    "title": "Tic-tac-toe in Python against the computer",
+    "description": "Play Python tic-tac-toe on an interactive browser board. Understand a nine-cell list, winning lines and a simple computer strategy with downloadable code.",
+    "rules": "You play X and start first. Choose an empty cell, then the computer plays O. Three matching symbols in a row, column or diagonal win. A full board without a winner is a draw. The top-left cell is number 1.",
+    "concepts": "list · indices · tuples · algorithm",
+    "steps": [
+      [
+        "The board is a list",
+        "The nine cells occupy indices 0 to 8. The screen shows numbers 1 to 9 and passes an index to Python. An occupied cell cannot be overwritten."
+      ],
+      [
+        "Eight ways to win",
+        "lines describes three rows, three columns and two diagonals. winner checks these triples for three identical nonempty symbols."
+      ],
+      [
+        "An opponent you can explain",
+        "The computer first looks for an immediate win, then blocks an immediate X win. Otherwise it takes the empty centre or a random cell. This simple strategy can be beaten."
+      ]
+    ],
+    "challenge": "Prefer corners over edges, then try minimax. Compare the decisions on identical boards before changing the difficulty description."
+  },
+  "tkinter-plus-ou-moins": {
+    "title": "Python Tkinter: build your first game with a window",
+    "description": "Build a number-guessing game with Python Tkinter and ttk: windows, buttons, Entry, validation, callbacks and mainloop, with complete downloadable source.",
+    "rules": "This tutorial builds the desktop version of guess the number. Enter an integer from 1 to 100 and click Check or press Enter. The program gives a hint and counts attempts. New game starts again.",
+    "concepts": "Tkinter · ttk · events · validation",
+    "steps": [],
+    "challenge": ""
+  }
+}

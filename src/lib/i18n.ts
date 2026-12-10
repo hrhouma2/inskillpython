@@ -1,4 +1,10 @@
 import { localeInfo } from './locales.mjs';
+import enUI from './translations/en/ui.json';
+import esUI from './translations/es/ui.json';
+import hiUI from './translations/hi/ui.json';
+import zhUI from './translations/zh-hans/ui.json';
+import idUI from './translations/id/ui.json';
+import bnUI from './translations/bn/ui.json';
 export { localeInfo, basePath } from './locales.mjs';
 export type Locale = keyof typeof localeInfo;
 export const locales = Object.keys(localeInfo) as Locale[];
@@ -8,6 +14,7 @@ export function localPath(path: string, locale: Locale) {
 }
 
 export const ui = {
+  en: enUI, es: esUI, hi: hiUI, 'zh-Hans': zhUI, id: idUI, bn: bnUI,
   fr: {
     languages: 'Choisir la langue', courseNavigation: 'Navigation entre les leçons', previousLesson: 'Leçon précédente', nextLesson: 'Leçon suivante',
     skip: 'Aller au contenu', home: 'Accueil', logoHome: 'inskillpython, accueil',

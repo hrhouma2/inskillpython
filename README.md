@@ -1,6 +1,6 @@
 # InSkill Python
 
-Site gratuit de cours et de tutoriels Python en français, en arabe et en portugais du Brésil pour inskillpython.com.
+Site gratuit de cours et de tutoriels Python en neuf langues pour inskillpython.com : français, arabe, portugais du Brésil, anglais, espagnol, hindi, chinois simplifié, indonésien et bengali.
 
 La grande fiche de référence est publiée sous `/guides/python-reference-complete/`. Elle couvre la syntaxe, les types, les collections, le contrôle de flux, les fonctions, les imports, les espaces de noms, les décorateurs, les exceptions et les principaux modules standard du programme NTU partagé. Le parcours comprend aussi une leçon sur les tuples et un atelier de 40 motifs originaux avec résultats attendus.
 
@@ -10,11 +10,11 @@ Astro génère les pages en HTML statique. TypeScript vérifie les composants et
 
 ## Langues
 
-Le français utilise la racine du site, l’arabe standard le préfixe `/ar/` et le portugais du Brésil `/pt-br/`. Le registre `src/lib/locales.mjs` définit les langues, leurs préfixes et leurs images de partage. Chaque page possède une URL canonique propre et des liens `hreflang` réciproques `fr`, `ar`, `pt-BR` et `x-default`. Le menu de langue ouvre la page correspondante. La navigation reste dans la langue choisie, sans redirection automatique selon le navigateur.
+Le français utilise la racine. Les autres préfixes sont `/ar/`, `/pt-br/`, `/en/`, `/es/`, `/hi/`, `/zh-hans/`, `/id/` et `/bn/`. Le registre `src/lib/locales.mjs` définit les langues, leurs préfixes et leurs images de partage. Chaque page possède une URL canonique propre et des liens `hreflang` réciproques vers les neuf langues, plus `x-default`. Le menu ouvre la page correspondante sans redirection automatique selon le navigateur.
 
-Les 21 ressources françaises possèdent des traductions sous `src/content/lessons/ar` et `src/content/lessons/pt-br`. Chaque traduction définit `locale: ar` ou `locale: pt-BR` et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, et la présentation du code reste de gauche à droite. Les archives contiennent une notice dans la langue de la page.
+Les 21 ressources françaises possèdent huit traductions sous `src/content/lessons/<préfixe>`. Chaque traduction définit `locale` avec le code du registre et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, le code reste de gauche à droite. Les polices Noto adaptées au hindi, au bengali et au chinois sont hébergées localement et appliquées dans les pages concernées. Les archives contiennent une notice dans la langue de la page.
 
-Pour ajouter une leçon, publier les trois versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les exemples des trois langues sont exécutés avant chaque publication.
+Pour ajouter une leçon, publier les neuf versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Les six nouvelles langues utilisent les routes partagées `src/pages/[lang]` et les dictionnaires `src/lib/translations`. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les 1 323 exemples des neuf langues sont exécutés avant chaque publication. Le site construit compte 297 pages HTML, dont 288 indexables, et 189 archives de leçons.
 
 ## Développement
 
@@ -43,7 +43,7 @@ Les illustrations 3D sont conservées dans `src/assets` et transformées par Ast
 
 Le bouton « Animations » synchronise les commandes de la page et conserve le choix dans `localStorage` sous `inskill-motion`. La préférence système de réduction des mouvements est prioritaire. Le contenu reste visible sans JavaScript et pendant les transitions. L’animation se met en pause lorsque l’onglet est masqué. Le cours sur les classes propose un schéma illustratif de `Progression` et de deux instances indépendantes.
 
-Les routes `/jeux/`, `/ar/jeux/` et `/pt-br/jeux/` présentent trois jeux et un tutoriel Tkinter. Les règles sont dans `public/jeux/code/*.py` : ce sont les mêmes fichiers qui sont affichés, téléchargés et exécutés par le navigateur. Le contrôle `check-games.py` vérifie les règles, les scores, la validation et les grilles. Sur un poste avec un affichage Tk disponible, `python scripts/check-games.py --gui` vérifie aussi les boutons de la fenêtre réelle.
+Les routes `/jeux/` dans chaque langue présentent trois jeux et un tutoriel Tkinter. Les règles sont dans `public/jeux/code/*.py` : ce sont les mêmes fichiers affichés, téléchargés et exécutés par le navigateur. Le contrôle `check-games.py` vérifie les règles, les scores, la validation et les grilles. Sur un poste avec un affichage Tk disponible, `python scripts/check-games.py --gui` vérifie aussi les boutons de la fenêtre réelle.
 
 Pyodide 314.0.8 est chargé depuis le CDN officiel jsDelivr uniquement au clic sur « Lancer le jeu ». Un module worker exécute le Python pour garder l’interface réactive. Les boutons HTML et le rendu sont gérés en JavaScript ; les règles et les scores restent en Python. Aucun compte, score distant ou serveur d’exécution n’est nécessaire. Le chargement affiche ses états, propose une annulation et permet de réessayer après une erreur. Les fichiers Python portent un en-tête `noindex`. Tkinter concerne la version sur ordinateur et n’est pas présenté comme une bibliothèque navigateur.
 

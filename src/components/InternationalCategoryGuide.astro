@@ -1,0 +1,10 @@
+---
+import { localePacks, type ExtraLocale } from '../lib/locale-packs';
+import { localPath, ui } from '../lib/i18n';
+import { sectionsFor, type sections } from '../lib/content';
+interface Props { locale: ExtraLocale; section: keyof typeof sections }
+const { locale, section } = Astro.props;
+const guide = localePacks[locale].sectionGuides[section];
+const categories = sectionsFor(locale);
+---
+<section class="container hub-content"><h2>{guide.title}</h2><p>{guide.text}</p><nav aria-label={ui[locale].next}><ul>{Object.entries(categories).filter(([key]) => key !== section).map(([key, category]) => <li><a href={localPath(`/${key}/`, locale)}>{category.name}</a></li>)}</ul></nav></section>

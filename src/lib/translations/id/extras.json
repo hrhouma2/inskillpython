@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "cours": {
+      "name": "Pelajaran Python",
+      "title": "Belajar Python dari nol, langkah demi langkah.",
+      "description": "Pelajaran Python gratis untuk pemula: instalasi, variabel, kondisi, perulangan, list, fungsi, tuple, input, dictionary, dan pengecualian dengan contoh teruji.",
+      "intro": "Mulai dari dasar. Setiap pelajaran menjelaskan satu konsep, menunjukkan contoh yang bekerja, dan memberikan tugas kecil."
+    },
+    "tutoriels": {
+      "name": "Tutorial Python",
+      "title": "Tutorial praktis dan proyek kecil Python.",
+      "description": "Baca CSV bertanda titik koma, perbaiki indentasi, pilih koleksi, gunakan lingkungan virtual, dan bangun proyek JSON melalui tutorial Python gratis.",
+      "intro": "Pilih masalah nyata, ikuti langkahnya, dan sesuaikan contoh untuk proyek Anda."
+    },
+    "exercices": {
+      "name": "Latihan Python",
+      "title": "Latihan Python untuk pemula beserta pembahasan.",
+      "description": "Berlatih dengan 15 soal pemula, 40 pola, dan tiga tantangan perulangan for. Ada petunjuk, pembahasan, hasil yang diharapkan, dan kode untuk diunduh.",
+      "intro": "Coba sendiri terlebih dahulu. Buka petunjuk saat diperlukan, lalu bandingkan pemikiran Anda dengan pembahasan."
+    },
+    "guides": {
+      "name": "Panduan Python",
+      "title": "Referensi Python 3 dengan contoh praktis.",
+      "description": "Referensi lengkap Python 3: sintaks, tipe, koleksi, fungsi, modul, pengecualian, dan alat pustaka standar dengan contoh yang telah diuji.",
+      "intro": "Simpan referensi ini di dekat Anda saat menulis kode. Cari konsep melalui daftar isi, kemudian jalankan contohnya."
+    }
+  },
+  "sectionGuides": {
+    "cours": {
+      "title": "Jalur belajar yang bisa diikuti",
+      "text": "Mulailah dengan instalasi dan program yang disimpan dalam berkas. Pelajari variabel dan keputusan, lalu perulangan, list, dan fungsi. Lanjutkan ke tuple, input, dictionary, dan penanganan galat. Sebelum melanjutkan, ubah contoh, tebak keluarannya, lalu uji masukan kosong dan nilai batas. Anda tidak perlu membeli perangkat lunak atau mendaftar akun."
+    },
+    "exercices": {
+      "title": "Manfaatkan pembahasan dengan baik",
+      "text": "Catat masukan dan hasil yang diharapkan, kerjakan kasus kecil secara manual, lalu tulis kode sebelum membuka solusi. Lima belas soal awal meliputi perhitungan, teks, dan koleksi. Tiga tantangan perulangan dan 40 pola membantu memahami pengulangan. Beberapa algoritma dapat sama-sama benar; periksa hasilnya dan jelaskan pendekatan Anda."
+    },
+    "tutoriels": {
+      "title": "Ubah konsep menjadi program berguna",
+      "text": "Baca CSV untuk mengolah data spreadsheet, atau kerjakan proyek nilai dan JSON untuk menggabungkan validasi, perhitungan, dan berkas. Tutorial koleksi membantu memilih list, tuple, dan dictionary. Gunakan lingkungan virtual untuk dependensi dan tutorial indentasi untuk menyelidiki galat. Mulailah dengan sedikit data yang hasilnya dapat Anda hitung sendiri."
+    },
+    "guides": {
+      "title": "Referensi atau pelajaran pemula?",
+      "text": "Gunakan panduan lengkap untuk mengingat metode, operator, atau modul pustaka standar. Jika belum pernah menjalankan program, mulailah dari pelajaran. Jalankan contoh, ubah masukan, dan jelaskan hasil barunya. Berkas unduhan memungkinkan Anda menyimpan contoh di samping proyek dan mempelajarinya tanpa kembali ke halaman."
+    }
+  },
+  "about": {
+    "title": "Tentang proyek dan cara kami mengajar | InSkill Python",
+    "description": "Pelajari cara materi dan contoh InSkill Python disusun dan diuji. Sumber Python gratis, kode teruji, dan latihan dengan pembahasan dalam bahasa Indonesia.",
+    "eyebrow": "TENTANG PROYEK",
+    "heading": "Belajar menulis kode dengan menulis kode.",
+    "lead": "InSkill Python menyediakan sumber gratis untuk mengubah penjelasan menjadi program yang Anda pahami. Pilih bahasa Anda dan belajar sesuai kecepatan sendiri.",
+    "headings": [
+      "Cara kami mengajar",
+      "Cara materi disiapkan",
+      "Contoh yang dapat diperiksa",
+      "Sumber yang terus berkembang",
+      "Mulai dari sini",
+      "Data penjelajahan"
+    ],
+    "paragraphs": [
+      "Setiap pelajaran berfokus pada satu konsep. Mulai dengan contoh singkat, perhatikan hasilnya, lalu ubah program. Latihan menyediakan petunjuk dan pembahasan agar Anda memahami penalaran, bukan sekadar menghafal jawaban.",
+      "Penjelasan dan latihan disiapkan dengan bantuan AI. Halaman mencantumkan referensi dan memakai contoh asli. Dokumentasi Python digunakan untuk memeriksa mekanisme bahasa dan API. Nama, komentar, dan keluaran kode pelajaran dipertahankan agar dapat dibandingkan antarbahasa. Penjelasan, petunjuk, dan navigasi telah diterjemahkan.",
+      "Blok Python pelajaran dijalankan otomatis dengan Python 3.13 di GitHub Actions sebelum publikasi. Hasil yang diharapkan dibandingkan jika ditampilkan. Unduhan dibuat langsung dari kode halaman dan diperiksa kesesuaiannya. Contoh interaktif menerima masukan pengujian tanpa kehilangan perilakunya di terminal. Aturan gim dijalankan oleh Python melalui Pyodide, sementara HTML dan JavaScript menangani antarmuka.",
+      "Halaman menampilkan tanggal pembaruan dan menyimpan tanggal publikasi pertama secara terpisah. Repositori publik berisi kode sumber dan riwayat penyuntingan. Anda dapat melaporkan galat atau mengusulkan perbaikan melalui GitHub. Tautan dokumentasi membantu memeriksa konsep teknis lebih lanjut.",
+      "Instal Python dan ikuti pelajaran pemula secara berurutan. Simpan referensi lengkap di dekat Anda dan berlatih dengan soal beserta pembahasan. Anda dapat mengunduh contoh dan mengubahnya di komputer tanpa akun atau langganan.",
+      "Anda dapat membaca tanpa akun atau formulir pendaftaran. Tidak ada alat analitik iklan yang dipasang. Situs dihosting oleh Vercel. Preferensi animasi disimpan secara lokal di peramban Anda. Memulai gim mengunduh Pyodide dari jsDelivr; layanan eksternal dan situs tertaut menerapkan kebijakan mereka sendiri."
+    ],
+    "repository": "Kode sumber dan riwayat",
+    "report": "Laporkan galat di GitHub",
+    "checks": "Pemeriksaan publikasi",
+    "languages": "Bahasa yang tersedia"
+  },
+  "archive": {
+    "input": "Sebagian contoh meminta masukan di terminal. entrees-exemples.json berisi masukan pengujian, bernomor seperti berkas contoh.",
+    "count": "{count} contoh mandiri, diuji dengan Python 3.13.",
+    "extract": "Ekstrak arsip ke sebuah folder, kemudian buka terminal di folder tersebut.",
+    "windows": "Di Windows, jalankan misalnya `py exemple-01.py`.",
+    "unix": "Di macOS atau Linux, gunakan `python3 exemple-01.py`.",
+    "assertions": "Pernyataan assert yang disertakan memeriksa hasil yang diharapkan.",
+    "explanation": "Halaman pelajaran menjelaskan setiap contoh dan berkas yang dibaca atau dibuatnya."
+  }
+}

@@ -11,7 +11,7 @@ const lessons = defineCollection({
     label: z.string(),
     minutes: z.number().positive(),
     order: z.number(),
-    locale: z.enum(['fr', 'ar', 'pt-BR']).default('fr'),
+    locale: z.enum(['fr', 'ar', 'pt-BR', 'en', 'es', 'hi', 'zh-Hans', 'id', 'bn']).default('fr'),
     translationKey: z.string().optional(),
     published: z.coerce.date().optional(),
     updated: z.coerce.date(),

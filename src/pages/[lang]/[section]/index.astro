@@ -1,0 +1,8 @@
+---
+import Category from '../../../components/Category.astro';
+import { extraLocalePaths } from '../../../lib/locale-packs';
+import { sections } from '../../../lib/content';
+export function getStaticPaths() { return extraLocalePaths().flatMap(item => (Object.keys(sections) as (keyof typeof sections)[]).map(section => ({params: {...item.params, section}, props: {...item.props, section}}))); }
+const { locale, section } = Astro.props;
+---
+<Category locale={locale} section={section} />

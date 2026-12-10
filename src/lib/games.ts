@@ -1,4 +1,16 @@
 import type { Locale } from './i18n';
+import enGames from './translations/en/games.json';
+import esGames from './translations/es/games.json';
+import hiGames from './translations/hi/games.json';
+import zhGames from './translations/zh-hans/games.json';
+import idGames from './translations/id/games.json';
+import bnGames from './translations/bn/games.json';
+import enLessons from './translations/en/game-lessons.json';
+import esLessons from './translations/es/game-lessons.json';
+import hiLessons from './translations/hi/game-lessons.json';
+import zhLessons from './translations/zh-hans/game-lessons.json';
+import idLessons from './translations/id/game-lessons.json';
+import bnLessons from './translations/bn/game-lessons.json';
 
 export const gameIds = ['plus-ou-moins', 'pierre-feuille-ciseaux', 'morpion'] as const;
 export type GameId = typeof gameIds[number];
@@ -6,6 +18,7 @@ export const gamePages = [...gameIds, 'tkinter-plus-ou-moins'] as const;
 export type GamePage = typeof gamePages[number];
 
 export const gamesText = {
+  en: enGames, es: esGames, hi: hiGames, 'zh-Hans': zhGames, id: idGames, bn: bnGames,
   fr: {
     nav: 'Jeux', title: 'Jeux Python en ligne : jouez, lisez et apprenez',
     description: 'Jouez à trois jeux exécutés en Python dans votre navigateur : plus ou moins, pierre-feuille-ciseaux et morpion. Code source et guide Tkinter gratuits.',
@@ -115,6 +128,7 @@ export const gamesText = {
 
 type Explanation = {title: string; description: string; rules: string; concepts: string; steps: string[][]; challenge: string};
 export const gameLessons: Record<Locale, Record<GamePage, Explanation>> = {
+  en: enLessons, es: esLessons, hi: hiLessons, 'zh-Hans': zhLessons, id: idLessons, bn: bnLessons,
   fr: {
     'plus-ou-moins': {
       title: 'Plus ou moins en Python : devinez le nombre', description: 'Jouez au plus ou moins en Python dans votre navigateur. Trouvez un nombre entre 1 et 100, puis étudiez random, les conditions et la validation des entrées.',

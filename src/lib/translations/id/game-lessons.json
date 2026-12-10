@@ -1,0 +1,73 @@
+{
+  "plus-ou-moins": {
+    "title": "Tebak angka dengan Python di peramban",
+    "description": "Mainkan gim tebak angka Python dari 1 sampai 100. Pelajari random, kondisi, validasi masukan, dan status, lalu unduh kode sumber teruji.",
+    "rules": "Angka 1 sampai 100 dipilih saat mulai. Masukkan bilangan bulat; Python memberi tahu apakah angka rahasia lebih besar atau lebih kecil. Masukan tidak valid tidak menghabiskan percobaan. Permainan baru memilih angka baru.",
+    "concepts": "random · int · if / elif · kelas",
+    "steps": [
+      [
+        "Status tersimpan antarpercobaan",
+        "Game menyimpan angka rahasia, percobaan, dan riwayat. Konstruktor memilih angka satu kali. Mengubahnya setiap klik akan menggeser target selama permainan."
+      ],
+      [
+        "Validasi sebelum menghitung",
+        "int mengubah teks menjadi bilangan bulat. ValueError atau angka di luar 1 sampai 100 menghasilkan invalid. Penghitung baru bertambah setelah pemeriksaan tersebut."
+      ],
+      [
+        "Hasil terpisah dari layar",
+        "move menghitung higher, lower, atau win. snapshot mengungkap hasil tanpa membuka angka rahasia. Antarmuka menerjemahkan status menjadi pesan bahasa Indonesia."
+      ]
+    ],
+    "challenge": "Ubah batas menjadi 1.000 dalam kode unduhan dan tambahkan maksimal sepuluh percobaan. Bandingkan tebakan acak dengan strategi membagi dua interval yang tersisa."
+  },
+  "pierre-feuille-ciseaux": {
+    "title": "Batu-gunting-kertas dalam Python: main daring",
+    "description": "Mainkan batu-gunting-kertas melawan komputer dengan Python di peramban. Pelajari random.choice, dictionary aturan, dan perhitungan skor.",
+    "rules": "Pilih batu, kertas, atau gunting. Komputer memilih secara acak. Batu mengalahkan gunting, gunting mengalahkan kertas, dan kertas mengalahkan batu. Seri tidak memberi poin. Permainan baru mengatur ulang semua penghitung.",
+    "concepts": "random.choice · tuple · dict · kondisi",
+    "steps": [
+      [
+        "Pilihan dalam tuple",
+        "choices memuat tiga pilihan yang valid. random.choice memilih satu untuk komputer tanpa menebak strategi Anda."
+      ],
+      [
+        "Aturan dalam dictionary",
+        "beats menghubungkan pilihan dengan pilihan yang dikalahkannya. Setelah memeriksa seri, satu pencarian dictionary menentukan kemenangan pemain."
+      ],
+      [
+        "Ronde dan skor",
+        "Setiap pilihan valid menambah rounds. Hanya satu skor dapat bertambah, dan keduanya tidak berubah ketika seri."
+      ]
+    ],
+    "challenge": "Tambahkan pertandingan yang berakhir ketika seseorang memenangkan tiga ronde. Tampilkan pemenang akhir dan blokir pilihan sampai permainan diulang."
+  },
+  "morpion": {
+    "title": "Tic-tac-toe Python melawan komputer",
+    "description": "Mainkan tic-tac-toe Python pada papan interaktif. Pahami list sembilan kotak, garis kemenangan, dan strategi komputer sederhana dengan kode unduhan.",
+    "rules": "Anda bermain X dan mulai lebih dahulu. Pilih kotak kosong, lalu komputer memainkan O. Tiga simbol sama dalam baris, kolom, atau diagonal menang. Papan penuh tanpa pemenang berarti seri. Kotak kiri atas bernomor 1.",
+    "concepts": "list · indeks · tuples · algoritma",
+    "steps": [
+      [
+        "Papan adalah sebuah list",
+        "Sembilan kotak memakai indeks 0 sampai 8. Layar menampilkan nomor 1 sampai 9 dan mengirim indeks ke Python. Kotak yang terisi tidak bisa ditimpa."
+      ],
+      [
+        "Delapan cara untuk menang",
+        "lines menjelaskan tiga baris, tiga kolom, dan dua diagonal. winner mencari tiga simbol sama yang tidak kosong dalam kelompok tersebut."
+      ],
+      [
+        "Lawan yang strateginya bisa dijelaskan",
+        "Komputer mencari kemenangan langsung, lalu menghalangi kemenangan langsung X. Jika tidak ada, komputer mengambil pusat kosong atau memilih acak. Strategi sederhana ini dapat dikalahkan."
+      ]
+    ],
+    "challenge": "Utamakan sudut dibanding tepi, lalu coba minimax. Bandingkan keputusan pada papan identik sebelum mengubah deskripsi tingkat kesulitan."
+  },
+  "tkinter-plus-ou-moins": {
+    "title": "Tkinter Python: buat gim pertama dengan jendela",
+    "description": "Buat gim tebak angka dengan Python Tkinter dan ttk: jendela, tombol, Entry, validasi, callback, serta mainloop. Kode lengkap tersedia untuk diunduh.",
+    "rules": "Tutorial ini membuat versi komputer dari tebak angka. Masukkan bilangan bulat 1 sampai 100, klik Check atau tekan Enter. Program memberi petunjuk dan menghitung percobaan. New game memulai ulang.",
+    "concepts": "Tkinter · ttk · peristiwa · validasi",
+    "steps": [],
+    "challenge": ""
+  }
+}

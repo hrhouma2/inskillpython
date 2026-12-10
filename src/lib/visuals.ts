@@ -1,4 +1,12 @@
+import enVisuals from './translations/en/visuals.json';
+import esVisuals from './translations/es/visuals.json';
+import hiVisuals from './translations/hi/visuals.json';
+import zhVisuals from './translations/zh-hans/visuals.json';
+import idVisuals from './translations/id/visuals.json';
+import bnVisuals from './translations/bn/visuals.json';
+
 export const visualText = {
+  en: enVisuals, es: esVisuals, hi: hiVisuals, 'zh-Hans': zhVisuals, id: idVisuals, bn: bnVisuals,
   fr: {
     motion: 'Animations', on: 'Animations activées', off: 'Animations désactivées', reduced: 'Animations réduites selon les préférences de votre appareil',
     playground: 'Le terrain de jeu Python', codeLive: 'Du code. Des idées. À vous de jouer.',

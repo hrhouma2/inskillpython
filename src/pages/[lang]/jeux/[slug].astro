@@ -1,0 +1,8 @@
+---
+import PythonGame from '../../../components/PythonGame.astro';
+import {extraLocalePaths} from '../../../lib/locale-packs';
+import {gamePages} from '../../../lib/games';
+export function getStaticPaths() { return extraLocalePaths().flatMap(item => gamePages.map(slug => ({params:{...item.params,slug},props:{...item.props,slug}}))); }
+const {locale,slug}=Astro.props;
+---
+<PythonGame locale={locale} slug={slug} />

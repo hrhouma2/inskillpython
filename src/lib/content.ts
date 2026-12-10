@@ -1,5 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { localPath, type Locale } from './i18n';
+import { localePacks, type ExtraLocale } from './locale-packs';
 
 export const sections = {
   guides: {
@@ -60,6 +61,7 @@ export const arabicSections: typeof sections = {
 };
 
 export function sectionsFor(locale: Locale) {
+  if (locale in localePacks) return localePacks[locale as ExtraLocale].sections;
   return locale === 'ar' ? arabicSections : locale === 'pt-BR' ? portugueseSections : sections;
 }
 

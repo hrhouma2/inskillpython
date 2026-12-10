@@ -11,11 +11,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
     },
     {
-      "source": "/pt-br/exemples/:file.zip",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
-    },
-    {
-      "source": "/ar/exemples/:file.zip",
+      "source": "/:locale/exemples/:file.zip",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {

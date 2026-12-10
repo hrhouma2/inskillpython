@@ -1,0 +1,73 @@
+{
+  "plus-ou-moins": {
+    "title": "Adivina el número con Python en el navegador",
+    "description": "Juega a adivinar un número del 1 al 100 con Python. Aprende random, condiciones, validación y estado, y descarga el código fuente probado.",
+    "rules": "Al empezar se elige un número del 1 al 100. Propón un entero y Python indica si el secreto es mayor o menor. Una entrada inválida no gasta intentos. Nueva partida elige otro número.",
+    "concepts": "random · int · if / elif · clase",
+    "steps": [
+      [
+        "Un estado entre intentos",
+        "Game guarda el secreto, los intentos y el historial. El constructor elige el número una sola vez. Cambiarlo en cada clic movería el objetivo durante la partida."
+      ],
+      [
+        "Validar antes de contar",
+        "int convierte el texto en entero. Una ValueError o un número fuera de 1 a 100 produce invalid. El contador solo aumenta después de estas comprobaciones."
+      ],
+      [
+        "Un resultado independiente de la pantalla",
+        "move calcula higher, lower o win. snapshot muestra el resultado sin revelar el secreto. La interfaz traduce esos estados a mensajes en español."
+      ]
+    ],
+    "challenge": "Cambia el límite a 1.000 en el código descargado y añade un máximo de diez intentos. Compara elecciones al azar con una estrategia que divide el intervalo restante por la mitad."
+  },
+  "pierre-feuille-ciseaux": {
+    "title": "Piedra-papel-tijeras en Python: juega en línea",
+    "description": "Juega a piedra-papel-tijeras contra la computadora con Python en el navegador. Aprende random.choice, un diccionario de reglas y el cálculo de puntos.",
+    "rules": "Elige piedra, papel o tijeras. La computadora elige al azar. Piedra vence a tijeras, tijeras vencen a papel y papel vence a piedra. El empate no da puntos. Nueva partida reinicia todos los contadores.",
+    "concepts": "random.choice · tuple · dict · condiciones",
+    "steps": [
+      [
+        "Opciones en una tupla",
+        "choices contiene las tres jugadas válidas. random.choice elige una para la computadora sin predecir tu estrategia."
+      ],
+      [
+        "Reglas en un diccionario",
+        "beats relaciona cada jugada con la que vence. Tras comprobar el empate, una consulta al diccionario determina si ganó el jugador."
+      ],
+      [
+        "Rondas y puntuaciones",
+        "Cada jugada válida aumenta rounds. Solo puede subir una puntuación; en caso de empate ambas permanecen iguales."
+      ]
+    ],
+    "challenge": "Añade una partida que termine cuando alguien gane tres rondas. Muestra el ganador final y bloquea las jugadas hasta reiniciar."
+  },
+  "morpion": {
+    "title": "Tres en raya en Python contra la computadora",
+    "description": "Juega al tres en raya en Python con un tablero interactivo. Comprende una lista de nueve casillas, los alineamientos ganadores y una estrategia sencilla.",
+    "rules": "Juegas con X y empiezas. Elige una casilla vacía y la computadora juega O. Ganan tres símbolos iguales en fila, columna o diagonal. Un tablero lleno sin ganador es empate. La casilla superior izquierda es la número 1.",
+    "concepts": "list · índices · tuples · algoritmo",
+    "steps": [
+      [
+        "El tablero es una lista",
+        "Las nueve casillas ocupan los índices del 0 al 8. La pantalla muestra números del 1 al 9 y envía un índice a Python. Una casilla ocupada no se puede reemplazar."
+      ],
+      [
+        "Ocho formas de ganar",
+        "lines describe tres filas, tres columnas y dos diagonales. winner busca tres símbolos iguales y no vacíos en esos grupos."
+      ],
+      [
+        "Un rival que puedes explicar",
+        "La computadora busca primero una victoria inmediata y después bloquea una victoria inmediata de X. Si no, ocupa el centro libre o elige al azar. Esta estrategia sencilla se puede vencer."
+      ]
+    ],
+    "challenge": "Da prioridad a las esquinas sobre los bordes y después prueba minimax. Compara las decisiones en tableros iguales antes de cambiar la descripción de dificultad."
+  },
+  "tkinter-plus-ou-moins": {
+    "title": "Tkinter en Python: crea tu primer juego con ventana",
+    "description": "Crea un juego de adivinar el número con Python, Tkinter y ttk: ventana, botones, Entry, validación, callbacks y mainloop. Código completo descargable.",
+    "rules": "Este tutorial crea la versión para computadora. Escribe un entero del 1 al 100 y pulsa Check o Enter. El programa da una pista y cuenta los intentos. New game empieza de nuevo.",
+    "concepts": "Tkinter · ttk · eventos · validación",
+    "steps": [],
+    "challenge": ""
+  }
+}
