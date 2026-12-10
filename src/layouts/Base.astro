@@ -10,6 +10,7 @@ import chineseStyles from '../styles/chinese-fonts.css?inline';
 import MotionToggle from '../components/MotionToggle.astro';
 import { basePath, localeInfo, locales, localPath, ui, type Locale } from '../lib/i18n';
 import { gamesText } from '../lib/games';
+import {siteInformation} from '../lib/site-information';
 
 interface Props {
   title: string;
@@ -107,7 +108,7 @@ const graph = [
     <footer class="site-footer">
       <div class="container footer-main">
         <div><a class="logo" href={homeUrl}>inskill<span class="logo-python">python</span><span class="logo-dot">.</span></a><p>{text.footerMotto}</p></div>
-        <nav aria-label={text.footerNavigation}><a href={localPath('/cours/', locale)}>{text.learnPython}</a><a href={localPath('/tutoriels/', locale)}>{text.tutorials}</a><a href={localPath('/exercices/', locale)}>{text.exercises}</a><a href={localPath('/jeux/', locale)}>{gamesText[locale].nav}</a><a href={localPath('/a-propos/', locale)}>{text.about}</a></nav>
+        <nav aria-label={text.footerNavigation}><a href={localPath('/cours/', locale)}>{text.learnPython}</a><a href={localPath('/tutoriels/', locale)}>{text.tutorials}</a><a href={localPath('/exercices/', locale)}>{text.exercises}</a><a href={localPath('/jeux/', locale)}>{gamesText[locale].nav}</a><a href={localPath('/a-propos/', locale)}>{text.about}</a><a href={localPath('/editeur/', locale)}>{siteInformation[locale].publisher.label}</a><a href={localPath('/confidentialite/', locale)}>{siteInformation[locale].privacy.label}</a></nav>
       </div>
       <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} InSkill Python</span><span>{text.footerNote}</span><MotionToggle locale={locale} /><a href="https://github.com/hrhouma2/inskillpython">{text.source} ↗</a></div>
     </footer>

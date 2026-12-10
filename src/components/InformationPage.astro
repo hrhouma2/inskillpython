@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import {localPath,type Locale} from '../lib/i18n';
+import {siteInformation} from '../lib/site-information';
+interface Props {locale?:Locale;kind:'privacy'|'publisher'}
+const {locale='fr',kind}=Astro.props;
+const info=siteInformation[locale],page=info[kind];
+---
+<Base locale={locale} title={page.title} description={page.description}>
+ <div class="container article-container">
+  <header class="article-header"><p class="eyebrow">{page.label}</p><h1>{page.heading}</h1><p class="lead">{page.description}</p><p>{info.updated} : <time datetime="2026-12-10">2026-12-10</time></p></header>
+  <article class="prose about-prose">
+   {page.sections.map(section=><section><h2>{section.title}</h2>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}</section>)}
+   <h2>{info.references}</h2>
+   <ul>
+    <li><a href={localPath(kind==='privacy'?'/editeur/':'/confidentialite/',locale)}>{kind==='privacy'?info.publisher.label:info.privacy.label}</a></li>
+    <li><a href="https://www.linkedin.com/in/haythemrehouma/">Haythem REHOUMA · LinkedIn</a></li>
+    <li><a href="https://github.com/hrhouma2/inskillpython/issues">GitHub · issues</a></li>
+    <li><a href="https://policies.google.com/privacy">Google · Privacy</a></li>
+    <li><a href="https://policies.google.com/technologies/partner-sites">Google · Partner sites</a></li>
+    <li><a href="https://myadcenter.google.com/">Google · My Ad Center</a></li>
+    <li><a href="https://optout.aboutads.info/">WebChoices</a></li>
+   </ul>
+  </article>
+ </div>
+</Base>
