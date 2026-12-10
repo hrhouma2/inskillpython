@@ -46,6 +46,7 @@ const graph = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="google-adsense-account" content="ca-pub-8790930926049543" />
     <link rel="canonical" href={canonical} />
     {!noindex && <>
       {locales.map((language) => <link rel="alternate" hreflang={language} href={new URL(localPath(frenchPath, language), Astro.site).href} />)}
