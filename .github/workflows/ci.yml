@@ -37,6 +37,7 @@ jobs:
       - run: npm run check:seo
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
+      - run: npm run check:adsense
 
   publication:
     name: Publier sur Vercel

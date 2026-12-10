@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "buildCommand": "npm run check && npm run build && npm run check:seo",
+  "buildCommand": "npm run check && npm run build && npm run check:seo && npm run check:adsense",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "git": { "deploymentEnabled": false },

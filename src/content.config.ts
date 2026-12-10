@@ -23,4 +23,13 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { lessons };
+const policies = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/policies' }),
+  schema: z.object({
+    title: z.string(), description: z.string(),
+    locale: z.enum(['fr', 'ar', 'pt-BR', 'en', 'es', 'hi', 'zh-Hans', 'id', 'bn']),
+    kind: z.enum(['confidentialite', 'contact']), updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { lessons, policies };

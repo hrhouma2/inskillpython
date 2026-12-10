@@ -14,7 +14,7 @@ Le français utilise la racine. Les autres préfixes sont `/ar/`, `/pt-br/`, `/e
 
 Les 21 ressources françaises possèdent huit traductions sous `src/content/lessons/<préfixe>`. Chaque traduction définit `locale` avec le code du registre et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, le code reste de gauche à droite. Les polices Noto adaptées au hindi, au bengali et au chinois sont hébergées localement et appliquées dans les pages concernées. Les archives contiennent une notice dans la langue de la page.
 
-Pour ajouter une leçon, publier les neuf versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Les six nouvelles langues utilisent les routes partagées `src/pages/[lang]` et les dictionnaires `src/lib/translations`. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les 1 323 exemples des neuf langues sont exécutés avant chaque publication. Le site construit compte 297 pages HTML, dont 288 indexables, et 189 archives de leçons.
+Pour ajouter une leçon, publier les neuf versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Les six nouvelles langues utilisent les routes partagées `src/pages/[lang]` et les dictionnaires `src/lib/translations`. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les 1 323 exemples des neuf langues sont exécutés avant chaque publication. Le site construit compte 315 pages HTML, dont 306 indexables, et 189 archives de leçons.
 
 La police chinoise conserve uniquement les glyphes utilisés par les contenus et dictionnaires de cette version, avec ses graisses variables et sa licence OFL. Les fichiers produits et leur manifeste sont versionnés sous `public/fonts/noto-sans-sc`. Après ajout de caractères, installer `fonttools brotli` avec pip puis lancer `python scripts/subset-chinese-fonts.py` avant de reconstruire. Le contrôle SEO vérifie que chaque caractère chinois affiché est couvert. La construction ordinaire utilise les fichiers déjà produits et ne nécessite pas ces outils supplémentaires.
 
@@ -35,6 +35,7 @@ npm run build
 python scripts/check-examples.py --archives
 python scripts/check-games.py
 npm run check:seo
+npm run check:adsense
 ```
 
 Le contrôle SEO vérifie les titres et descriptions uniques, la langue, le H1 principal, les URL canoniques, les liens internes, les ancres, le JSON-LD et le sitemap. Le contrôle Python exécute chaque bloc de code dans un dossier temporaire, avec une limite de durée. L’option `--archives` compare aussi les fichiers ZIP générés au code des leçons. Le CSV fourni est disponible pour les exemples qui lisent un fichier. Pour vérifier uniquement les exemples avant construction, la commande `python scripts/check-examples.py` reste disponible.
@@ -72,6 +73,14 @@ Les premières recherches ciblées correspondent à des besoins précis, notamme
 Après raccordement du domaine, vérifier sa propriété dans Google Search Console et envoyer `https://inskillpython.com/sitemap-index.xml`. Inspecter l’accueil et les premières leçons. Suivre les clics, les impressions, les requêtes hors marque et les pages indexées. Comparer les périodes lorsque les données sont suffisantes. Les objectifs de performance terrain au 75e percentile sont LCP ≤ 2,5 s, INP ≤ 200 ms et CLS ≤ 0,1. Un test local ne mesure pas ces résultats terrain.
 
 La progression suivante peut couvrir les modules, les environnements virtuels, les exceptions, NumPy, pandas et la visualisation. Publier chaque page lorsqu’elle contient une explication originale, un exemple vérifié et un exercice utile.
+
+## Préparation AdSense et confidentialité
+
+Le site est publié par Neuryza Limited. L’adresse professionnelle fournie pour publication est `support@inskillacademy.com`. Chaque langue dispose de `/contact/` et `/confidentialite/`, accessibles depuis le pied de page. Les 18 pages supplémentaires portent le total à 315 pages HTML, dont 306 indexables. Les données techniques de Vercel, la préférence locale `inskill-motion`, le chargement de Pyodide via jsDelivr et les usages publicitaires de Google sont décrits.
+
+Le compte est relié par une balise `google-adsense-account` et le fichier public `ads.txt`. Leur reconnaissance n’équivaut pas à une approbation. L’examen éditorial et l’autorisation de diffuser des annonces relèvent de Google. La commande `check:adsense`, exécutée dans GitHub Actions et sur Vercel, vérifie ces éléments et les liens de confidentialité dans les neuf langues.
+
+Le bouton de modification du consentement attend l’API réelle de la CMP Google (`CONSENT_API_READY`, puis `showRevocationMessage`). Il ne crée aucune valeur de consentement. Le message doit être publié pour ce domaine dans AdSense → Confidentialité et messages et son chargement vérifié avant toute diffusion d’annonces. Les pages de contact, de confidentialité et d’erreur ne doivent pas diffuser d’annonces. Le raccordement initial n’ajoute pas de régie de mesure indépendante.
 
 ## Références éditoriales
 

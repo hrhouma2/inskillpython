@@ -63,7 +63,7 @@
       "Blok Python pelajaran dijalankan otomatis dengan Python 3.13 di GitHub Actions sebelum publikasi. Hasil yang diharapkan dibandingkan jika ditampilkan. Unduhan dibuat langsung dari kode halaman dan diperiksa kesesuaiannya. Contoh interaktif menerima masukan pengujian tanpa kehilangan perilakunya di terminal. Aturan gim dijalankan oleh Python melalui Pyodide, sementara HTML dan JavaScript menangani antarmuka.",
       "Halaman menampilkan tanggal pembaruan dan menyimpan tanggal publikasi pertama secara terpisah. Repositori publik berisi kode sumber dan riwayat penyuntingan. Anda dapat melaporkan galat atau mengusulkan perbaikan melalui GitHub. Tautan dokumentasi membantu memeriksa konsep teknis lebih lanjut.",
       "Instal Python dan ikuti pelajaran pemula secara berurutan. Simpan referensi lengkap di dekat Anda dan berlatih dengan soal beserta pembahasan. Anda dapat mengunduh contoh dan mengubahnya di komputer tanpa akun atau langganan.",
-      "Anda dapat membaca tanpa akun atau formulir pendaftaran. Tidak ada alat analitik iklan yang dipasang. Situs dihosting oleh Vercel. Preferensi animasi disimpan secara lokal di peramban Anda. Memulai gim mengunduh Pyodide dari jsDelivr; layanan eksternal dan situs tertaut menerapkan kebijakan mereka sendiri."
+      "Situs ini diterbitkan oleh Neuryza Limited. Membaca tidak memerlukan akun. Kebijakan privasi menjelaskan data teknis, preferensi, permainan dan layanan iklan. Hubungi support@inskillacademy.com untuk pertanyaan atau permintaan."
     ],
     "repository": "Kode sumber dan riwayat",
     "report": "Laporkan galat di GitHub",

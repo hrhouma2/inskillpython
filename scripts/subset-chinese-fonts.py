@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 
 root = Path(__file__).resolve().parents[1]
 package = root / 'node_modules/@fontsource-variable/noto-sans-sc'
-sources = [*root.glob('src/content/lessons/zh-hans/*.md'), *root.glob('src/lib/translations/zh-hans/*.json'), root / 'src/lib/locales.mjs']
+sources = [*root.glob('src/content/lessons/zh-hans/*.md'), *root.glob('src/content/policies/zh-hans/*.md'), *root.glob('src/lib/translations/zh-hans/*.json'), root / 'src/lib/locales.mjs', root / 'src/lib/privacy.ts']
 used = {ord(char) for source in sources for char in source.read_text(encoding='utf-8')}
 # Intl.DateTimeFormat produces these calendar labels at render time.
 used.update(map(ord, '年月日星期周'))

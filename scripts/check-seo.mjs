@@ -28,7 +28,7 @@ async function readPages(directory) {
 }
 
 await readPages(root);
-assert.equal(pages.size, Object.keys(localeInfo).length * 33, 'Chaque langue doit proposer toutes les pages');
+assert.equal(pages.size, Object.keys(localeInfo).length * 35, 'Chaque langue doit proposer toutes les pages');
 
 for (const [url, $] of pages) {
   const locale = localeForPath(url);

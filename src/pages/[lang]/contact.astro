@@ -1,0 +1,7 @@
+---
+import Policy from '../../components/Policy.astro';
+import {policyPaths} from '../../lib/privacy';
+export const getStaticPaths = policyPaths;
+const {locale} = Astro.props;
+---
+<Policy locale={locale} kind="contact" />

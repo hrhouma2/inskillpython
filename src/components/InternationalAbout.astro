@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { localePacks, type ExtraLocale } from '../lib/locale-packs';
+import {policyLabels} from '../lib/privacy';
+import {localPath} from '../lib/i18n';
 interface Props { locale: ExtraLocale }
 const { locale } = Astro.props;
 const text = localePacks[locale].about;
@@ -11,6 +13,7 @@ const text = localePacks[locale].about;
     <article class="prose about-prose">
       {text.headings.map((heading, index) => <><h2>{heading}</h2><p>{text.paragraphs[index]}</p></>)}
       <ul><li><a href="https://github.com/hrhouma2/inskillpython">{text.repository}</a></li><li><a href="https://github.com/hrhouma2/inskillpython/actions">{text.checks}</a></li><li><a href="https://github.com/hrhouma2/inskillpython/issues">{text.report}</a></li></ul>
+      <p><a href={localPath('/confidentialite/',locale)}>{policyLabels[locale].privacy}</a> · <a href={localPath('/contact/',locale)}>{policyLabels[locale].contact}</a></p>
     </article>
   </div>
 </Base>

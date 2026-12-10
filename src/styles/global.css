@@ -356,6 +356,11 @@ pre, .prose :not(pre) > code, .practice-preview code { direction: ltr; text-alig
   [dir="rtl"] .section-heading h2 { font-size: 1.8rem; }
   [dir="rtl"] .prose h2 { font-size: 1.5rem; }
 }
+.privacy-links { display: flex; flex-wrap: wrap; gap: 14px 24px; padding-block: 16px; font-size: .8rem; border-top: 1px solid var(--line); }
+.privacy-links a { text-decoration: underline; text-underline-offset: .2em; }
+.privacy-controls { padding-bottom: 50px; }
+.privacy-controls .button { white-space: normal; }
+[hidden] { display: none !important; }
 @media (max-width: 380px) {
   .header-inner { gap: 8px; }
   .logo { font-size: 1.05rem; gap: 6px; }

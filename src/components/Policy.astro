@@ -1,0 +1,21 @@
+---
+import {getEntry, render} from 'astro:content';
+import Base from '../layouts/Base.astro';
+import {localeInfo, ui, type Locale} from '../lib/i18n';
+import {policyLabels} from '../lib/privacy';
+interface Props { locale?: Locale; kind: 'confidentialite' | 'contact' }
+const {locale = 'fr', kind} = Astro.props;
+const folder = localeInfo[locale].prefix.slice(1) || 'fr';
+const entry = await getEntry('policies', `${folder}/${kind}`);
+if (!entry) throw new Error(`Missing policy: ${locale}/${kind}`);
+const {Content} = await render(entry);
+const text = policyLabels[locale];
+const date = new Intl.DateTimeFormat(locale, {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(entry.data.updated);
+---
+<Base locale={locale} title={`${entry.data.title} | InSkill Python`} description={entry.data.description}>
+  <div class="container article-container">
+    <header class="article-header"><h1>{entry.data.title}</h1><p class="lead">{entry.data.description}</p><p>{ui[locale].updated} {date}</p></header>
+    <article class="prose"><Content /></article>
+    {kind === 'confidentialite' && <section class="prose privacy-controls" id="choix"><h2>{text.controls}</h2><p>{text.intro}</p><button type="button" class="button consent-reopen" data-consent-reopen hidden>{text.reopen}</button><ul><li><a href="https://myadcenter.google.com/">{text.settings}</a></li><li><a href="https://optout.aboutads.info/">{text.optout}</a></li></ul></section>}
+  </div>
+</Base>

@@ -63,7 +63,7 @@
       "Lesson Python blocks run automatically with Python 3.13 in GitHub Actions before publication. Expected output is checked when shown. The downloads are generated from the published code and checked for consistency. Interactive examples receive defined test input while retaining their terminal behaviour. Browser games execute Python rules through Pyodide; HTML and JavaScript handle the interface.",
       "Pages show an update date and retain their first-publication date separately. The public repository contains the source code and editorial history. You can report an error or suggest an improvement through GitHub. Technical terms can be checked against the linked documentation.",
       "Start by installing Python, then follow the beginner lessons. Keep the complete reference nearby and practise with the solved exercises. You can download the examples and modify them on your computer without an account or subscription.",
-      "You can read without an account or registration form. No advertising analytics are installed. Vercel hosts the site. Your animation preference is saved locally in your browser. Starting a game downloads Pyodide from jsDelivr; external services and linked sites apply their own policies."
+      "Neuryza Limited publishes this site. Reading does not require an account. Our privacy policy explains technical data, preferences, browser games and advertising services. Contact support@inskillacademy.com for questions or requests."
     ],
     "repository": "Source code and history",
     "report": "Report an error on GitHub",

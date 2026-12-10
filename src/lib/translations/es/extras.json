@@ -63,7 +63,7 @@
       "Los bloques Python de las lecciones se ejecutan con Python 3.13 en GitHub Actions antes de publicar. Se comparan los resultados esperados cuando aparecen. Las descargas se generan desde el código publicado y se verifica su coherencia. Los ejemplos interactivos reciben entradas de prueba sin perder su uso en la terminal. En los juegos, Pyodide ejecuta las reglas Python y HTML y JavaScript controlan la interfaz.",
       "Las páginas muestran su fecha de actualización y conservan por separado la primera publicación. El repositorio público contiene el código fuente y el historial editorial. Puedes informar de un error o sugerir una mejora mediante GitHub. Comprueba los términos técnicos en la documentación enlazada.",
       "Instala Python y sigue las lecciones para principiantes. Mantén la referencia completa cerca y practica con los ejercicios resueltos. Puedes descargar los ejemplos y modificarlos en tu computadora sin cuenta ni suscripción.",
-      "Puedes leer sin cuenta ni formulario de registro. No hay herramientas de medición publicitaria instaladas. Vercel aloja el sitio. La preferencia de animación se guarda localmente en tu navegador. Al iniciar un juego se descarga Pyodide desde jsDelivr; los servicios externos y los sitios enlazados aplican sus propias políticas."
+      "Neuryza Limited publica este sitio. La lectura no requiere cuenta. La política de privacidad explica los datos técnicos, las preferencias, los juegos y los servicios publicitarios. Para consultas o solicitudes, escribe a support@inskillacademy.com."
     ],
     "repository": "Código fuente e historial",
     "report": "Informar de un error en GitHub",
