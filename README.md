@@ -16,6 +16,8 @@ Les 21 ressources françaises possèdent huit traductions sous `src/content/less
 
 Pour ajouter une leçon, publier les neuf versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Les six nouvelles langues utilisent les routes partagées `src/pages/[lang]` et les dictionnaires `src/lib/translations`. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les 1 323 exemples des neuf langues sont exécutés avant chaque publication. Le site construit compte 297 pages HTML, dont 288 indexables, et 189 archives de leçons.
 
+La police chinoise conserve uniquement les glyphes utilisés par les contenus et dictionnaires de cette version, avec ses graisses variables et sa licence OFL. Les fichiers produits et leur manifeste sont versionnés sous `public/fonts/noto-sans-sc`. Après ajout de caractères, installer `fonttools brotli` avec pip puis lancer `python scripts/subset-chinese-fonts.py` avant de reconstruire. Le contrôle SEO vérifie que chaque caractère chinois affiché est couvert. La construction ordinaire utilise les fichiers déjà produits et ne nécessite pas ces outils supplémentaires.
+
 ## Développement
 
 Utiliser Node 24, puis lancer les commandes suivantes depuis ce dossier.

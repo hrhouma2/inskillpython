@@ -11,6 +11,9 @@ const titles = new Set();
 const descriptions = new Set();
 const articleDates = new Map();
 const internalLinks = new Map();
+const chineseFonts = JSON.parse(await readFile(path.join(root, 'fonts/noto-sans-sc/coverage.json'), 'utf8'));
+const chineseGlyphs = new Set(chineseFonts.flatMap(font => font.codepoints));
+for (const font of chineseFonts) await access(path.join(root, 'fonts/noto-sans-sc', font.file));
 
 async function readPages(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -32,6 +35,14 @@ for (const [url, $] of pages) {
   const errorPage = /\/404(?:\.html|\/)$/u.test(url);
   assert.equal($('html').attr('lang'), locale, `${url} langue manquante`);
   assert.equal($('html').attr('dir'), locale === 'ar' ? 'rtl' : 'ltr', `${url} sens de lecture incorrect`);
+  if (locale === 'zh-Hans') {
+    const visible = $('body').clone();
+    visible.find('script, style').remove();
+    for (const character of visible.text()) {
+      const value = character.codePointAt(0);
+      if (value >= 0x3400 && value <= 0x9fff) assert(chineseGlyphs.has(value), `${url} caractère absent de la police : ${character}`);
+    }
+  }
   assert.equal($('main h1').length, 1, `${url} doit avoir un seul H1 principal`);
   assert.equal($('main').length, 1, `${url} contenu principal manquant`);
   const title = $('title').text().trim();
