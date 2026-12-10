@@ -18,7 +18,7 @@ async function checkPages(folder){
    assert.equal($('meta[name="google-adsense-account"]').attr('content'),account,file);
    assert($('.privacy-links a[href*="confidentialite"]').length>=2,file+' choix de confidentialité manquants');
    assert($('.privacy-links a[href$="/contact/"]').length===1,file+' contact manquant');
-   if(/(?:confidentialite|contact|404)(?:[\\/]|\.html)/.test(file))assert.equal($('script[src*="adsbygoogle"]').length,0,'Pas de diffusion publicitaire sur les pages utilitaires');
+   if(/(?:confidentialite|contact|editeur|404)(?:[\\/]|\.html)/.test(file))assert.equal($('script[src*="adsbygoogle"]').length,0,'Pas de diffusion publicitaire sur les pages utilitaires');
    total++;
   }
  }
@@ -26,8 +26,9 @@ async function checkPages(folder){
 await checkPages(root);
 for(const {prefix} of Object.values(localeInfo)){
  const privacy=load(await readFile(path.join(root,prefix,'confidentialite/index.html'),'utf8'));
+ const editor=load(await readFile(path.join(root,prefix,'editeur/index.html'),'utf8'));
  const contact=load(await readFile(path.join(root,prefix,'contact/index.html'),'utf8'));
- for(const $ of [privacy,contact]){
+ for(const $ of [privacy,contact,editor]){
   assert($('main').text().includes('Neuryza Limited'),prefix+' éditeur manquant');
   assert($('main a[href="mailto:support@inskillacademy.com"]').length>0,prefix+' adresse de contact manquante');
  }

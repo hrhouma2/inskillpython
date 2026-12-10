@@ -1,0 +1,7 @@
+---
+import InformationPage from '../../components/InformationPage.astro';
+import {extraLocalePaths} from '../../lib/locale-packs';
+export const getStaticPaths=extraLocalePaths;
+const {locale}=Astro.props;
+---
+<InformationPage locale={locale} kind="publisher" />

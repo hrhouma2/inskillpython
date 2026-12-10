@@ -11,6 +11,7 @@ import MotionToggle from '../components/MotionToggle.astro';
 import { basePath, localeInfo, locales, localPath, ui, type Locale } from '../lib/i18n';
 import { gamesText } from '../lib/games';
 import { policyLabels, publisher } from '../lib/privacy';
+import {siteInformation} from '../lib/site-information';
 
 interface Props {
   title: string;
@@ -110,7 +111,7 @@ const graph = [
         <div><a class="logo" href={homeUrl}>inskill<span class="logo-python">python</span><span class="logo-dot">.</span></a><p>{text.footerMotto}</p></div>
         <nav aria-label={text.footerNavigation}><a href={localPath('/cours/', locale)}>{text.learnPython}</a><a href={localPath('/tutoriels/', locale)}>{text.tutorials}</a><a href={localPath('/exercices/', locale)}>{text.exercises}</a><a href={localPath('/jeux/', locale)}>{gamesText[locale].nav}</a><a href={localPath('/a-propos/', locale)}>{text.about}</a></nav>
       </div>
-      <nav class="container privacy-links" aria-label={policyLabels[locale].privacy}><a href={localPath('/confidentialite/', locale)}>{policyLabels[locale].privacy}</a><a href={localPath('/contact/', locale)}>{policyLabels[locale].contact}</a><a href={localPath('/confidentialite/#choix', locale)}>{policyLabels[locale].choices}</a></nav>
+      <nav class="container privacy-links" aria-label={policyLabels[locale].privacy}><a href={localPath('/confidentialite/', locale)}>{policyLabels[locale].privacy}</a><a href={localPath('/contact/', locale)}>{policyLabels[locale].contact}</a><a href={localPath('/editeur/', locale)}>{siteInformation[locale].publisher.label}</a><a href={localPath('/confidentialite/#choix', locale)}>{policyLabels[locale].choices}</a></nav>
       <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} {publisher.name} · InSkill Python</span><span>{text.footerNote}</span><MotionToggle locale={locale} /><a href="https://github.com/hrhouma2/inskillpython">{text.source} ↗</a></div>
     </footer>
   </body>
