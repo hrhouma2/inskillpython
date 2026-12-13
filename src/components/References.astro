@@ -1,0 +1,55 @@
+---
+import {Image} from 'astro:assets';
+import type {Locale} from '../lib/i18n';
+import {referenceSources,referenceText} from '../lib/references';
+import basics from '../assets/references/stickman-basics.png';
+import tuples from '../assets/references/stickman-tuples.png';
+import patterns from '../assets/references/stickman-patterns.png';
+import classes from '../assets/references/stickman-classes.png';
+interface Props {locale:Locale}
+const {locale}=Astro.props;
+const text=referenceText[locale];
+const illustrations=[basics,tuples,patterns,classes];
+---
+<section class="section container references-section" id="references" aria-labelledby="references-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">{text.eyebrow}</p><h2 id="references-title">{text.title}</h2></div>
+    <p>{text.intro}</p>
+  </div>
+  <div class="reference-grid">
+    {referenceSources.map((source,index)=><a class="reference-card" href={source.href} target="_blank" rel="noopener noreferrer" data-reference={source.id}>
+      <div class="reference-art"><Image src={illustrations[index]} alt="" width={640} widths={[320,640]} sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 25vw" format="webp" quality={78} loading="lazy" decoding="async" /></div>
+      <div class="reference-copy">
+        <div class="reference-meta"><span class="reference-number" aria-hidden="true">0{index+1}</span><bdi>{source.language}</bdi></div>
+        <h3>{text.items[index].title}</h3>
+        <p>{text.items[index].description}</p>
+        <span class="reference-provider"><bdi>{source.provider}</bdi></span>
+      </div>
+      <div class="reference-action"><span>{text.action}<span class="sr-only"> — {text.newTab}</span></span><span class="reference-arrow" aria-hidden="true">↗</span></div>
+    </a>)}
+  </div>
+  <p class="reference-note">{text.note}</p>
+</section>
+
+<style>
+  .references-section {scroll-margin-top:32px;}
+  .references-section h2 {max-width:650px;}
+  .reference-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+  .reference-card {display:flex;flex-direction:column;min-width:0;border:1px solid #dce0d3;border-radius:16px;overflow:hidden;background:#fcfcf7;box-shadow:0 4px 0 #e8ecdd;transition:border-color .2s,box-shadow .2s;}
+  .reference-card:hover,.reference-card:focus-visible {border-color:#7e9854;box-shadow:0 9px 24px #19251d12;}
+  .reference-art {background:#f6f7f0;overflow:hidden;}
+  .reference-art img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;transition:transform .3s;}
+  .reference-copy {display:flex;flex-direction:column;flex:1;padding:19px 21px 21px;}
+  .reference-meta {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;color:#46583a;font-size:.68rem;font-weight:700;letter-spacing:.05em;}
+  .reference-number {display:inline-grid;place-items:center;min-width:30px;min-height:25px;border-radius:6px;background:#e8efdb;color:#2e4b22;}
+  .reference-copy h3 {font-size:1.22rem;line-height:1.22;letter-spacing:-.02em;}
+  .reference-copy p {margin-top:12px;color:#566155;font-size:.85rem;line-height:1.65;}
+  .reference-provider {display:block;margin-top:auto;padding-top:21px;color:#46583a;font-size:.68rem;line-height:1.6;overflow-wrap:anywhere;}
+  .reference-action {display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 21px;border-top:1px solid #e2e6d9;color:#263d28;font-size:.75rem;font-weight:700;line-height:1.5;}
+  .reference-arrow {display:grid;place-items:center;flex-shrink:0;width:29px;height:29px;border-radius:50%;background:#d5f478;color:#19251d;font-size:1.05rem;}
+  .reference-note {max-width:780px;margin-top:23px;color:#566155;font-size:.76rem;line-height:1.7;}
+  :global([data-motion="on"]) .reference-card:hover .reference-art img {transform:scale(1.035);}
+  @media(max-width:1100px){.reference-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.reference-copy h3 {font-size:1.35rem;}}
+  @media(max-width:600px){.reference-grid {grid-template-columns:1fr;gap:25px;}.references-section .section-heading {gap:20px;}.reference-copy {padding:19px 23px 23px;}.reference-action {padding-inline:23px;}}
+  @media(prefers-reduced-motion:reduce){.reference-card,.reference-art img {transition:none;}:global([data-motion="on"]) .reference-card:hover .reference-art img {transform:none;}}
+</style>
