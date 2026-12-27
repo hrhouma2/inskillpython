@@ -1,0 +1,94 @@
+---
+import type { Locale } from '../lib/i18n';
+import labels from '../lib/bug-copy.json';
+import { snippets } from '../lib/bug-lab.mjs';
+import '../styles/bug-lab.css';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = labels[locale];
+---
+<section id="lab" class="bug-lab" aria-label={t.name} data-copy={JSON.stringify(t)}>
+  <noscript><p>{t.offline}</p></noscript>
+  <div data-console hidden>
+    <header>
+      <h2><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="8" width="16" height="20" rx="8"/><path d="M9 15h14m-7 0v12M10 10 6 5m16 5 4-5M8 14l-5-2m5 7H2m7 5-5 3m20-13 5-2m-5 7h6m-7 5 5 3"/></svg>{t.name}</h2>
+      <div class="bug-switch" role="group" aria-label={t.name}>
+        {t.missions.map((name, i) => <button type="button" data-mission={i} aria-pressed={i === 0}><span dir="ltr">0{i + 1}</span> {name}</button>)}
+      </div>
+    </header>
+    <div class="bug-columns">
+      <div class="bug-controls">
+        <p data-rule>{t.rules[0]}</p>
+        <pre dir="ltr"><code data-buggy>{snippets.battery.buggy}</code></pre>
+        <div class="bug-line">
+          <strong>{t.input} <bdi data-length>0 / 6</bdi></strong>
+          <button type="button" data-undo>↶ {t.undo}</button>
+          <button type="button" data-clear>{t.clear}</button>
+        </div>
+        <div class="bug-slots" dir="ltr">{Array.from({length: 6}, (_, i) => <button type="button" data-slot={i} disabled>·</button>)}</div>
+        <div class="bug-pad" dir="ltr">{[-1,0,1].map((n,i) => <button type="button" data-add={n}>{['−1','0','+1'][i]}</button>)}</div>
+        <p class="bug-note">{t.edit}</p>
+        <details data-hint><summary>{t.hint}</summary><p>{t.hints[0]}</p></details>
+      </div>
+      <div class="bug-output">
+        <div class="bug-score">
+          <div><span>{t.actual}</span><bdi data-actual>0</bdi></div>
+          <div><span>{t.expected}</span><bdi data-expected>0</bdi></div>
+        </div>
+        <svg class="bug-plot" viewBox="0 0 336 156" aria-hidden="true" style="direction:ltr">
+          {[0,1,2,3,4,5,6].map(i => <g>
+            <path stroke="currentColor" opacity=".17" d={`M28 ${126-19*i}h288 M${28+48*i} 12V126`}/>
+            <text x="10" y={130-19*i} text-anchor="middle">{i}</text>
+            <text x={28+48*i} y="147" text-anchor="middle">{i}</text>
+          </g>)}
+          <rect data-marker width="28" y="2" height="132" rx="6" fill="#fcb981" opacity=".18"/>
+          <polyline data-track="expected" fill="none" stroke="#d5f478" stroke-linejoin="round" stroke-width="5"/>
+          <polyline data-track="actual" fill="none" stroke="#ffc396" stroke-dasharray="5 4" stroke-width="2.5"/>
+          {[0,1,2,3,4,5,6].map(i=><g data-point>
+            <circle cx={28+i*48} cy="126" r="5.6" fill="#d5f478" stroke="#18281f" stroke-width="1.5"/>
+            <rect x={25+i*48} y="123" width="6" height="6" fill="#ffc396" stroke="#18281f"/>
+          </g>)}
+        </svg>
+        <table class="bug-table">
+          <caption class="sr-only">{t.chart}</caption>
+          {[t.step, t.actual, t.expected].map((label,i)=><tr data-row={i}><th scope="row">{label}</th>{[1,2,3,4,5,6].map(n=><td>{i===0?n:'·'}</td>)}</tr>)}
+        </table>
+        <p data-status role="status" aria-atomic="true"></p>
+        <div class="bug-actions">
+          <button type="button" data-shrink>{t.reduce}</button>
+          <button type="button" data-next>{t.next} ↗</button>
+        </div>
+      </div>
+    </div>
+    <section class="bug-twin" data-twin hidden>
+      <div>
+        <h3>{t.twin}</h3>
+        <p data-why>{t.why}</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col"><code>xs</code></th><th scope="col">{t.actual}</th><th scope="col">{t.expected}</th></tr></thead>
+        <tbody>
+          {['a','b'].map(id => <tr><th scope="row"><code dir="ltr" data-case={id}></code></th><td data-result-a></td><td data-result-b></td></tr>)}
+        </tbody>
+      </table>
+    </section>
+    <div class="bug-footer">
+      <details data-fix>
+        <summary>{t.fix}</summary>
+        <p>{t.causes[0]}</p>
+        <pre dir="ltr"><code data-fixed>{snippets.battery.fixed}</code></pre>
+      </details>
+      <div class="bug-actions">
+        <button type="button" data-save>↓ {t.save}</button>
+        <button type="button" data-share>{t.share}</button>
+        <input data-link aria-label={t.share} dir="ltr" readonly hidden />
+      </div>
+      <p class="bug-note">{t.verify}</p>
+    </div>
+  </div>
+</section>
+<script>
+  import { mountBugLab } from '../scripts/bug-lab';
+  const lab = document.querySelector<HTMLElement>('.bug-lab');
+  if (lab) mountBugLab(lab);
+</script>

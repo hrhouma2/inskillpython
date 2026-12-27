@@ -28,13 +28,19 @@ async function readPages(directory) {
 }
 
 await readPages(root);
-assert.equal(pages.size, Object.keys(localeInfo).length * 39, 'Chaque langue doit proposer toutes les pages');
+assert.equal(pages.size, Object.keys(localeInfo).length * 40, 'Chaque langue doit proposer toutes les pages');
 
 for (const {prefix} of Object.values(localeInfo)) {
   const home = pages.get(prefix + '/');
   for (const path of ['/tutoriels/dictionnaire-compter-votes-python/', '/tutoriels/liste-tuple-copie-panier-python/', '/exercices/jeu-python-indices-corrige/']) {
     assert(home(`a[href="${prefix}${path}"]`).length, `${prefix} atelier absent de l'accueil : ${path}`);
   }
+  const labPath = prefix + '/exercices/chasse-aux-bugs-python/';
+  assert(home(`a[href="${labPath}"]`).length, `${prefix} lien vers la chasse aux bugs absent`);
+  const lab = pages.get(labPath);
+  assert.equal(lab('#lab [data-mission]').length, 3);
+  assert.equal(lab('#lab [data-slot]').length, 6);
+  assert.equal(lab('#lab [data-save]').length, 1);
   const lesson = pages.get(prefix + '/tutoriels/dictionnaire-compter-votes-python/');
   const steps = lesson('[data-votes] [data-step]');
   assert.equal(steps.length, 6, 'Chaque bulletin doit avoir une étape');

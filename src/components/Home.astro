@@ -9,12 +9,14 @@ import { gamesText } from '../lib/games';
 import { visualText } from '../lib/visuals';
 import { Image } from 'astro:assets';
 import mascot from '../assets/python-mascot.png';
+import bugLabels from '../lib/bug-copy.json';
 import arcade from '../assets/python-arcade.png';
 import MotionToggle from './MotionToggle.astro';
 import References from './References.astro';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const text = ui[locale].homePage;
+const bug = bugLabels[locale];
 const lessons = (await getCollection('lessons')).filter((lesson) => lesson.data.locale === locale).sort((a, b) => a.data.order - b.data.order);
 const courses = lessons.filter((lesson) => lesson.data.category === 'cours' && lesson.data.order <= 6);
 const picks = ['dictionnaire-compter-votes-python', 'liste-tuple-copie-panier-python', 'jeu-python-indices-corrige'];
@@ -55,6 +57,28 @@ const labTitle = {
     </div>
   </section>
   <div class="principles"><div class="container principles-inner">{text.principles.map((principle) => <span>{principle}</span>)}</div></div>
+  <section class="container bug-teaser" aria-labelledby="bug-heading">
+    <div>
+      <p class="eyebrow">{bug.name}</p>
+      <h2 id="bug-heading">{bug.headline}</h2>
+      <p>{bug.pitch}</p>
+      <a class="button" href={localPath('/exercices/chasse-aux-bugs-python/', locale)}>{bug.open} <span aria-hidden="true">↗</span></a>
+    </div>
+    <svg viewBox="0 0 364 202" aria-hidden="true" fill="none">
+      <defs><pattern id="lab-grid" x="14" y="22" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#61766a"/></pattern></defs>
+      <rect width="364" height="202" fill="url(#lab-grid)"/>
+      <rect width="45" height="170" x="106" y="14" rx="10" fill="#334c3b"/>
+      <g stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+        <path stroke="#d5f478" d="M16 136H72L128 80 184 24H240L296 80 352 24"/>
+        <path stroke="#ffc396" stroke-dasharray="6 7" d="M16 136H128L184 80H240L296 136 352 80"/>
+      </g>
+      <g fill="#d5f478">{[136,136,80,24,24,80,24].map((y,i)=><circle cx={16+i*56} cy={y} r="7"/>)}</g>
+      <g fill="#ffc396" stroke="#14271f">{[136,136,136,80,80,136,80].map((y,i)=><rect x={12+i*56} y={y-4} width="8" height="8"/>)}</g>
+      <g fill="#e1efdb" text-anchor="middle" font-family="monospace" font-size="16" direction="ltr">
+        {['−1','+1','+1','0','−1','+1'].map((n,i)=><text x={72+i*56} y="174">{n}</text>)}
+      </g>
+    </svg>
+  </section>
   {locale === 'pt-BR' && <section class="section container" aria-labelledby="portuguese-path">
     <div class="section-heading"><div><p class="eyebrow">COMECE PELA SUA DÚVIDA</p><h2 id="portuguese-path">Aprenda Python do zero.<br />Pratique desde o começo.</h2></div><p>Uma trilha para quem está começando, um guia para consultar e exercícios para escrever seu próprio código.</p></div>
     <div class="topic-grid">
@@ -93,6 +117,17 @@ const labTitle = {
   <section class="start-banner container"><div><p class="eyebrow">{text.finalEyebrow}</p><h2>{text.finalTitle}</h2></div><a class="button" href={localPath('/cours/installer-python/', locale)}>{text.install} <span aria-hidden="true">↗</span></a></section>
 </Base>
 <style>
+  .bug-teaser { display: grid; align-items: center; grid-template-columns: 1.45fr 1fr; gap: 5%; border-radius: 18px; background: #14271f; color: white; padding: clamp(24px,4vw,54px); margin-block: clamp(32px,5vw,68px); }
+  .bug-teaser .eyebrow { color: var(--lime); }
+  .bug-teaser h2 { margin-block: 12px 16px; text-wrap: balance; }
+  .bug-teaser p { color: #d4e2d9; max-width: 56ch; }
+  .bug-teaser .button { background: var(--lime); color: var(--ink); margin-top: 22px; }
+  .bug-teaser .button:hover { background: white; }
+  .bug-teaser svg { width: 100%; }
+  @media(max-width: 710px) {
+    .bug-teaser { grid-template-columns: minmax(0,1fr); gap: 20px; }
+    .bug-teaser svg { max-width: 320px; justify-self: center; }
+  }
   .workshops { margin-block: clamp(2.5rem, 5vw, 5rem); }
   .workshops h2 { margin-block-end: 1.6rem; }
   .workshops .card-grid :global(.lesson-card:first-child) { background: #e7f4ce; border-color: #cedfb0; }

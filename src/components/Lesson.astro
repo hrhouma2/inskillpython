@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import LessonCard from './LessonCard.astro';
+import BugLab from './BugLab.astro';
 import VoteLab from './VoteLab.astro';
 import ClassDiagram from './ClassDiagram.astro';
 import { lessonKey, lessonUrl, sectionsFor } from '../lib/content';
@@ -17,6 +18,9 @@ const courseIndex = course.findIndex((item) => item.id === lesson.id);
 const previous = courseIndex > 0 ? course[courseIndex - 1] : undefined;
 const next = courseIndex >= 0 ? course[courseIndex + 1] : undefined;
 const nextWorkshops: Record<string, string> = {
+  'conditions-python': 'chasse-aux-bugs-python',
+  'boucles-python': 'chasse-aux-bugs-python',
+  'fonctions-python': 'chasse-aux-bugs-python',
   'dictionnaires-python': 'dictionnaire-compter-votes-python',
   'parcourir-dictionnaire-python': 'dictionnaire-compter-votes-python',
   'liste-ou-tuple-python': 'liste-tuple-copie-panier-python',
@@ -51,6 +55,7 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
   <div class="container article-container">
     <nav class="breadcrumbs" aria-label={text.breadcrumbs}><a href={localPath('/', locale)}>{text.home}</a><span aria-hidden="true">/</span><a href={localPath(`/${lesson.data.category}/`, locale)}>{section.name}</a><span aria-hidden="true">/</span><span>{lesson.data.label}</span></nav>
     <header class="article-header"><p class="eyebrow">{lesson.data.label.toUpperCase()} <span>· {lesson.data.minutes} {text.reading}</span></p><h1>{lesson.data.title}</h1><p class="lead">{lesson.data.description}</p><p class="article-byline">{text.by} <a href={localPath('/a-propos/', locale)}>InSkill Python</a><span aria-hidden="true">·</span>{text.updated} <time datetime={lesson.data.updated.toISOString()}>{date}</time></p></header>
+    {lessonKey(lesson) === 'chasse-aux-bugs-python' && <BugLab locale={locale} />}
     {exampleCount > 0 && <div class="lesson-tools"><p><strong>{exampleCount} {exampleCount === 1 ? text.oneExample : text.manyExamples}</strong><span><bdi>Python 3.13</bdi> · {text.standardLibrary}</span></p><a class="download-link" href={localPath(`/exemples/${lessonKey(lesson)}.zip`, locale)} download>{text.download} <span aria-hidden="true">↓</span></a></div>}
     {lessonKey(lesson) === 'classes-objets-python' && <ClassDiagram locale={locale} />}
     {lessonKey(lesson) === 'dictionnaire-compter-votes-python' && <VoteLab locale={locale} />}

@@ -13,6 +13,7 @@ from fontTools.ttLib import TTFont
 root = Path(__file__).resolve().parents[1]
 package = root / 'node_modules/@fontsource-variable/noto-sans-sc'
 sources = [*root.glob('src/content/lessons/zh-hans/*.md'), *root.glob('src/content/policies/zh-hans/*.md'), *root.glob('src/lib/translations/zh-hans/*.json'), root / 'src/lib/locales.mjs', root / 'src/lib/privacy.ts', root / 'src/lib/international-information.ts', root / 'src/lib/site-information.ts', root / 'src/lib/references.ts']
+sources.append(root / 'src/lib/bug-copy.json')
 # Include translated workshops rendered outside of Markdown and the language packs.
 sources.extend(root / 'src/components' / filename for filename in ('VoteLab.astro', 'MorpionLab.astro', 'Home.astro'))
 used = {ord(char) for source in sources for char in source.read_text(encoding='utf-8')}

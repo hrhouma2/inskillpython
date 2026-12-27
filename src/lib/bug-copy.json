@@ -1,0 +1,470 @@
+{
+  "fr": {
+    "name": "Chasse aux bugs",
+    "headline": "Trouvez le bug avant de lire la solution",
+    "pitch": "Inventez un test qui révèle le bug, réduisez-le à quelques valeurs et téléchargez votre fichier Python.",
+    "open": "Relever le défi",
+    "missions": [
+      "Batterie",
+      "Série",
+      "Capteur"
+    ],
+    "rules": [
+      "La batterie démarre à zéro. +1 la recharge, −1 la décharge, 0 la laisse intacte. Elle ne descend jamais sous zéro. Trouvez une suite qui fausse la charge finale.",
+      "Chaque +1 est une victoire. Un 0 ou un −1 interrompt la série. Faites échouer le calcul de la plus longue série de victoires.",
+      "Le capteur mesure 0 ou +1. Le code −1 indique une mesure absente. Trouvez une suite qui fausse le nombre de mesures valides."
+    ],
+    "hints": [
+      "Que se passe-t-il si vous déchargez la batterie vide avant de la recharger ?",
+      "Essayez deux victoires séparées par une pause.",
+      "En Python, 0 est faux et −1 est vrai. Que devrait-on compter ?"
+    ],
+    "causes": [
+      "Le programme attend la fin pour effacer la dette. La correction ramène la charge à zéro après chaque opération qui la rendrait négative.",
+      "Le programme additionne toutes les victoires. Il faut remettre le compteur à zéro à chaque interruption et garder le record.",
+      "Le programme compte les valeurs non nulles. Le test x >= 0 conserve les zéros et exclut les mesures absentes."
+    ],
+    "input": "Votre suite",
+    "edit": "Ajoutez jusqu’à 6 valeurs. Sélectionnez une case remplie pour la retirer.",
+    "remove": "Retirer la valeur en position {n}",
+    "undo": "Annuler",
+    "clear": "Vider",
+    "hint": "Indice",
+    "actual": "Programme",
+    "expected": "Attendu",
+    "step": "Étape",
+    "chart": "Résultat après chaque étape",
+    "empty": "Ajoutez une valeur pour commencer.",
+    "same": "Les résultats coïncident. Essayez de les séparer.",
+    "masked": "Même résultat final, mais écart à l’étape {n}. Raccourcissez la suite pour le révéler.",
+    "found": "Bug trouvé ! Premier écart à l’étape {n}.",
+    "minimal": "Impossible de retirer d’autres valeurs sans perdre le bug.",
+    "reduce": "Réduire par suppression",
+    "fix": "Voir la correction",
+    "save": "Télécharger le test Python",
+    "share": "Copier le lien du test",
+    "copied": "Lien copié",
+    "offline": "Sans JavaScript, suivez les exemples corrigés ci-dessous.",
+    "verify": "Le navigateur simule les deux résultats. Le fichier Python 3 contient la correction et un test pour chaque étape.",
+    "next": "Défi suivant",
+    "twin": "Les faux jumeaux",
+    "why": "Votre test et son témoin donnent le même résultat avec le programme défectueux. Les réponses attendues diffèrent. On ne peut donc pas réparer le calcul à partir du seul résultat final.",
+    "control": "Pour ce capteur, le témoin contient une valeur +1 par mesure comptée. La liste vide [] sert de témoin si le programme affiche zéro."
+  },
+  "en": {
+    "name": "Bug hunt",
+    "headline": "Break the Python code",
+    "pitch": "Design a test that exposes the bug, shrink it to the shortest case and take your Python file with you.",
+    "open": "Take the challenge",
+    "missions": [
+      "Battery",
+      "Streak",
+      "Sensor"
+    ],
+    "rules": [
+      "The battery starts at zero. +1 charges it, −1 drains it and 0 leaves it unchanged. The charge never drops below zero. Find a sequence that makes the program report the wrong final charge.",
+      "Each +1 is a win. A 0 or −1 breaks the streak. Make the program miscalculate the longest winning streak.",
+      "The sensor reads 0 or +1. A −1 means a reading is missing. Find a sequence that makes the program miscount valid readings."
+    ],
+    "hints": [
+      "What happens if you try to drain an empty battery before charging it?",
+      "Try two wins with a break in between.",
+      "In Python, 0 is falsy and −1 is truthy. Which readings should count?"
+    ],
+    "causes": [
+      "The program waits until the end to clear a negative balance. The fix resets the charge to zero after each operation that would make it negative.",
+      "The program adds up all the wins. Reset the counter after each break and keep track of the longest streak.",
+      "The program counts nonzero values. The test x >= 0 keeps zeros and skips missing readings."
+    ],
+    "input": "Your sequence",
+    "edit": "Add up to 6 values. Tap a filled slot to remove its value.",
+    "remove": "Remove the value at position {n}",
+    "undo": "Undo",
+    "clear": "Clear",
+    "hint": "Hint",
+    "actual": "Program",
+    "expected": "Expected",
+    "step": "Step",
+    "chart": "Result after each step",
+    "empty": "Add a value to get started.",
+    "same": "The results match. Try to make them differ.",
+    "masked": "The final results match, but they differed at step {n}. Shorten the sequence to expose the bug.",
+    "found": "Bug found! The results first differ at step {n}.",
+    "minimal": "Removing any more values would hide the bug.",
+    "reduce": "Shrink the test",
+    "fix": "Show the fix",
+    "save": "Download Python test",
+    "share": "Copy test link",
+    "copied": "Link copied",
+    "offline": "If JavaScript is off, follow the worked examples below.",
+    "verify": "The browser simulates both results. Run the file with Python 3 to check them.",
+    "next": "Next challenge",
+    "twin": "Same output, different answers",
+    "why": "Your test and the control produce the same buggy output. Their correct answers differ, so the final number alone cannot tell you how to fix it.",
+    "control": "The sensor control uses a +1 for each reading counted. If the program reports zero, the control is the empty list []."
+  },
+  "pt-BR": {
+    "name": "Caça aos bugs",
+    "headline": "Faça o código Python falhar",
+    "pitch": "Crie um teste que revele o bug, reduza a sequência ao mínimo e baixe seu arquivo Python.",
+    "open": "Aceitar o desafio",
+    "missions": [
+      "Bateria",
+      "Vitórias",
+      "Sensor"
+    ],
+    "rules": [
+      "A bateria começa com carga zero. +1 aumenta a carga, −1 a diminui e 0 não altera nada. A carga nunca fica abaixo de zero. Encontre uma sequência que faça o programa errar a carga final.",
+      "Cada +1 é uma vitória. Um 0 ou −1 interrompe a sequência. Faça o programa errar o cálculo da maior sequência de vitórias.",
+      "O sensor registra 0 ou +1. O código −1 indica uma leitura ausente. Encontre uma sequência que faça o programa errar a contagem de leituras válidas."
+    ],
+    "hints": [
+      "O que acontece se você tentar descarregar a bateria vazia antes de carregá-la?",
+      "Tente duas vitórias com uma pausa entre elas.",
+      "Em Python, 0 é considerado falso e −1 é considerado verdadeiro. Quais leituras devem entrar na contagem?"
+    ],
+    "causes": [
+      "O programa só zera o saldo negativo no fim. A correção zera a carga após cada operação que a deixaria negativa.",
+      "O programa soma todas as vitórias. É preciso zerar o contador a cada interrupção e guardar o recorde.",
+      "O programa conta os valores diferentes de zero. O teste x >= 0 inclui os zeros e ignora as leituras ausentes."
+    ],
+    "input": "Sua sequência",
+    "edit": "Adicione até 6 valores. Toque em uma casa preenchida para remover o valor.",
+    "remove": "Remover o valor da posição {n}",
+    "undo": "Desfazer",
+    "clear": "Limpar",
+    "hint": "Dica",
+    "actual": "Programa",
+    "expected": "Esperado",
+    "step": "Etapa",
+    "chart": "Resultado após cada etapa",
+    "empty": "Adicione um valor para começar.",
+    "same": "Os resultados são iguais. Tente fazer com que sejam diferentes.",
+    "masked": "Os resultados finais são iguais, mas houve uma diferença na etapa {n}. Encurte a sequência para revelar o bug.",
+    "found": "Bug encontrado! A primeira diferença aparece na etapa {n}.",
+    "minimal": "Se você remover mais valores, o bug não aparecerá.",
+    "reduce": "Reduzir o teste",
+    "fix": "Ver correção",
+    "save": "Baixar teste em Python",
+    "share": "Copiar link do teste",
+    "copied": "Link copiado",
+    "offline": "Se o JavaScript estiver desativado, siga os exemplos resolvidos abaixo.",
+    "verify": "O navegador simula os dois resultados. Execute o arquivo com Python 3 para conferir.",
+    "next": "Próximo desafio",
+    "twin": "Mesmo resultado, respostas diferentes",
+    "why": "Seu teste e o caso de controle produzem o mesmo resultado no programa com erro. As respostas corretas são diferentes. O número final não basta para corrigir o cálculo.",
+    "control": "O controle do sensor usa um +1 para cada leitura contada. Se o programa indicar zero, o controle será a lista vazia []."
+  },
+  "es": {
+    "name": "Caza de errores",
+    "headline": "Haz que falle el código Python",
+    "pitch": "Inventa una prueba que revele el error, redúcela al mínimo y descarga tu archivo Python.",
+    "open": "Aceptar el reto",
+    "missions": [
+      "Batería",
+      "Racha",
+      "Sensor"
+    ],
+    "rules": [
+      "La batería empieza en cero. +1 la carga, −1 la descarga y 0 la deja igual. La carga nunca baja de cero. Busca una secuencia que haga que el programa calcule mal la carga final.",
+      "Cada +1 es una victoria. Un 0 o un −1 rompe la racha. Haz que el programa calcule mal la racha de victorias más larga.",
+      "El sensor registra 0 o +1. El código −1 indica que falta una lectura. Busca una secuencia que haga que el programa cuente mal las lecturas válidas."
+    ],
+    "hints": [
+      "¿Qué ocurre si intentas descargar la batería vacía antes de cargarla?",
+      "Prueba con dos victorias separadas por una pausa.",
+      "En Python, 0 se considera falso y −1 verdadero. ¿Qué lecturas deberían contar?"
+    ],
+    "causes": [
+      "El programa espera hasta el final para borrar el saldo negativo. La corrección pone la carga a cero tras cada operación que la dejaría en negativo.",
+      "El programa suma todas las victorias. Hay que reiniciar el contador a cero tras cada interrupción y conservar el récord.",
+      "El programa cuenta los valores distintos de cero. La condición x >= 0 incluye los ceros y excluye las lecturas ausentes."
+    ],
+    "input": "Tu secuencia",
+    "edit": "Añade hasta 6 valores. Toca una casilla ocupada para quitar su valor.",
+    "remove": "Quitar el valor de la posición {n}",
+    "undo": "Deshacer",
+    "clear": "Vaciar",
+    "hint": "Pista",
+    "actual": "Programa",
+    "expected": "Esperado",
+    "step": "Paso",
+    "chart": "Resultado tras cada paso",
+    "empty": "Añade un valor para empezar.",
+    "same": "Los resultados coinciden. Intenta que sean distintos.",
+    "masked": "Los resultados finales coinciden, pero hubo una diferencia en el paso {n}. Acorta la secuencia para revelar el error.",
+    "found": "¡Error encontrado! La primera diferencia aparece en el paso {n}.",
+    "minimal": "Si quitas más valores, el error dejará de verse.",
+    "reduce": "Reducir la prueba",
+    "fix": "Ver la solución",
+    "save": "Descargar prueba en Python",
+    "share": "Copiar enlace de la prueba",
+    "copied": "Enlace copiado",
+    "offline": "Si JavaScript está desactivado, sigue los ejemplos resueltos de abajo.",
+    "verify": "El navegador simula ambos resultados. Ejecuta el archivo con Python 3 para comprobarlos.",
+    "next": "Siguiente reto",
+    "twin": "Mismo resultado, respuestas distintas",
+    "why": "Tu prueba y el caso de control dan el mismo resultado en el programa defectuoso. Las respuestas correctas son distintas. El número final por sí solo no basta para corregir el cálculo.",
+    "control": "El control del sensor usa un +1 por cada lectura contada. Si el programa da cero, se usa la lista vacía []."
+  },
+  "ar": {
+    "name": "صيد الأخطاء",
+    "headline": "اجعل شيفرة بايثون تخطئ",
+    "pitch": "ابتكر اختبارًا يكشف الخطأ، واختصره قدر الإمكان، ثم نزّل ملف بايثون.",
+    "open": "ابدأ التحدي",
+    "missions": [
+      "البطارية",
+      "سلسلة الفوز",
+      "المستشعر"
+    ],
+    "rules": [
+      "تبدأ البطارية فارغة. تزيد شحنتها بمقدار واحد مع ‎+1 وتنقص بمقدار واحد مع ‎−1 وتبقى كما هي مع 0. لا تنزل الشحنة عن الصفر. ابحث عن تسلسل يجعل البرنامج يخطئ في حساب الشحنة النهائية.",
+      "كل ‎+1 يعني فوزًا. وتنقطع سلسلة الفوز عند 0 أو ‎−1. اجعل البرنامج يخطئ في حساب أطول سلسلة انتصارات متتالية.",
+      "يسجل المستشعر 0 أو ‎+1. أما الرمز ‎−1 فيعني أن القراءة مفقودة. ابحث عن تسلسل يجعل البرنامج يخطئ في عدّ القراءات الصالحة."
+    ],
+    "hints": [
+      "ماذا يحدث إذا حاولت تفريغ البطارية وهي فارغة قبل شحنها؟",
+      "جرّب فوزين بينهما استراحة.",
+      "في شروط بايثون، تُعدّ قيمة 0 زائفة وقيمة ‎−1 صحيحة. ما القراءات التي ينبغي عدّها؟"
+    ],
+    "causes": [
+      "ينتظر البرنامج حتى النهاية لتصفير الرصيد السالب. يعيد التصحيح الشحنة إلى الصفر بعد كل عملية كانت ستجعلها سالبة.",
+      "يجمع البرنامج كل الانتصارات. يجب تصفير العدّاد عند كل انقطاع والاحتفاظ بأطول سلسلة حتى الآن.",
+      "يعدّ البرنامج القيم التي لا تساوي صفرًا. يشمل الشرط x >= 0 الأصفار ويستبعد القراءات المفقودة."
+    ],
+    "input": "تسلسلك",
+    "edit": "أضف حتى 6 قيم. انقر على خانة ممتلئة لحذف قيمتها.",
+    "remove": "حذف القيمة في الموضع {n}",
+    "undo": "تراجع",
+    "clear": "مسح الكل",
+    "hint": "تلميح",
+    "actual": "البرنامج",
+    "expected": "المتوقع",
+    "step": "الخطوة",
+    "chart": "النتيجة بعد كل خطوة",
+    "empty": "أضف قيمة للبدء.",
+    "same": "النتيجتان متطابقتان. حاول جعلهما تختلفان.",
+    "masked": "تطابقت النتيجتان في النهاية، لكنهما اختلفتا في الخطوة {n}. اختصر التسلسل لكشف الخطأ.",
+    "found": "اكتشفت الخطأ! ظهر أول اختلاف في الخطوة {n}.",
+    "minimal": "إذا حذفت مزيدًا من القيم فسيختفي الخطأ.",
+    "reduce": "اختصر الاختبار",
+    "fix": "اعرض التصحيح",
+    "save": "نزّل اختبار بايثون",
+    "share": "انسخ رابط الاختبار",
+    "copied": "نُسخ الرابط",
+    "offline": "إذا كان JavaScript معطّلًا، فاتبع الأمثلة المحلولة أدناه.",
+    "verify": "يحاكي المتصفح النتيجتين. شغّل الملف باستخدام Python 3 للتحقق منهما.",
+    "next": "التحدي التالي",
+    "twin": "الناتج نفسه وإجابتان مختلفتان",
+    "why": "يعطي البرنامج المعيب الناتج نفسه لاختبارك وللحالة المرجعية. لكن الإجابتين الصحيحتين مختلفتان. لذا لا يكفي الرقم النهائي وحده لتصحيح الحساب.",
+    "control": "في حالة المستشعر نضع قيمة ‎+1 لكل قراءة احتسبها البرنامج. إذا كان الناتج صفرًا نستخدم القائمة الفارغة []."
+  },
+  "hi": {
+    "name": "बग की खोज",
+    "headline": "Python कोड से गलती करवाओ",
+    "pitch": "ऐसा टेस्ट बनाओ जो बग दिखाए। उसे जितना हो सके छोटा करो और अपनी Python फ़ाइल डाउनलोड करो।",
+    "open": "चुनौती स्वीकार करो",
+    "missions": [
+      "बैटरी",
+      "लगातार जीत",
+      "सेंसर"
+    ],
+    "rules": [
+      "शुरू में बैटरी का चार्ज शून्य है। +1 से चार्ज बढ़ता है, −1 से घटता है और 0 से नहीं बदलता। चार्ज कभी शून्य से नीचे नहीं जाता। ऐसा क्रम खोजो जिससे प्रोग्राम अंत में गलत चार्ज बताए।",
+      "हर +1 एक जीत है। 0 या −1 आने पर जीत का सिलसिला टूट जाता है। ऐसा क्रम खोजो जिससे प्रोग्राम लगातार जीत का सबसे लंबा सिलसिला गिनने में गलती करे।",
+      "सेंसर 0 या +1 दर्ज करता है। −1 का मतलब है कि रीडिंग नहीं मिली। ऐसा क्रम खोजो जिससे प्रोग्राम सही रीडिंग की संख्या गलत बताए।"
+    ],
+    "hints": [
+      "अगर खाली बैटरी को चार्ज करने से पहले उसे और खाली करने की कोशिश करो तो क्या होगा?",
+      "दो जीत के बीच एक विराम रखकर देखो।",
+      "Python की शर्तों में 0 को असत्य और −1 को सत्य माना जाता है। किन रीडिंग को गिनना चाहिए?"
+    ],
+    "causes": [
+      "प्रोग्राम अंत में ही ऋणात्मक चार्ज को शून्य करता है। सुधरा हुआ कोड हर बार चार्ज के ऋणात्मक होते ही उसे शून्य कर देता है।",
+      "प्रोग्राम सभी जीतों को जोड़ता है। हर बार सिलसिला टूटने पर गिनती शून्य से शुरू करो और अब तक का सबसे बड़ा आँकड़ा याद रखो।",
+      "प्रोग्राम शून्य से अलग सभी मान गिनता है। शर्त x >= 0 से शून्य भी गिना जाता है और गायब रीडिंग छूट जाती हैं।"
+    ],
+    "input": "तुम्हारा क्रम",
+    "edit": "अधिकतम 6 मान जोड़ो। कोई मान हटाने के लिए उसके खाने पर टैप करो।",
+    "remove": "स्थान {n} का मान हटाओ",
+    "undo": "पूर्ववत करो",
+    "clear": "सब हटाओ",
+    "hint": "संकेत",
+    "actual": "प्रोग्राम",
+    "expected": "अपेक्षित",
+    "step": "चरण",
+    "chart": "हर चरण के बाद का नतीजा",
+    "empty": "शुरू करने के लिए एक मान जोड़ो।",
+    "same": "दोनों नतीजे एक जैसे हैं। कोशिश करो कि वे अलग हों।",
+    "masked": "अंतिम नतीजे एक जैसे हैं, लेकिन चरण {n} पर अंतर था। बग देखने के लिए क्रम छोटा करो।",
+    "found": "बग मिल गया! पहला अंतर चरण {n} पर दिखा।",
+    "minimal": "अब और मान हटाने पर बग नहीं दिखेगा।",
+    "reduce": "टेस्ट छोटा करो",
+    "fix": "सुधार देखो",
+    "save": "Python टेस्ट डाउनलोड करो",
+    "share": "टेस्ट का लिंक कॉपी करो",
+    "copied": "लिंक कॉपी हो गया",
+    "offline": "अगर JavaScript बंद है, तो नीचे हल किए गए उदाहरणों को देखो।",
+    "verify": "ब्राउज़र दोनों नतीजों का अनुकरण करता है। उन्हें जाँचने के लिए फ़ाइल को Python 3 से चलाओ।",
+    "next": "अगली चुनौती",
+    "twin": "एक ही नतीजा, दो अलग सही उत्तर",
+    "why": "गलत प्रोग्राम आपके परीक्षण और तुलना के उदाहरण में एक ही नतीजा देता है। सही उत्तर अलग हैं, इसलिए केवल अंतिम संख्या से गणना नहीं सुधारी जा सकती।",
+    "control": "सेंसर के तुलना वाले उदाहरण में हर गिनी गई रीडिंग के लिए +1 है। अगर प्रोग्राम शून्य दिखाए तो खाली सूची [] लेते हैं।"
+  },
+  "zh-Hans": {
+    "name": "找程序错误",
+    "headline": "让 Python 程序算错",
+    "pitch": "设计一组能暴露错误的测试数据，把它缩到最短，再下载你的 Python 文件。",
+    "open": "开始挑战",
+    "missions": [
+      "电池",
+      "连胜",
+      "传感器"
+    ],
+    "rules": [
+      "电池的初始电量为零。+1 充电，−1 耗电，0 表示电量不变。电量不会低于零。找出一组让程序算错最终电量的输入。",
+      "每个 +1 代表一次胜利，0 或 −1 会中断连胜。想办法让程序算错最长连胜次数。",
+      "传感器的读数是 0 或 +1。−1 代表读数缺失。找出一组让程序算错有效读数个数的输入。"
+    ],
+    "hints": [
+      "如果先让空电池放电，再给它充电，会发生什么？",
+      "试试在两次胜利之间停一轮。",
+      "在 Python 的条件判断中，0 为假，−1 为真。哪些读数应该算进去？"
+    ],
+    "causes": [
+      "程序只在最后才把负电量归零。修正后，每次操作只要会让电量变成负数，就立即归零。",
+      "程序把所有胜利都加在了一起。每次连胜中断时都要将计数器归零，同时保留最长连胜纪录。",
+      "程序统计了所有非零值。用 x >= 0 作判断，就能保留零并排除缺失的读数。"
+    ],
+    "input": "你的序列",
+    "edit": "最多添加 6 个值。点按已填入的格子即可移除其中的值。",
+    "remove": "移除第 {n} 个值",
+    "undo": "撤销",
+    "clear": "清空",
+    "hint": "提示",
+    "actual": "程序结果",
+    "expected": "预期结果",
+    "step": "步骤",
+    "chart": "每一步的结果",
+    "empty": "先添加一个值。",
+    "same": "结果相同。试着让它们不一样。",
+    "masked": "最终结果相同，但第 {n} 步出现了差异。缩短序列来暴露错误。",
+    "found": "找到错误了！第 {n} 步首次出现差异。",
+    "minimal": "再删除任何值就看不到错误了。",
+    "reduce": "缩短测试",
+    "fix": "查看修正",
+    "save": "下载 Python 测试文件",
+    "share": "复制测试链接",
+    "copied": "已复制链接",
+    "offline": "如果未开启 JavaScript，可参考下方的例题和解答。",
+    "verify": "这两种结果由浏览器模拟。请用 Python 3 运行文件来验证。",
+    "next": "下一关",
+    "twin": "输出相同，正确答案却不同",
+    "why": "你的测试与对照组在错误程序中得到相同的结果，但正确答案却不同。因此，只看最终数值无法修正计算。",
+    "control": "传感器对照组为程序计入的每次读数放入一个 +1。若程序输出零，则使用空列表 []。"
+  },
+  "id": {
+    "name": "Berburu bug",
+    "headline": "Buat kode Python salah hitung",
+    "pitch": "Buat pengujian yang mengungkap bug, pangkas urutannya hingga sesingkat mungkin, lalu unduh berkas Python milikmu.",
+    "open": "Mulai tantangan",
+    "missions": [
+      "Baterai",
+      "Kemenangan",
+      "Sensor"
+    ],
+    "rules": [
+      "Daya baterai mula-mula nol. +1 menambah daya, −1 menguranginya, dan 0 tidak mengubahnya. Daya tidak pernah kurang dari nol. Cari urutan yang membuat program salah menghitung daya akhir.",
+      "Setiap +1 berarti menang. Angka 0 atau −1 memutus rentetan kemenangan. Buat program salah menghitung rentetan kemenangan terpanjang.",
+      "Sensor membaca 0 atau +1. Kode −1 menandakan data yang hilang. Cari urutan yang membuat program salah menghitung banyaknya bacaan yang valid."
+    ],
+    "hints": [
+      "Apa yang terjadi jika kamu mencoba menguras baterai kosong sebelum mengisinya?",
+      "Coba dua kemenangan yang diselingi jeda.",
+      "Dalam kondisi Python, 0 dianggap salah dan −1 dianggap benar. Bacaan mana yang seharusnya dihitung?"
+    ],
+    "causes": [
+      "Program baru mengubah daya negatif menjadi nol di akhir. Setelah diperbaiki, program langsung mengembalikan daya ke nol setiap kali suatu langkah akan membuatnya negatif.",
+      "Program menjumlahkan semua kemenangan. Mulai hitungan dari nol setiap kali rentetan terputus dan simpan rekor terpanjang.",
+      "Program menghitung nilai selain nol. Kondisi x >= 0 menyertakan nol dan melewatkan data yang hilang."
+    ],
+    "input": "Urutanmu",
+    "edit": "Tambahkan hingga 6 nilai. Ketuk kotak yang terisi untuk menghapus nilainya.",
+    "remove": "Hapus nilai pada posisi {n}",
+    "undo": "Urungkan",
+    "clear": "Kosongkan",
+    "hint": "Petunjuk",
+    "actual": "Program",
+    "expected": "Semestinya",
+    "step": "Langkah",
+    "chart": "Hasil setelah setiap langkah",
+    "empty": "Tambahkan satu nilai untuk memulai.",
+    "same": "Hasilnya sama. Coba buat keduanya berbeda.",
+    "masked": "Hasil akhirnya sama, tetapi ada perbedaan pada langkah {n}. Perpendek urutan agar bug terlihat.",
+    "found": "Bug ditemukan! Perbedaan pertama muncul pada langkah {n}.",
+    "minimal": "Jika ada nilai lagi yang dihapus, bug akan tersembunyi.",
+    "reduce": "Persingkat uji",
+    "fix": "Lihat perbaikan",
+    "save": "Unduh berkas uji Python",
+    "share": "Salin tautan uji",
+    "copied": "Tautan disalin",
+    "offline": "Jika JavaScript nonaktif, ikuti contoh dan pembahasan di bawah.",
+    "verify": "Peramban menyimulasikan kedua hasil. Jalankan berkas dengan Python 3 untuk memeriksanya.",
+    "next": "Tantangan berikutnya",
+    "twin": "Hasil sama, jawaban benar berbeda",
+    "why": "Program yang keliru memberi hasil yang sama untuk ujimu dan contoh pembanding. Jawaban yang benar berbeda, jadi angka akhir saja tidak cukup untuk memperbaiki perhitungan.",
+    "control": "Pembanding sensor memakai satu +1 untuk setiap bacaan yang dihitung. Jika hasilnya nol, pembandingnya adalah daftar kosong []."
+  },
+  "bn": {
+    "name": "বাগ খোঁজো",
+    "headline": "Python কোডকে ভুল করাও",
+    "pitch": "এমন একটা পরীক্ষা বানাও যাতে বাগ ধরা পড়ে। সেটাকে যতটা সম্ভব ছোট করো, তারপর তোমার Python ফাইল ডাউনলোড করো।",
+    "open": "চ্যালেঞ্জ নাও",
+    "missions": [
+      "ব্যাটারি",
+      "টানা জয়",
+      "সেন্সর"
+    ],
+    "rules": [
+      "শুরুতে ব্যাটারির চার্জ শূন্য। +1 চার্জ বাড়ায়, −1 কমায় আর 0 হলে চার্জ বদলায় না। চার্জ কখনো শূন্যের নিচে নামে না। এমন একটা ক্রম খোঁজো যাতে প্রোগ্রাম শেষে ভুল চার্জ দেখায়।",
+      "প্রতিটি +1 মানে একবার জয়। 0 বা −1 এলে টানা জয়ের ধারা ভেঙে যায়। এমনভাবে সাজাও যাতে প্রোগ্রাম সবচেয়ে বেশি কতবার টানা জয় এসেছে তা গুনতে ভুল করে।",
+      "সেন্সর 0 বা +1 দেখায়। −1 মানে কোনো রিডিং পাওয়া যায়নি। এমন একটা ক্রম খোঁজো যাতে প্রোগ্রাম বৈধ রিডিং গুনতে ভুল করে।"
+    ],
+    "hints": [
+      "খালি ব্যাটারি চার্জ করার আগে তার চার্জ আরও কমানোর চেষ্টা করলে কী হয়?",
+      "দুটো জয়ের মাঝে একবার বিরতি দিয়ে দেখো।",
+      "Python-এ শর্ত যাচাই করার সময় 0 মিথ্যা আর −1 সত্য ধরা হয়। কোন রিডিংগুলো গোনা উচিত?"
+    ],
+    "causes": [
+      "প্রোগ্রাম একেবারে শেষে ঋণাত্মক চার্জকে শূন্যে ফেরায়। সংশোধিত কোডে কোনো ধাপে চার্জ ঋণাত্মক হলেই তা শূন্য হয়ে যায়।",
+      "প্রোগ্রাম সব জয় যোগ করছে। প্রতিবার ধারা ভাঙলে গণনা আবার শূন্য থেকে শুরু করতে হবে আর আগের সর্বোচ্চ সংখ্যাটি মনে রাখতে হবে।",
+      "প্রোগ্রাম শূন্য ছাড়া সব মান গুনছে। x >= 0 শর্ত দিলে শূন্যও গোনা হয় আর যে রিডিং পাওয়া যায়নি তা বাদ পড়ে।"
+    ],
+    "input": "তোমার ক্রম",
+    "edit": "সর্বোচ্চ 6টি মান যোগ করো। কোনো মান সরাতে সেটির ঘরে ট্যাপ করো।",
+    "remove": "{n} নম্বর অবস্থানের মান সরাও",
+    "undo": "ফিরে যাও",
+    "clear": "সব মুছো",
+    "hint": "ইঙ্গিত",
+    "actual": "প্রোগ্রাম",
+    "expected": "প্রত্যাশিত",
+    "step": "ধাপ",
+    "chart": "প্রতি ধাপের পর ফলাফল",
+    "empty": "শুরু করতে একটি মান যোগ করো।",
+    "same": "ফলাফল দুটো মিলে গেছে। এবার আলাদা করার চেষ্টা করো।",
+    "masked": "শেষের ফল মিলেছে, কিন্তু {n} নম্বর ধাপে পার্থক্য ছিল। বাগ ধরতে ক্রমটা ছোট করো।",
+    "found": "বাগ ধরা পড়েছে! প্রথম পার্থক্য দেখা গেছে {n} নম্বর ধাপে।",
+    "minimal": "আর কোনো মান সরালে বাগটি দেখা যাবে না।",
+    "reduce": "পরীক্ষা ছোট করো",
+    "fix": "সংশোধন দেখো",
+    "save": "Python টেস্ট ডাউনলোড করো",
+    "share": "পরীক্ষার লিংক কপি করো",
+    "copied": "লিংক কপি হয়েছে",
+    "offline": "JavaScript বন্ধ থাকলে নিচের সমাধানসহ উদাহরণগুলো দেখো।",
+    "verify": "ব্রাউজার দুটো ফলাফলই অনুকরণ করে দেখায়। যাচাই করতে Python 3 দিয়ে ফাইলটি চালাও।",
+    "next": "পরের চ্যালেঞ্জ",
+    "twin": "একই ফল, ভিন্ন সঠিক উত্তর",
+    "why": "ভুল প্রোগ্রামটি আপনার পরীক্ষা ও তুলনার উদাহরণে একই ফল দেয়। সঠিক উত্তর দুটি আলাদা। তাই শুধু শেষ সংখ্যাটি দেখে হিসাব ঠিক করা যায় না।",
+    "control": "সেন্সরের তুলনার উদাহরণে গণনা করা প্রতিটি পাঠের জন্য একটি +1 থাকে। প্রোগ্রাম শূন্য দেখালে খালি তালিকা [] নেওয়া হয়।"
+  }
+}

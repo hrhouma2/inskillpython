@@ -12,11 +12,17 @@ Astro génère les pages en HTML statique. TypeScript vérifie les composants et
 
 Le français utilise la racine. Les autres préfixes sont `/ar/`, `/pt-br/`, `/en/`, `/es/`, `/hi/`, `/zh-hans/`, `/id/` et `/bn/`. Le registre `src/lib/locales.mjs` définit les langues, leurs préfixes et leurs images de partage. Chaque page possède une URL canonique propre et des liens `hreflang` réciproques vers les neuf langues, plus `x-default`. Le menu ouvre la page correspondante sans redirection automatique selon le navigateur.
 
-Les 24 ressources françaises possèdent huit traductions sous `src/content/lessons/<préfixe>`. Chaque traduction définit `locale` avec le code du registre et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, le code reste de gauche à droite. Les polices Noto adaptées au hindi, au bengali et au chinois sont hébergées localement et appliquées dans les pages concernées. Les archives contiennent une notice dans la langue de la page.
+Les 25 ressources françaises possèdent huit traductions sous `src/content/lessons/<préfixe>`. Chaque traduction définit `locale` avec le code du registre et `translationKey` avec l’identifiant français, et conserve les exemples à l’identique. Les titres, descriptions, explications, exercices et textes d’interface sont traduits. La page arabe utilise `dir="rtl"`, le code reste de gauche à droite. Les polices Noto adaptées au hindi, au bengali et au chinois sont hébergées localement et appliquées dans les pages concernées. Les archives contiennent une notice dans la langue de la page.
 
-Pour ajouter une leçon, publier les neuf versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Les six nouvelles langues utilisent les routes partagées `src/pages/[lang]` et les dictionnaires `src/lib/translations`. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les 1 413 exemples des neuf langues sont exécutés avant chaque publication. Le site construit compte 351 pages HTML, dont 342 indexables, et 216 archives de leçons.
+Pour ajouter une leçon, publier les neuf versions et conserver la même catégorie ainsi que les mêmes sections et exemples. Les six nouvelles langues utilisent les routes partagées `src/pages/[lang]` et les dictionnaires `src/lib/translations`. Le contrôle SEO vérifie toutes les correspondances, les liens de langue et la parité des sections et du code. Les 1 440 exemples des neuf langues sont exécutés avant chaque publication. Le site construit compte 360 pages HTML, dont 351 indexables, et 225 archives de leçons.
 
 La police chinoise conserve uniquement les glyphes utilisés par les contenus et dictionnaires de cette version, avec ses graisses variables et sa licence OFL. Les fichiers produits et leur manifeste sont versionnés sous `public/fonts/noto-sans-sc`. Après ajout de caractères, installer `fonttools brotli` avec pip puis lancer `python scripts/subset-chinese-fonts.py` avant de reconstruire. Le contrôle SEO vérifie que chaque caractère chinois affiché est couvert. La construction ordinaire utilise les fichiers déjà produits et ne nécessite pas ces outils supplémentaires.
+
+## Chasse aux bugs
+
+Dans `/exercices/chasse-aux-bugs-python/`, composez une série de six entrées au plus. Le graphique et le tableau comparent le résultat de chaque préfixe à celui attendu. Le réducteur parcourt les sous-suites dans leur ordre initial et choisit une des plus courtes qui produisent encore un écart final. Une paire témoin montre deux entrées avec le même résultat fautif côté programme et des réponses attendues différentes. L’annulation permet de retrouver le cas précédent. Le lien de partage encode seulement le défi et les valeurs dans le fragment de l’URL. Aucune saisie libre ni exécution de code fourni par les visiteurs.
+
+Le navigateur simule les calculs localement. Le fichier Python exporté contient les deux fonctions et des assertions sur chaque préfixe. Le contrôle `scripts/check-bug-lab.py` vérifie indépendamment chaque trace, chaque réduction, le partage et les programmes générés pour les trois défis, y compris la suite vide. Les exemples de la leçon restent lisibles sans JavaScript.
 
 ## Ateliers pratiques
 
@@ -40,6 +46,7 @@ npm run check
 npm run build
 python scripts/check-examples.py --archives
 python scripts/check-games.py
+python scripts/check-bug-lab.py
 npm run check:seo
 npm run check:adsense
 ```
@@ -82,7 +89,7 @@ La progression suivante peut couvrir les modules, les environnements virtuels, l
 
 ## Préparation AdSense et confidentialité
 
-Le site est publié par Neuryza Limited. L’adresse professionnelle fournie pour publication est `support@inskillacademy.com`. Chaque langue dispose de `/contact/`, `/editeur/` et `/confidentialite/`, accessibles depuis le pied de page. Ces 27 pages d’information font partie des 351 pages HTML, dont 342 indexables. Les données techniques de Vercel, la préférence locale `inskill-motion`, le chargement de Pyodide via jsDelivr et les usages publicitaires de Google sont décrits.
+Le site est publié par Neuryza Limited. L’adresse professionnelle fournie pour publication est `support@inskillacademy.com`. Chaque langue dispose de `/contact/`, `/editeur/` et `/confidentialite/`, accessibles depuis le pied de page. Ces 27 pages d’information font partie des 360 pages HTML, dont 351 indexables. Les données techniques de Vercel, la préférence locale `inskill-motion`, le chargement de Pyodide via jsDelivr et les usages publicitaires de Google sont décrits.
 
 Le compte est relié par une balise `google-adsense-account` et le fichier public `ads.txt`. Leur reconnaissance n’équivaut pas à une approbation. L’examen éditorial et l’autorisation de diffuser des annonces relèvent de Google. La commande `check:adsense`, exécutée dans GitHub Actions et sur Vercel, vérifie ces éléments et les liens de confidentialité dans les neuf langues.
 
