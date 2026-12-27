@@ -3,10 +3,10 @@ title: "Laço for em Python — três exercícios resolvidos"
 description: "Pratique for em Python com três exercícios progressivos. Mostre uma lista, calcule um total e percorra um CSV com dicas e soluções explicadas."
 category: exercices
 label: "Exercícios · Laço for"
-minutes: 15
+minutes: 20
 order: 9
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-26
 related: [boucles-python, lire-csv-point-virgule-python]
 locale: pt-BR
 translationKey: boucle-for-python
@@ -15,65 +15,85 @@ Os exercícios usam a biblioteca padrão do Python 3. Crie um arquivo `.py` e te
 
 ## Exercício 1 — mostrar cada nome
 
-Você tem a lista `["Lina", "Sam", "Noé"]`. Mostre um nome por linha, na mesma ordem. A saída deve ter três linhas.
+Chegaram quatro inscrições para uma oficina. Imprima um crachá numerado para cada nome preenchido. Pule campos em branco e mantenha os nomes repetidos. Qual é o número de Jo?
+
+`[" Ana ", "  ", "Jo", "Ana"]`
 
 <details><summary>Uma dica</summary>
 
-Escreva um laço que comece com `for prenom in prenoms`. O bloco indentado contém a instrução de saída.
+Use `strip()` antes de decidir se deve incrementar o contador.
 
 </details>
 
 <details><summary>Ver a solução explicada</summary>
 
 ```python
-prenoms = ["Lina", "Sam", "Noé"]
-
-for prenom in prenoms:
-    print(prenom)
+prenoms = [" Ana ", "  ", "Jo", "Ana"]
+numero = 0
+for brut in prenoms:
+    prenom = brut.strip()
+    if prenom:
+        numero += 1
+        print(numero, prenom)
 ```
 
-A cada passagem, `prenom` recebe o próximo elemento. O `print` fica dentro do bloco para ser executado três vezes.
+```text
+1 Ana
+2 Jo
+3 Ana
+```
+
+Jo recebe o número 2. O segundo campo só tem espaços. Se Jo recebe o 3, você está contando linhas. Avance o contador ao emitir o crachá. Duas pessoas se chamam Ana.
 
 </details>
 
 ## Exercício 2 — calcular um total
 
-A lista `ventes = [12, 8, 15, 5]` contém quatro valores inteiros. Calcule a soma com um laço e mostre o resultado uma única vez. Você deve obter `40`.
+O caixa registra as quatro vendas da página inicial. Depois, um cliente recebe um reembolso de 8. Calcule o saldo antes e depois do reembolso. E se o dia não tiver movimentação?
+
+`[12, 8, 15, 5]`
 
 <details><summary>Uma dica</summary>
 
-Crie `total = 0` antes do laço. Some a venda atual em cada passagem. Coloque a saída depois do laço.
+Crie uma [função](/pt-br/cours/fonctions-python/) que comece em zero a cada chamada. Registre o reembolso com sinal negativo e preserve a lista original.
 
 </details>
 
 <details><summary>Ver a solução explicada</summary>
 
 ```python
+def solde(mouvements):
+    total = 0
+    for montant in mouvements:
+        total += montant
+    return total
+
+
 ventes = [12, 8, 15, 5]
-total = 0
-
-for vente in ventes:
-    total += vente
-
-print(total)
-assert total == 40
+print(solde(ventes))
+print(solde(ventes + [-8]))
+assert solde(ventes) == 40
+assert solde(ventes + [-8]) == 32
+assert solde([]) == 0
+assert solde([-8]) == -8
 ```
 
-O total passa por `12`, `20`, `35` e `40`. Se `total = 0` ficar dentro do laço, o acumulador recomeçará do zero a cada volta e guardará apenas a última venda.
+```text
+40
+32
+```
 
-Experimente uma lista vazia. O total deve continuar igual a `0`.
+O saldo passa por `12 → 20 → 35 → 40 → 32`. Se der −8, veja se o total volta a zero dentro do laço. Se der 48, confira o sinal. A lista vazia e o reembolso isolado têm testes separados.
 
 </details>
 
 ## Exercício 3 — contar unidades em um CSV
 
-O arquivo de vendas tem dois cadernos e três canetas. Percorra as linhas para contar as unidades vendidas. O resultado deve ser `5`.
-
-A solução usa um arquivo em memória para funcionar de forma independente. Você também pode [baixar o CSV](/exemples/ventes.csv) e usar o [tutorial de leitura de arquivos](/pt-br/tutoriels/lire-csv-point-virgule-python/).
+O caixa mostra duas linhas de venda. A equipe vai separar dois itens ou cinco? Descompacte o ZIP e deixe [ventes.csv](/exemples/ventes.csv) ao lado de `exemple-03.py`. Conte as unidades sem usar o preço.
 
 <details><summary>Uma dica</summary>
 
-Use `csv.DictReader` com `delimiter=";"`. Converta `quantite` com `int` antes de somar ao contador.
+Confira o separador no [tutorial de CSV](/pt-br/tutoriels/lire-csv-point-virgule-python/). Converta cada `quantite` em inteiro antes de somar.
 
 </details>
 
@@ -81,25 +101,38 @@ Use `csv.DictReader` com `delimiter=";"`. Converta `quantite` com `int` antes de
 
 ```python
 import csv
-from io import StringIO
+from pathlib import Path
 
-donnees = "produit;quantite;prix_unitaire\ncarnet;2;4.50\nstylo;3;1.20\n"
-lecteur = csv.DictReader(StringIO(donnees), delimiter=";")
-unites = 0
 
-for ligne in lecteur:
-    unites += int(ligne["quantite"])
+def compter(lignes):
+    unites = 0
+    for ligne in csv.DictReader(lignes, delimiter=";"):
+        unites += int(ligne["quantite"])
+    return unites
 
-print(unites)
-assert unites == 5
+
+test = ["produit;quantite", "A;2", "B;3"]
+assert compter(test) == 5
+assert compter(test + ["C;4"]) == 9
+assert compter(test + ["C;0"]) == 5
+
+chemin = Path(__file__).with_name("ventes.csv")
+with chemin.open(encoding="utf-8-sig", newline="") as fichier:
+    print(compter(fichier))
 ```
 
-Cada linha vira um dicionário. O campo `quantite` é texto, por isso precisa da conversão. O programa conta as unidades vendidas. Há duas linhas de dados representando cinco unidades.
+```text
+5
+```
+
+Dois cadernos e três canetas somam cinco itens. Os testes usam dados separados. A última chamada lê o arquivo real. Você pode alterar sua cópia sem afetar os testes.
 
 </details>
 
 ## Confira o que entendeu
 
-Adicione ao CSV uma terceira linha com quantidade `4`. O resultado deve passar a `9`. Troque essa quantidade por `0` e confira novamente.
+Acrescente a linha abaixo no fim do CSV, salve e execute outra vez. O total deve ser 9. Troque 4 por 0. O resultado volta a 5, mesmo com três linhas de venda.
 
-Para avançar, escreva uma [função](/pt-br/cours/fonctions-python/) que receba uma lista de quantidades e retorne a soma. Teste uma lista vazia e uma lista com um único valor.
+`gomme;4;0.80`
+
+Se ainda aparecer 5 na primeira tentativa, adicione `print(chemin)` logo após definir `chemin` para conferir o caminho. Se ocorrer `KeyError` para `quantite`, verifique o cabeçalho e o separador.

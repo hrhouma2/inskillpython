@@ -3,10 +3,10 @@ title: "Python for 循环的三个详解练习"
 description: "通过输出姓名、计算销售总额和汇总 CSV 数量，完成三个带提示及测试代码的 Python for 循环练习。"
 category: exercices
 label: "练习 · for 循环"
-minutes: 15
+minutes: 20
 order: 9
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-26
 related: [boucles-python, lire-csv-point-virgule-python]
 locale: zh-Hans
 translationKey: boucle-for-python
@@ -15,61 +15,124 @@ translationKey: boucle-for-python
 
 ## 练习 1 — 显示每个名字
 
-按顺序将 Lina、Sam、Noé 各输出一行。提示：for prenom in prenoms，print 放在块内。每次得到下一个名字，因此输出三行。
+按顺序为四条报名记录生成带编号的名牌。跳过空白姓名，保留重名。Jo 的编号是多少？
+
+`[" Ana ", "  ", "Jo", "Ana"]`
+
+<details><summary>提示</summary>
+
+先用 `strip()` 去掉两端的空白，再决定是否增加计数。
+
+</details>
 
 <details><summary>查看解答与结果</summary>
 
 ```python
-prenoms = ["Lina", "Sam", "Noé"]
-
-for prenom in prenoms:
-    print(prenom)
+prenoms = [" Ana ", "  ", "Jo", "Ana"]
+numero = 0
+for brut in prenoms:
+    prenom = brut.strip()
+    if prenom:
+        numero += 1
+        print(numero, prenom)
 ```
+
+```text
+1 Ana
+2 Jo
+3 Ana
+```
+
+Jo 的编号是 2。第二项只有空格。如果 Jo 得到 3，说明你数的是行数。只在输出名牌时计数，两位同名的人都需要名牌。
 
 </details>
 
 ## 练习 2 — 计算总和
 
-循环累加 [12, 8, 15, 5]，最后只显示一次 40。循环前 total = 0，总数依次为 12、20、35、40。若在循环内初始化会丢失之前的累加；空列表应保留零。
+先记录首页的四笔销售，随后有人退货，金额为 8 元。计算退货前后的余额。如果当天没有交易，结果是多少？
+
+`[12, 8, 15, 5]`
+
+<details><summary>提示</summary>
+
+写一个每次调用都从零开始的[函数](/zh-hans/cours/fonctions-python/)。退货用负数表示，保留原列表以便比较。
+
+</details>
 
 <details><summary>查看解答与结果</summary>
 
 ```python
+def solde(mouvements):
+    total = 0
+    for montant in mouvements:
+        total += montant
+    return total
+
+
 ventes = [12, 8, 15, 5]
-total = 0
-
-for vente in ventes:
-    total += vente
-
-print(total)
-assert total == 40
+print(solde(ventes))
+print(solde(ventes + [-8]))
+assert solde(ventes) == 40
+assert solde(ventes + [-8]) == 32
+assert solde([]) == 0
+assert solde([-8]) == -8
 ```
+
+```text
+40
+32
+```
+
+依次得到 `12 → 20 → 35 → 40 → 32`。如果最后得到 −8，检查是否在循环内把总数清零。得到 48 则检查正负号。空列表和单笔退货各有独立测试。
 
 </details>
 
 ## 练习 3 — 汇总 CSV 单位数
 
-两本笔记本和三支笔总计 5 件。用 csv.DictReader 与 delimiter=";"，先把 quantite 转为 int。两行记录与五件商品是不同统计。示例在内存运行；可[下载 CSV](/exemples/ventes.csv)并阅读[文件教程](/zh-hans/tutoriels/lire-csv-point-virgule-python/)。
+销售记录有两行。应该打包两件还是五件商品？解压 ZIP，把 [ventes.csv](/exemples/ventes.csv) 放在 `exemple-03.py` 旁边。只统计件数，忽略价格。
+
+<details><summary>提示</summary>
+
+在 [CSV 教程](/zh-hans/tutoriels/lire-csv-point-virgule-python/)中查看分隔符。先将每个 `quantite` 转为整数再累加。
+
+</details>
 
 <details><summary>查看解答与结果</summary>
 
 ```python
 import csv
-from io import StringIO
+from pathlib import Path
 
-donnees = "produit;quantite;prix_unitaire\ncarnet;2;4.50\nstylo;3;1.20\n"
-lecteur = csv.DictReader(StringIO(donnees), delimiter=";")
-unites = 0
 
-for ligne in lecteur:
-    unites += int(ligne["quantite"])
+def compter(lignes):
+    unites = 0
+    for ligne in csv.DictReader(lignes, delimiter=";"):
+        unites += int(ligne["quantite"])
+    return unites
 
-print(unites)
-assert unites == 5
+
+test = ["produit;quantite", "A;2", "B;3"]
+assert compter(test) == 5
+assert compter(test + ["C;4"]) == 9
+assert compter(test + ["C;0"]) == 5
+
+chemin = Path(__file__).with_name("ventes.csv")
+with chemin.open(encoding="utf-8-sig", newline="") as fichier:
+    print(compter(fichier))
 ```
+
+```text
+5
+```
+
+两本笔记本和三支笔共五件。测试使用独立数据，最后一次调用才读取实际文件，所以修改自己的副本不会影响测试。
 
 </details>
 
 ## 检查理解
 
-再加数量 4 的记录应得 9。测试零、空列表和单元素，将求和写成[函数](/zh-hans/cours/fonctions-python/)。
+在 CSV 末尾添加下面一行，保存并重新运行，结果应为 9。把 4 改成 0，仍有三行销售记录，但结果回到了 5。
+
+`gomme;4;0.80`
+
+如果第一次结果仍是 5，在定义 `chemin` 后加上 `print(chemin)` 检查文件路径。如果 `quantite` 引发 `KeyError`，请检查列名和分隔符。

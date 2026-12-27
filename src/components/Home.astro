@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Code } from 'astro:components';
 import Base from '../layouts/Base.astro';
+import { lessonKey } from '../lib/content';
 import LessonCard from '../components/LessonCard.astro';
 import { localPath, ui, type Locale } from '../lib/i18n';
 import { gamesText } from '../lib/games';
@@ -16,7 +17,20 @@ const { locale } = Astro.props;
 const text = ui[locale].homePage;
 const lessons = (await getCollection('lessons')).filter((lesson) => lesson.data.locale === locale).sort((a, b) => a.data.order - b.data.order);
 const courses = lessons.filter((lesson) => lesson.data.category === 'cours' && lesson.data.order <= 6);
-const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels');
+const picks = ['dictionnaire-compter-votes-python', 'liste-tuple-copie-panier-python', 'jeu-python-indices-corrige'];
+const workshops = picks.map(key => lessons.find(item => lessonKey(item) === key)).filter(item => item !== undefined);
+const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels' && !picks.includes(lessonKey(lesson)));
+const labTitle = {
+  fr: 'Trois problèmes à résoudre en Python',
+  en: 'Three problems to solve in Python',
+  es: 'Tres retos para resolver con Python',
+  'pt-BR': 'Três desafios para resolver em Python',
+  ar: 'ثلاث مسائل لحلّها بلغة بايثون',
+  hi: 'Python से हल करने के लिए तीन चुनौतियाँ',
+  'zh-Hans': '用 Python 解决三个实际问题',
+  id: 'Tiga tantangan untuk dipecahkan dengan Python',
+  bn: 'পাইথনে সমাধান করার জন্য তিনটি সমস্যা',
+}[locale];
 ---
 <Base locale={locale} title={text.title} description={text.description}>
   <section class="hero container">
@@ -63,6 +77,10 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
       <a href="/ar/tutoriels/mini-projet-notes-json-python/"><strong>أول مشروع بايثون صغير</strong><span>حلّل درجات واحفظ تقريرًا في ملف JSON.</span></a>
     </div>
   </section>}
+  <section class="container workshops" aria-labelledby="workshops-title">
+    <h2 id="workshops-title">{labTitle}</h2>
+    <div class="card-grid">{workshops.map(lesson => <LessonCard lesson={lesson} />)}</div>
+  </section>
   <section class="container reference-banner"><div><p class="eyebrow">{text.guideEyebrow}</p><h2>{text.guideTitle}</h2><p>{text.guideIntro}</p></div><a class="button" href={localPath('/guides/python-reference-complete/', locale)}>{text.guideAction} <span aria-hidden="true">↗</span></a></section>
   <section class="container arcade-banner reveal"><div><p class="eyebrow">{gamesText[locale].eyebrow}</p><h2>{gamesText[locale].homeTitle}</h2><p>{gamesText[locale].homeIntro}</p><a class="button button-lime" href={localPath('/jeux/', locale)}>{gamesText[locale].nav} <span aria-hidden="true">↗</span></a></div><Image src={arcade} alt={visualText[locale].arcadeAlt} width={520} widths={[320,520,900]} sizes="(max-width: 760px) 90vw, 42vw" format="webp" quality={78} loading="lazy" /></section>
   <section class="section container" aria-labelledby="cours-title">
@@ -74,3 +92,8 @@ const tutorials = lessons.filter((lesson) => lesson.data.category === 'tutoriels
   <References locale={locale} />
   <section class="start-banner container"><div><p class="eyebrow">{text.finalEyebrow}</p><h2>{text.finalTitle}</h2></div><a class="button" href={localPath('/cours/installer-python/', locale)}>{text.install} <span aria-hidden="true">↗</span></a></section>
 </Base>
+<style>
+  .workshops { margin-block: clamp(2.5rem, 5vw, 5rem); }
+  .workshops h2 { margin-block-end: 1.6rem; }
+  .workshops .card-grid :global(.lesson-card:first-child) { background: #e7f4ce; border-color: #cedfb0; }
+</style>

@@ -28,7 +28,25 @@ async function readPages(directory) {
 }
 
 await readPages(root);
-assert.equal(pages.size, Object.keys(localeInfo).length * 36, 'Chaque langue doit proposer toutes les pages');
+assert.equal(pages.size, Object.keys(localeInfo).length * 39, 'Chaque langue doit proposer toutes les pages');
+
+for (const {prefix} of Object.values(localeInfo)) {
+  const home = pages.get(prefix + '/');
+  for (const path of ['/tutoriels/dictionnaire-compter-votes-python/', '/tutoriels/liste-tuple-copie-panier-python/', '/exercices/jeu-python-indices-corrige/']) {
+    assert(home(`a[href="${prefix}${path}"]`).length, `${prefix} atelier absent de l'accueil : ${path}`);
+  }
+  const lesson = pages.get(prefix + '/tutoriels/dictionnaire-compter-votes-python/');
+  const steps = lesson('[data-votes] [data-step]');
+  assert.equal(steps.length, 6, 'Chaque bulletin doit avoir une étape');
+  const expected = [[1], [1, 1], [2, 1], [2, 1], [2, 2], [3, 2]];
+  steps.each((i, node) => {
+    const panels = lesson(node).find('.board');
+    assert.equal(panels.length, 2);
+    const totals = index => panels.eq(index).find('.tally b').toArray().map(el => Number(lesson(el).text()));
+    assert.deepEqual(totals(0), expected[i].map(() => 1));
+    assert.deepEqual(totals(1), expected[i]);
+  });
+}
 
 for (const [url, $] of pages) {
   const locale = localeForPath(url);

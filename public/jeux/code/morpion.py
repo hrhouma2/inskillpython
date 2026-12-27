@@ -42,7 +42,7 @@ class Game:
         return self.snapshot()
 
     def snapshot(self):
-        return {"board": self.board, "status": self.status,
+        return {"board": self.board.copy(), "status": self.status,
                 "done": self.status != "ready"}
 
 
@@ -52,7 +52,14 @@ if __name__ == "__main__":
         for row in range(0, 9, 3):
             print(" | ".join(game.board[i] or str(i + 1) for i in range(row, row + 3)))
         try:
-            game.move(int(input("Choose a cell (1-9): ")) - 1)
+            index = int(input("Choose a cell (1-9): ")) - 1
+        except EOFError:
+            break
         except ValueError:
             print("Enter an integer from 1 to 9.")
+            continue
+        if not 0 <= index < 9 or game.board[index]:
+            print("Choose an empty cell from 1 to 9.")
+            continue
+        game.move(index)
     print(game.snapshot())

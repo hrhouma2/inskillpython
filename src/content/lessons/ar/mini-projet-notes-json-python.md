@@ -6,12 +6,12 @@ label: تطبيق عملي · مشروع موجّه
 minutes: 15
 order: 13
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-26
 related: [fonctions-python, python-reference-complete]
 locale: ar
 translationKey: mini-projet-notes-json-python
 ---
-يربط هذا المشروع القوائم والقواميس والشروط والدوال والملفات. ستبني تقريرًا من ثلاث درجات ثم تحفظه بتنسيق JSON. يستخدم البرنامج المكتبة القياسية لبايثون 3 فقط.
+بعد إعلان درجات ثلاثة طلاب، وصلت ورقة رابعة. حصلت آية على `9` من `20`. قبل تشغيل البرنامج، توقّع ما سيحدث للمتوسط وعدد الناجحين ونسبة النجاح. ستحتاج فقط إلى مكتبة بايثون 3 القياسية.
 
 ## تحديد النتيجة المتوقعة
 
@@ -23,7 +23,7 @@ translationKey: mini-projet-notes-json-python
 
 نزّل الشيفرة من الزر أعلى الصفحة وفك ضغطها في مجلد للعمل. افتح الطرفية في هذا المجلد. على Windows شغّل `py exemple-01.py`، وعلى macOS وLinux استخدم `python3 exemple-01.py`.
 
-ينشئ التنفيذ الملف `resultats.json` في مجلد البرنامج أو يستبدل محتواه إن كان موجودًا. استخدم مجلد عمل مخصصًا للاحتفاظ بالنتيجة بجانب الشيفرة.
+في كل تشغيل ناجح ينشئ البرنامج الملفين `resultats.json` و`variante.json` بجانب البرنامج أو يستبدل محتواهما. استخدم مجلدًا مخصصًا وبيانات المثال الخيالية.
 
 ## البرنامج الكامل
 
@@ -33,7 +33,6 @@ translationKey: mini-projet-notes-json-python
 import json
 import math
 from pathlib import Path
-
 
 def analyser_notes(dossiers):
     """Valide les dossiers et calcule un bilan de notes sur vingt."""
@@ -53,7 +52,7 @@ def analyser_notes(dossiers):
         if (
             isinstance(note, bool)
             or not isinstance(note, (int, float))
-            or not math.isfinite(note)
+            or (isinstance(note, float) and not math.isfinite(note))
             or not 0 <= note <= 20
         ):
             raise ValueError("La note doit être un nombre fini entre 0 et 20")
@@ -61,14 +60,28 @@ def analyser_notes(dossiers):
         notes.append(note)
         apprenants.append({"prenom": prenom.strip(), "note": note})
 
+    reussites = sum(note >= 10 for note in notes)
     return {
         "effectif": len(notes),
         "moyenne": round(sum(notes) / len(notes), 2),
         "minimum": min(notes),
         "maximum": max(notes),
-        "reussites": sum(note >= 10 for note in notes),
+        "reussites": reussites,
+        "taux_reussite_pct": round(100 * reussites / len(notes), 2),
         "apprenants": apprenants,
     }
+
+
+def exporter(bilan, fichier):
+    chemin = Path(__file__).with_name(fichier)
+    chemin.write_text(
+        json.dumps(bilan, ensure_ascii=False, indent=2, allow_nan=False),
+        encoding="utf-8",
+    )
+    if json.loads(chemin.read_text(encoding="utf-8")) != bilan:
+        raise ValueError(f"JSON != bilan ({fichier})")
+    print(f"{fichier} | {bilan['moyenne']:.2f} | "
+          f"{bilan['reussites']}/{bilan['effectif']}")
 
 
 if __name__ == "__main__":
@@ -81,30 +94,42 @@ if __name__ == "__main__":
     assert bilan["moyenne"] == 13
     assert bilan["effectif"] == 3
     assert bilan["reussites"] == 2
-    assert analyser_notes([{"prenom": "Test", "note": 0}])["minimum"] == 0
+    assert bilan["taux_reussite_pct"] == 66.67
 
-    for note_invalide in (-1, 21, True, float("nan")):
+    avec_aya = dossiers + [{"prenom": "Aya", "note": 9}]
+    variante = analyser_notes(avec_aya)
+    assert variante["moyenne"] == 12
+    assert variante["effectif"] == 4
+    assert variante["reussites"] == 2
+    assert len(dossiers) == 3
+
+    for note, reussites in [(0, 0), (9, 0), (10, 1), (20, 1)]:
+        essai = analyser_notes([{"prenom": "Test", "note": note}])
+        assert essai["reussites"] == reussites
+
+    cas_invalides = [
+        [],
+        [{"prenom": "  ", "note": 10}],
+        [{"prenom": "Test", "note": -1}],
+        [{"prenom": "Test", "note": 21}],
+        [{"prenom": "Test", "note": True}],
+        [{"prenom": "Test", "note": float("nan")}],
+    ]
+    for cas in cas_invalides:
         try:
-            analyser_notes([{"prenom": "Test", "note": note_invalide}])
+            analyser_notes(cas)
         except ValueError:
             pass
         else:
-            raise AssertionError("Une note invalide a été acceptée")
+            raise AssertionError(f"Données invalides acceptées : {cas}")
 
-    chemin = Path(__file__).with_name("resultats.json")
-    chemin.write_text(
-        json.dumps(bilan, ensure_ascii=False, indent=2, allow_nan=False),
-        encoding="utf-8",
-    )
-    bilan_relu = json.loads(chemin.read_text(encoding="utf-8"))
-    assert bilan_relu == bilan
-    print(f"Moyenne = {bilan['moyenne']:.2f}")
-    print(f"Réussites = {bilan['reussites']}/{bilan['effectif']}")
+    exporter(bilan, "resultats.json")
+    exporter(variante, "variante.json")
 ```
 
 ```text
-Moyenne = 13.00
-Réussites = 2/3
+resultats.json | 13.00 | 2/3
+variante.json | 12.00 | 2/4
 ```
 
 ## فهم قرارات البرنامج
@@ -117,7 +142,19 @@ Réussites = 2/3
 
 ## تطوير المشروع
 
-أضف درجة رابعة قيمتها `9`. يجب أن يصبح المتوسط `12` وأن يبقى عدد الناجحين `2`. جرّب بعد ذلك الدرجة `20` واسمًا فارغًا وقائمة سجلات فارغة لملاحظة التحقق.
+افتح الملفين جنبًا إلى جنب وابحث عن `apprenants`. يجب أن يظهر اسم `Aya` في `variante.json` فقط. ينشئ التعبير `dossiers + [...]` قائمة جديدة. أما `dossiers.append(...)` فيعدّل القائمة الأصلية، فيفشل الاختبار `len(dossiers) == 3`.
+
+**نجح طالبان في الحالتين. فماذا عن النسبة؟** مجموع الدرجات الثلاث هو `39`. بعد إضافة درجة آية يصبح المتوسط `48 / 4 = 12`. يبقى عدد الناجحين اثنين، لكن نسبة النجاح تنخفض من `2 / 3 ≈ 66.7%` إلى `2 / 4 = 50%`. يعرض العمود الأخير في الطرفية الكسر الذي تستخدمه لحساب كل نسبة.
+
+**دورك الآن.** احتفظ بالدرجات الثلاث الأولى. في `avec_aya` غيّر درجة آية من `9` إلى `10`. لماذا يتوقف البرنامج مع أن الدرجة صحيحة؟
+
+<details><summary>تشخيص الخطأ والتحقق من التقرير الجديد</summary>
+
+يشير `AssertionError` هنا إلى أن الاختبار ما زال يتوقع النتيجة السابقة. أصبح المجموع `49` ودرجة `10` تكفي للنجاح. في اختبارات `variante` اجعل القيمة المتوقعة لـ `moyenne` تساوي `12.25` ولـ `reussites` تساوي `3`. أبقِ `effectif` عند `4`. أعد التشغيل وتحقق من أن السطر الأخير يعرض `variante.json | 12.25 | 3/4`.
+
+تسبق الاختبارات استدعاءَي `exporter`، لذلك قد يبقى ملف قديم على القرص إذا فشل اختبار. راجع الطرفية قبل الاعتماد على ملف JSON. يشير `ValueError` من `analyser_notes` إلى إدخال غير صالح مثل اسم مكوّن من مسافات فقط. تلتقط اختبارات `cas_invalides` هذا الخطأ عمدًا.
+
+</details>
 
 يمكنك لاحقًا قراءة السجلات من ملف JSON وإضافة وسيط لسطر الأوامر يختار ملف النتيجة وكتابة اختبارات باستخدام `unittest`. يجمع [المرجع الشامل](/ar/guides/python-reference-complete/) المفاهيم التي تحتاج إليها.
 

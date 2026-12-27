@@ -6,18 +6,20 @@ import { localPath, ui, localeInfo, type Locale } from '../lib/i18n';
 import { gameLessons, gamesText, type GamePage } from '../lib/games';
 import GameVisual from './GameVisual.astro';
 import GameGlyph from './GameGlyph.astro';
+import MorpionLab from './MorpionLab.astro';
 import MotionToggle from './MotionToggle.astro';
 interface Props { locale: Locale; slug: GamePage }
 const { locale, slug } = Astro.props;
 const text = gamesText[locale];
 const lesson = gameLessons[locale][slug];
 const guide = slug === 'tkinter-plus-ou-moins';
+const updated = slug === 'morpion' ? '2026-12-26' : '2026-12-09';
 const source = await readFile(`public/jeux/code/${slug}.py`, 'utf8');
 const canonical = new URL(localPath(`/jeux/${slug}/`, locale), Astro.site).href;
 const schema = {
   '@type': 'Article', '@id': `${canonical}#article`, headline: lesson.title, description: lesson.description,
   mainEntityOfPage: canonical, isPartOf: { '@id': `${canonical}#webpage` }, inLanguage: locale,
-  datePublished: '2026-12-09T00:00:00.000Z', dateModified: '2026-12-09T00:00:00.000Z',
+  datePublished: '2026-12-09T00:00:00.000Z', dateModified: `${updated}T00:00:00.000Z`,
   image: new URL(localeInfo[locale].image, Astro.site).href,
   author: { '@type': 'Organization', name: 'InSkill Python', url: new URL(localPath('/a-propos/', locale), Astro.site).href },
   publisher: { '@id': `${Astro.site}#organization` },
@@ -32,9 +34,9 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb).replace(/</g, '\u003c')} />
   <div class="container game-article">
     <nav class="breadcrumbs" aria-label={ui[locale].breadcrumbs}><a href={localPath('/', locale)}>{ui[locale].home}</a><span aria-hidden="true">/</span><a href={localPath('/jeux/', locale)}>{text.nav}</a></nav>
-    <header class="article-header"><p class="eyebrow">{guide ? 'TKINTER · TTK' : 'PYTHON · PYODIDE'}</p><h1>{lesson.title}</h1><p class="lead">{lesson.description}</p><p class="article-byline">{ui[locale].by} <a href={localPath('/a-propos/', locale)}>InSkill Python</a><span aria-hidden="true">·</span><time datetime="2026-12-09">{new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-12-09T00:00:00Z'))}</time></p></header>
+    <header class="article-header"><p class="eyebrow">{guide ? 'TKINTER · TTK' : 'PYTHON · PYODIDE'}</p><h1>{lesson.title}</h1><p class="lead">{lesson.description}</p><p class="article-byline">{ui[locale].by} <a href={localPath('/a-propos/', locale)}>InSkill Python</a><span aria-hidden="true">·</span><time datetime={updated}>{new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated))}</time></p></header>
     <section class="prose game-intro"><h2>{text.rules}</h2><p>{lesson.rules}</p><p><strong>{lesson.concepts}</strong></p></section>
-    {!guide && <section class="python-game" data-game={slug} data-locale={locale} aria-label={lesson.title}>
+    {!guide && <section id={slug === 'morpion' ? 'morpion' : undefined} class="python-game" data-game={slug} data-locale={locale} aria-label={lesson.title}>
       <div class="game-topline"><span class="eyebrow">{text.realPython}</span><span class="game-runtime mono" aria-live="off"></span><MotionToggle locale={locale} /></div>
       <GameVisual game={slug} />
       <div class="game-celebration" aria-hidden="true">{Array.from({ length: 15 }, (_, i) => <i style={`--particle: ${i}`}></i>)}</div>
@@ -51,7 +53,9 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
       <p class="game-note">{text.runtimeNote}</p>
     </section>}
     {guide && <GameVisual game={slug} />}
-    <article class="prose game-explanation"><h2>{text.understand}</h2>
+    <article class="prose game-explanation">
+      {slug === 'morpion' && <MorpionLab locale={locale} />}
+      <h2>{text.understand}</h2>
       {(guide ? text.guideSteps : lesson.steps).map(([heading, paragraph]) => <><h3>{heading}</h3><p>{paragraph}</p></>)}
       <h2>{text.challenge}</h2><p>{guide ? text.guideChallenge : lesson.challenge}</p>
       {guide && <><h2>{text.libraries}</h2><p>{text.libraryIntro}</p><div class="table-wrap"><table><thead><tr><th scope="col">{text.tool}</th><th scope="col">{text.use}</th></tr></thead><tbody>{text.libraryRows.map(([name, detail]) => <tr><th scope="row">{name}</th><td>{detail}</td></tr>)}</tbody></table></div></>}

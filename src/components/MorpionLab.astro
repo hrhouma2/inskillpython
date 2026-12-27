@@ -1,0 +1,167 @@
+---
+import { Code } from 'astro:components';
+import { gamesText } from '../lib/games';
+import { localPath, type Locale } from '../lib/i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const game = gamesText[locale];
+const copy = {
+  fr: {
+    title: 'Case 6 ou case 8 ?',
+    opening: 'Recommencez une partie. Jouez X en 1, puis en 2, puis en 7. L’ordinateur répond en 5, en 3 puis en 4. Voici votre position avant le quatrième coup.',
+    question: 'En jouant en 8, vous préparez une victoire en 9. Quelle sera la réponse de O ? Quel coup vous garantit le match nul ?',
+    reveal: 'Comparer les deux suites',
+    loss: 'Jouez en 8. O prend la case 6 et complète la ligne du milieu, 4–5–6. Vous n’aurez jamais l’occasion de jouer en 9.',
+    why: 'Pour chaque case libre, computer_move() pose temporairement un O, appelle winner() puis efface son essai. Si O ne peut pas gagner tout de suite, le moteur essaie ensuite des X temporaires pour repérer la menace à bloquer.',
+    draw: 'Rejouez les trois premiers coups et choisissez la case 6. O choisit alors au hasard entre 8 et 9. Prenez la dernière case libre. Les deux chemins donnent un match nul.',
+    test: 'Téléchargez morpion.py ci-dessous. Enregistrez ce test à côté, dans test_game.py. Lancez python test_game.py dans ce dossier. Vous devez lire « O draw ». On retire 1 au numéro affiché pour obtenir l’indice Python. La dernière case libre est déjà un indice.',
+    replay: 'Retour à la grille', indices: 'Comprendre les indices de liste',
+  },
+  en: {
+    title: 'Cell 6 or cell 8?',
+    opening: 'Start a new game. Play X in 1, then 2, then 7. The computer responds in 5, 3 and 4. Here is the board before your fourth move.',
+    question: 'Playing 8 sets you up to win in 9. How will O respond? Which move guarantees a draw?',
+    reveal: 'Compare the two endings',
+    loss: 'Play 8. O takes 6 and completes the middle row, 4–5–6. You never get to play 9.',
+    why: 'For each free cell, computer_move() places a temporary O, calls winner() and clears the cell. It only tests threats from X if O has no immediate win.',
+    draw: 'Repeat the opening and play 6 instead. O now picks 8 or 9 at random. Take the last free cell. Both paths end in a draw.',
+    test: 'Download morpion.py below. Save this test beside it as test_game.py. Run python test_game.py in that folder. Expect “O draw”. Subtract 1 from each displayed number to get a Python index. The last free cell is already an index.',
+    replay: 'Back to the board', indices: 'How list indices work',
+  },
+  'pt-BR': {
+    title: 'Casa 6 ou casa 8?',
+    opening: 'Comece uma nova partida. Jogue com X nas casas 1, 2 e 7, nessa ordem. O computador responde nas casas 5, 3 e 4. Veja o tabuleiro antes da sua quarta jogada.',
+    question: 'Se jogar na casa 8, você poderá vencer na 9 no próximo turno. Como O vai responder? Qual jogada garante o empate?',
+    reveal: 'Comparar os dois finais',
+    loss: 'Jogue na 8. O ocupa a casa 6 e completa a linha do meio, 4–5–6. Você nem chega a jogar na 9.',
+    why: 'Para cada casa livre, computer_move() coloca um O temporário, chama winner() e limpa a casa. O programa só testa as ameaças de X quando O não tem como vencer de imediato.',
+    draw: 'Repita as três primeiras jogadas e escolha a casa 6. O escolhe ao acaso entre 8 e 9. Ocupe a última casa livre. Em ambos os casos a partida termina empatada.',
+    test: 'Baixe morpion.py abaixo e salve o teste como test_game.py na mesma pasta. Nela, execute python test_game.py. O resultado esperado é “O draw”. Subtraia 1 do número exibido para obter o índice em Python. A última casa livre já vem como índice.',
+    replay: 'Voltar ao tabuleiro', indices: 'Entenda os índices das listas',
+  },
+  es: {
+    title: '¿Casilla 6 o casilla 8?',
+    opening: 'Empieza una partida. Coloca tus X en las casillas 1, 2 y 7, en ese orden. La computadora responde en 5, 3 y 4. Así queda el tablero antes de tu cuarta jugada.',
+    question: 'Si juegas en 8, preparas una victoria en 9. ¿Cómo responderá O? ¿Qué jugada te garantiza el empate?',
+    reveal: 'Comparar los dos finales',
+    loss: 'Juega en 8. O ocupa la casilla 6 y completa la fila central, 4–5–6. Nunca llega tu turno de jugar en 9.',
+    why: 'En cada casilla libre, computer_move() coloca una O provisional, llama a winner() y borra la ficha. Solo comprueba las amenazas de X si O no puede ganar de inmediato.',
+    draw: 'Repite las tres primeras jugadas y elige la casilla 6. O escoge al azar entre 8 y 9. Ocupa la última casilla libre. En ambos casos la partida acaba en empate.',
+    test: 'Descarga morpion.py más abajo. Guarda la prueba como test_game.py en la misma carpeta y ejecuta allí python test_game.py. El resultado debe ser «O draw». Resta 1 al número visible para obtener el índice de Python. La última casilla libre ya se obtiene como índice.',
+    replay: 'Volver al tablero', indices: 'Cómo funcionan los índices de una lista',
+  },
+  ar: {
+    title: 'الخانة 6 أم الخانة 8؟',
+    opening: 'ابدأ مباراة جديدة. ضع X في الخانة 1 ثم 2 ثم 7. يردّ الحاسوب في الخانة 5 ثم 3 ثم 4. هذه هي اللوحة قبل حركتك الرابعة.',
+    question: 'إذا لعبت في الخانة 8 فستحتاج إلى الخانة 9 لتفوز. كيف سيردّ O؟ وأيّ حركة تضمن لك التعادل؟',
+    reveal: 'قارن بين النهايتين',
+    loss: 'العب في الخانة 8. يختار O الخانة 6 فيكمل الصف الأوسط بالخانات 4 و5 و6. تنتهي المباراة قبل أن تلعب في الخانة 9.',
+    why: 'تضع الدالة computer_move() علامة O مؤقتًا في كل خانة فارغة تجرّبها، ثم تستدعي winner() وتمسح العلامة. لا تفحص تهديدات X إلا إذا لم تجد فوزًا فوريًا للحاسوب.',
+    draw: 'كرّر الحركات الثلاث الأولى ثم اختر الخانة 6. يختار الحاسوب عشوائيًا بين 8 و9. العب في الخانة الأخيرة. النتيجة تعادل في الحالتين.',
+    test: 'نزّل ملف morpion.py أدناه واحفظ الاختبار باسم test_game.py في المجلد نفسه. شغّل python test_game.py من هناك. النتيجة المتوقعة هي «O draw». نطرح 1 من رقم الخانة المعروض لنحصل على فهرس بايثون. أما الخانة الفارغة الأخيرة فنحصل على فهرسها مباشرة.',
+    replay: 'العودة إلى اللوحة', indices: 'كيف تعمل فهارس القائمة؟',
+  },
+  hi: {
+    title: 'खाना 6 या खाना 8?',
+    opening: 'नया खेल शुरू करें। पहले खाने 1 में, फिर 2 में और फिर 7 में X रखें। कंप्यूटर क्रम से 5, 3 और 4 में O रखेगा। चौथी चाल से पहले बोर्ड ऐसा दिखेगा।',
+    question: 'खाने 8 में खेलने से अगली चाल में 9 पर जीतने का मौका बनता है। O क्या करेगा? किस चाल से आप बराबरी पक्की कर सकते हैं?',
+    reveal: 'दोनों नतीजों की तुलना करें',
+    loss: 'खाने 8 में खेलें। O खाना 6 लेकर बीच की पंक्ति 4–5–6 पूरी कर देता है। आपको 9 में खेलने का मौका ही नहीं मिलता।',
+    why: 'हर खाली खाने को जाँचने के लिए computer_move() उसमें थोड़ी देर के लिए O रखता है, winner() चलाता है और खाना फिर खाली करता है। अगर O अभी नहीं जीत सकता, तभी वह X की जीत रोकने की कोशिश करता है।',
+    draw: 'पहली तीन चालें दोहराएँ और इस बार 6 में खेलें। O अब 8 और 9 में से कोई एक खाना यादृच्छिक रूप से चुनेगा। आप आखिरी खाली खाने में खेलें। दोनों स्थितियों में खेल बराबरी पर खत्म होगा।',
+    test: 'नीचे से morpion.py डाउनलोड करें। उसी फ़ोल्डर में इस जाँच को test_game.py नाम से सहेजें। वहीं python test_game.py चलाएँ। आपको “O draw” दिखना चाहिए। Python का इंडेक्स पाने के लिए दिख रहे नंबर से 1 घटाएँ। आखिरी खाली खाने का इंडेक्स सीधे मिलता है।',
+    replay: 'बोर्ड पर लौटें', indices: 'लिस्ट के इंडेक्स समझें',
+  },
+  'zh-Hans': {
+    title: '第 6 格还是第 8 格？',
+    opening: '重新开始游戏，依次在第 1、2、7 格放 X。电脑依次在第 5、3、4 格放 O。这是你第四步之前的棋盘。',
+    question: '在第 8 格放 X 后，下一步就可以在第 9 格连成一行。电脑会怎么走？哪一步可以保住平局？',
+    reveal: '查看两种结果',
+    loss: '如果 X 下在第 8 格，电脑会在第 6 格完成中间一行（4、5、6）并获胜。你没有机会再下第 9 格。',
+    why: '每次测试一个空格时，computer_move() 先放 O，调用 winner()，再清空该格。只有 O 无法立即获胜时，才会测试 X 的走法。',
+    draw: '重复前三步，再把 X 放在第 6 格。电脑会随机选择 8 或 9。你填入最后一个空格，结果都是平局。',
+    test: '在下方下载 morpion.py，把测试代码保存在同一目录，文件名为 test_game.py。运行 python test_game.py，应输出 O draw。界面编号减一就是列表索引。最后一个空格的索引可直接使用。',
+    replay: '回到棋盘', indices: '了解列表索引',
+  },
+  id: {
+    title: 'Kotak 6 atau 8?',
+    opening: 'Mulai permainan baru. Letakkan X di kotak 1, lalu 2, lalu 7. Komputer membalas di kotak 5, 3, dan 4. Inilah papan sebelum langkah keempat Anda.',
+    question: 'Jika Anda memilih 8, Anda bisa menang di 9 pada giliran berikutnya. Bagaimana O akan membalas? Langkah mana yang menjamin hasil seri?',
+    reveal: 'Bandingkan kedua hasil',
+    loss: 'Pilih 8. O mengisi kotak 6 dan melengkapi baris tengah, 4–5–6. Anda tidak sempat bermain di 9.',
+    why: 'Saat menguji setiap kotak kosong, computer_move() menaruh O sementara, memanggil winner(), lalu mengosongkan kembali kotak itu. Komputer baru memeriksa ancaman X jika O tidak bisa langsung menang.',
+    draw: 'Ulangi tiga langkah pertama dan pilih 6. O memilih 8 atau 9 secara acak. Isi kotak terakhir. Kedua kemungkinan berakhir seri.',
+    test: 'Unduh morpion.py di bawah. Simpan pengujian ini sebagai test_game.py di folder yang sama. Jalankan python test_game.py di sana. Hasilnya harus “O draw”. Kurangi nomor kotak di layar dengan 1 untuk mendapatkan indeks Python. Kotak kosong terakhir sudah berupa indeks.',
+    replay: 'Kembali ke papan', indices: 'Memahami indeks dalam list',
+  },
+  bn: {
+    title: 'ঘর 6 নাকি ঘর 8?',
+    opening: 'নতুন খেলা শুরু করুন। প্রথমে 1, তারপর 2 ও 7 নম্বর ঘরে X দিন। কম্পিউটার যথাক্রমে 5, 3 ও 4 নম্বর ঘরে O দেবে। আপনার চতুর্থ চালের আগে বোর্ডটি এমন দেখাবে।',
+    question: '8 নম্বর ঘরে খেললে পরের চালে 9 নম্বর ঘরে জেতার সুযোগ তৈরি হয়। O কী চাল দেবে? কোন চাল খেললে নিশ্চিতভাবে ড্র হবে?',
+    reveal: 'দুটি ফলাফল মিলিয়ে দেখুন',
+    loss: '8 নম্বর ঘরে খেলুন। O তখন 6 নম্বর ঘরে বসে মাঝের সারি 4–5–6 পূর্ণ করে। আপনি 9 নম্বর ঘরে খেলার সুযোগই পাবেন না।',
+    why: 'প্রতিটি খালি ঘর পরীক্ষা করতে computer_move() সেখানে সাময়িকভাবে O বসায়, winner() চালায় এবং ঘরটি আবার খালি করে। O সরাসরি জিততে না পারলেই কেবল X কোথায় জিততে পারে তা পরীক্ষা করে।',
+    draw: 'প্রথম তিনটি চাল আবার খেলে এবার 6 নম্বর ঘর নিন। O এলোমেলোভাবে 8 বা 9 বেছে নেবে। শেষ খালি ঘরে খেলুন। দুই ক্ষেত্রেই খেলা ড্র হবে।',
+    test: 'নিচ থেকে morpion.py ডাউনলোড করুন। একই ফোল্ডারে এই পরীক্ষাটি test_game.py নামে রাখুন। সেখানে python test_game.py চালালে “O draw” দেখবেন। পর্দার নম্বর থেকে 1 বিয়োগ করলে Python-এর ইনডেক্স পাওয়া যায়। শেষ খালি ঘরের ইনডেক্স সরাসরি পাওয়া যায়।',
+    replay: 'বোর্ডে ফিরুন', indices: 'লিস্টের ইনডেক্স বুঝুন',
+  },
+}[locale];
+
+const position = ['X', 'X', 'O', 'O', 'O', '', 'X', '', ''];
+const description = position.map((mark, i) => `${game.cell} ${i + 1} · ${mark || game.empty}`).join(', ');
+const example = `from morpion import Game
+
+
+def replay(last_cell):
+    game = Game()
+    for cell in (1, 2, 7, last_cell):
+        game.move(cell - 1)
+    return game
+
+
+loss = replay(8)
+assert loss.board[3:6] == ["O", "O", "O"]
+assert loss.status == "O"
+
+tie = replay(6)
+free = tie.board.index("")
+assert free in (7, 8)
+tie.move(free)
+assert tie.status == "draw"
+print(loss.status, tie.status)`;
+---
+<section class="morpion-lab" aria-labelledby="morpion-prediction">
+  <h2 id="morpion-prediction">{copy.title}</h2>
+  <div class="prediction">
+    <div class="position" dir="ltr" role="img" aria-label={description}>
+      {position.map((mark, i) => <span data-mark={mark}>{mark || i + 1}</span>)}
+    </div>
+    <div><p>{copy.opening}</p><p><strong>{copy.question}</strong></p></div>
+  </div>
+  <details>
+    <summary>{copy.reveal}</summary>
+    <p>{copy.loss}</p>
+    <p>{copy.why}</p>
+    <p>{copy.draw}</p>
+    <p><a href="#morpion">{copy.replay}</a></p>
+    <h3 dir="ltr">test_game.py</h3>
+    <p>{copy.test}</p>
+    <Code code={example} lang="python" theme="github-dark-high-contrast" />
+    <p><a href={localPath('/cours/listes-python/', locale)}>{copy.indices}</a></p>
+  </details>
+</section>
+<style>
+  .morpion-lab { overflow-wrap: anywhere; }
+  .prediction { display: grid; grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.5rem); align-items: center; }
+  .prediction p:first-child { margin-top: 0; }
+  .prediction p:last-child { margin-bottom: 0; }
+  .position { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 12rem; gap: 3px; background: #859079; }
+  .position span { display: grid; aspect-ratio: 1; place-items: center; background: var(--paper); color: #52644c; line-height: 1; font-size: 1.3rem; font-weight: 550; }
+  .position [data-mark="X"], .position [data-mark="O"] { font-weight: 750; font-size: 2rem; color: #1d5834; }
+  .position [data-mark="O"] { color: #994024; }
+  @media (max-width: 38rem) {
+    .prediction { grid-template-columns: minmax(0, 1fr); }
+    .position { justify-self: center; }
+  }
+</style>

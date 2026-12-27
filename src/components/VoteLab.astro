@@ -1,0 +1,112 @@
+---
+import type { Locale } from '../lib/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const [title, lead, ballot, replace, count, skip, again, first, previous, next] = {
+  fr: ['Quel vote se perd en route ?', 'Suivez les six bulletins. À quel moment les deux dictionnaires commencent-ils à diverger ?', 'Bulletin', 'Remplacer', 'Additionner', 'Bulletin vide. Les deux dictionnaires restent inchangés.', 'Cette couleur existe déjà. Une écriture remplace son compteur par 1, l’autre ajoute un vote.', 'Première apparition de cette couleur. Les deux méthodes inscrivent 1.', 'Précédent', 'Suivant'],
+  en: ['Which vote goes missing?', 'Follow the six ballots. When do the two dictionaries first disagree?', 'Ballot', 'Overwrite', 'Accumulate', 'An empty ballot leaves both dictionaries unchanged.', 'This colour has appeared before. One update overwrites its count with 1, the other adds one vote.', 'First vote for this colour. Both methods record 1.', 'Previous', 'Next'],
+  es: ['¿Qué voto se pierde?', 'Sigue las seis papeletas. ¿En qué momento dejan de coincidir los dos diccionarios?', 'Papeleta', 'Sobrescribir', 'Sumar', 'La papeleta está vacía. Ningún diccionario cambia.', 'Ya vimos este color. Un método sustituye el total por 1 y el otro añade un voto.', 'Primer voto para este color. Ambos métodos anotan 1.', 'Anterior', 'Siguiente'],
+  ar: ['أين يضيع الصوت؟', 'تتبّع بطاقات التصويت الست. متى تختلف قيم القاموسين لأول مرة؟', 'البطاقة', 'استبدال', 'جمع', 'البطاقة فارغة. يبقى القاموسان كما هما.', 'ظهر هذا اللون من قبل. تعيد الطريقة الأولى العدد إلى واحد وتضيف الثانية صوتًا إلى المجموع.', 'هذا أول صوت للون. تسجّل الطريقتان صوتًا واحدًا.', 'السابق', 'التالي'],
+  'pt-BR': ['Qual voto se perde?', 'Acompanhe as seis cédulas. Quando os dois dicionários começam a divergir?', 'Cédula', 'Substituir', 'Acumular', 'Cédula vazia. Os dois dicionários permanecem iguais ao passo anterior.', 'Essa cor já apareceu. Um método substitui o total por 1 e o outro soma um voto.', 'Primeiro voto nesta cor. Ambos registram 1.', 'Anterior', 'Próxima'],
+  id: ['Suara mana yang hilang?', 'Ikuti enam surat suara. Kapan isi kedua kamus mulai berbeda?', 'Surat suara', 'Timpa', 'Jumlahkan', 'Surat suara kosong. Kedua kamus tidak berubah.', 'Warna ini sudah muncul. Cara pertama menimpa jumlah dengan 1, cara kedua menambahkan satu suara.', 'Suara pertama untuk warna ini. Kedua cara mencatat 1.', 'Sebelumnya', 'Berikutnya'],
+  hi: ['कौन सा वोट खो गया?', 'छह पर्चियाँ देखें। दोनों डिक्शनरी के मान पहली बार कब अलग होते हैं?', 'पर्ची', 'बदलें', 'जोड़ें', 'खाली पर्ची से दोनों डिक्शनरी वैसी ही रहती हैं।', 'रंग पहले भी आया था। पहला तरीका गिनती को फिर से 1 करता है और दूसरा एक वोट जोड़ता है।', 'इस रंग का पहला वोट है। दोनों तरीके 1 दर्ज करते हैं।', 'पिछला', 'अगला'],
+  bn: ['কোন ভোট হারিয়ে গেল?', 'ছয়টি ব্যালট দেখুন। দুই ডিকশনারির মান প্রথম কখন আলাদা হয়?', 'ব্যালট', 'বদলে দিন', 'যোগ করুন', 'খালি ব্যালটে কোনো ডিকশনারি বদলায় না।', 'রংটি আগেও এসেছে। প্রথম পদ্ধতি মান আবার ১ করে। দ্বিতীয়টি এক ভোট যোগ করে।', 'এই রঙের প্রথম ভোট। দুটি পদ্ধতিই ১ রাখে।', 'আগেরটি', 'পরেরটি'],
+  'zh-Hans': ['哪一票不见了？', '依次查看六张选票。两个字典的结果从哪一票开始不同？', '选票', '覆盖', '累加', '空白票，两个字典都保持原样。', '这个颜色已出现过。第一种方法把计数重新设为 1，另一种方法在原计数上加一。', '这个颜色首次出现，两种方法都记为 1。', '上一步', '下一步'],
+}[locale];
+
+const totals: Record<string, number> = {};
+const overwrite: Record<string, number> = {};
+// Only these fixed ASCII ballots are used. No student input or Python is evaluated.
+const ballots = [
+  ['Blue', 'blue'], ['Red', 'red'], [' blue ', 'blue'],
+  ['', ''], ['RED', 'red'], ['Blue', 'blue'],
+] as const;
+const steps = ballots.map(([raw, key]) => {
+  const before = totals[key] ?? 0;
+  if (key) {
+    totals[key] = before + 1;
+    overwrite[key] = 1;
+  }
+  return { raw, key, before, bad: { ...overwrite }, good: { ...totals }, note: !key ? skip : before ? again : first };
+});
+---
+<section class="votes" aria-labelledby="vote-title" data-votes>
+  <header>
+    <div><h2 id="vote-title">{title}</h2><p>{lead}</p></div>
+    <div class="controls" hidden>
+      <button type="button" data-dir="-1">{previous}</button>
+      <button type="button" data-dir="1">{next}</button>
+    </div>
+  </header>
+  <div class="ballots" hidden dir="ltr">
+    {steps.map(({raw}, i) => <button type="button" data-index={i} aria-label={ballot + ' ' + (i+1) + ' · ' + JSON.stringify(raw)}><span>{i+1}</span><code>{JSON.stringify(raw)}</code></button>)}
+  </div>
+  <div role="status" aria-atomic="true">
+    {steps.map(({raw, key, before, bad, good, note}, i) =>
+      <div data-step={i}>
+        <p class="step"><strong>{ballot} <bdi>{i+1} / {steps.length}</bdi></strong>
+          <code dir="ltr">{JSON.stringify(raw)} → {key ? JSON.stringify(key) : 'continue'}</code>
+        </p>
+        <div class="boards">
+          {([{label: replace, rule: 'scores[cle] = 1', scores: bad}, {label: count, rule: 'scores[cle] = scores.get(cle, 0) + 1', scores: good}]).map(({label, rule, scores}) =>
+            <div class="board">
+              <strong>{label}</strong>
+              <code class="rule" dir="ltr">{rule}</code>
+              {Object.entries(scores).map(([color,value]) =>
+                <div class="tally" dir="ltr"><code>{color}</code><span data-color={color} style={`--size:${value / 3 * 100}%`}></span><b>{value}</b></div>)}
+            </div>
+          )}
+        </div>
+        <p class="explanation">{key && <bdi>{before} + 1 = {before+1}</bdi>} {note}</p>
+      </div>
+    )}
+  </div>
+</section>
+<script>
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-votes]')) {
+    const steps = Array.from(lab.querySelectorAll<HTMLElement>('[data-step]'));
+    const choices = Array.from(lab.querySelectorAll<HTMLButtonElement>('[data-index]'));
+    const controls = Array.from(lab.querySelectorAll<HTMLButtonElement>('[data-dir]'));
+    let current = 0;
+    function show(index: number) {
+      current = Math.max(0, Math.min(steps.length - 1, index));
+      steps.forEach((step, i) => { step.hidden = i !== current; });
+      choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+      controls.forEach(button => { button.disabled = current + Number(button.dataset.dir) < 0 || current + Number(button.dataset.dir) >= steps.length; });
+    }
+    choices.forEach((button, i) => button.addEventListener('click', () => show(i)));
+    controls.forEach(button => button.addEventListener('click', () => show(current + Number(button.dataset.dir))));
+    show(0);
+    lab.querySelectorAll<HTMLElement>('.ballots,.controls').forEach(group => { group.hidden = false; });
+  }
+</script>
+<style>
+  .votes { background:var(--dark); color:white; padding:clamp(16px,3vw,36px); border-radius:20px; margin-block: 1.2rem 3rem; overflow-wrap:anywhere; }
+  .votes [hidden] { display:none; }
+  header, .step, .controls, .ballots { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; }
+  header { justify-content:space-between; gap:1.3rem; }
+  header div:first-child { flex: 1 1 28rem; }
+  h2 { font-size:clamp(1.5rem,3vw,2.15rem); margin-block-end:.55rem; }
+  header p, .explanation { color:#e4ebde; }
+  button { border:1px solid #88968c; background:transparent; color:white; padding: .55rem .85rem; border-radius:.55rem; min-height:44px; cursor:pointer; }
+  button:focus-visible { outline:3px solid white; outline-offset:3px; }
+  button:hover:enabled { border-color:var(--lime); }
+  button:disabled { cursor:default; opacity:.55; }
+  button[aria-pressed="true"] { color:var(--dark); background:var(--lime); border-color:var(--lime); }
+  .ballots { margin-block-start:1.4rem; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .ballots button { font-size:.9rem; padding:.45rem .1rem; }
+  .ballots span { display:block; font-size:.78rem; }
+  .ballots code { white-space:pre; }
+  .step { margin:1.25rem 0 .8rem; }
+  .step strong { color:var(--lime); }
+  .boards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+  .board { padding:clamp(.7rem,2vw,1.25rem); border-radius:.7rem; background:var(--paper); color:var(--ink); }
+  .rule { display:block; font-size:.84rem; margin:.25rem 0 .75rem; }
+  .tally { display:grid; grid-template-columns:3rem 1fr 1rem; gap:.6rem; align-items:center; }
+  .tally span { height:.64rem; width:var(--size); background:#3558ba; border-radius:.5rem; }
+  .tally span[data-color="red"] { background:#b83434; }
+  .explanation { margin-block-start:1rem; }
+  .explanation bdi { color:var(--lime); font-weight:bold; margin-inline-end:.45rem; }
+  @media(max-width:810px) { .ballots { grid-template-columns:repeat(3,minmax(0,1fr)); } .boards { grid-template-columns:1fr; } }
+  @media(max-width:410px) { .ballots { grid-template-columns:repeat(2,minmax(0,1fr)); } .controls {gap:.4rem} button {font-size:.9rem;padding:.5rem} }
+</style>

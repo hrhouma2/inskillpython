@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import { lessonKey, lessonUrl } from '../lib/content';
 import Base from '../layouts/Base.astro';
 import { localPath, ui, type Locale } from '../lib/i18n';
 import { gamePages, gameLessons, gamesText } from '../lib/games';
@@ -10,6 +12,9 @@ import GameVisual from './GameVisual.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const text = gamesText[locale];
+const strategy = (await getCollection('lessons')).find(item =>
+  item.data.locale === locale && lessonKey(item) === 'jeu-python-indices-corrige'
+);
 const schema = { '@type': 'CollectionPage', mainEntity: {
   '@type': 'ItemList', name: text.nav, numberOfItems: gamePages.length,
   itemListElement: gamePages.map((slug, index) => ({ '@type': 'ListItem', position: index + 1, name: gameLessons[locale][slug].title, url: new URL(localPath(`/jeux/${slug}/`, locale), Astro.site).href })),
@@ -28,6 +33,9 @@ const schema = { '@type': 'CollectionPage', mainEntity: {
       <div class="card-action">{slug === 'tkinter-plus-ou-moins' ? text.openGuide : text.play}<span aria-hidden="true">↗</span></div>
     </a>)}
   </div></section>
+  {strategy && <div class="container">
+    <a class="button" href={lessonUrl(strategy)}>{strategy.data.title} <span aria-hidden="true">↗</span></a>
+  </div>}
   <section class="container section prose"><h2>{text.libraries}</h2><p>{text.libraryIntro}</p>
     <div class="table-wrap"><table><thead><tr><th scope="col">{text.tool}</th><th scope="col">{text.use}</th></tr></thead><tbody>{text.libraryRows.map(([name, detail]) => <tr><th scope="row">{name}</th><td>{detail}</td></tr>)}</tbody></table></div>
     <p>{text.runtimeNote}</p>

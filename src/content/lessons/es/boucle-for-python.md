@@ -3,10 +3,10 @@ title: "Bucle for de Python: tres ejercicios resueltos"
 description: "Practica for en Python con tres retos: mostrar nombres, sumar ventas y contar cantidades de un CSV. Incluye pistas, soluciones explicadas y código probado."
 category: exercices
 label: "Ejercicios · Bucle for"
-minutes: 15
+minutes: 20
 order: 9
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-26
 related: [boucles-python, lire-csv-point-virgule-python]
 locale: es
 translationKey: boucle-for-python
@@ -15,61 +15,85 @@ Estos ejercicios usan la biblioteca estándar de Python 3. Crea un archivo `.py`
 
 ## Ejercicio 1 — mostrar cada nombre
 
-Con `["Lina", "Sam", "Noé"]`, muestra un nombre por línea en el mismo orden. Debe haber tres líneas.
+Llegan cuatro inscripciones a un taller. Imprime una credencial numerada por cada nombre válido. Omite los espacios en blanco y conserva los nombres repetidos. ¿Qué número recibe Jo?
+
+`[" Ana ", "  ", "Jo", "Ana"]`
 
 <details><summary>Una pista</summary>
 
-Empieza por `for prenom in prenoms` y coloca la instrucción de salida dentro del bloque.
+Usa `strip()` antes de decidir si debes aumentar el contador.
 
 </details>
 
 <details><summary>Ver la solución explicada</summary>
 
 ```python
-prenoms = ["Lina", "Sam", "Noé"]
-
-for prenom in prenoms:
-    print(prenom)
+prenoms = [" Ana ", "  ", "Jo", "Ana"]
+numero = 0
+for brut in prenoms:
+    prenom = brut.strip()
+    if prenom:
+        numero += 1
+        print(numero, prenom)
 ```
 
-`prenom` recibe un elemento en cada vuelta. `print` se ejecuta tres veces porque está dentro del bucle.
+```text
+1 Ana
+2 Jo
+3 Ana
+```
+
+Jo recibe el 2. El segundo campo solo contiene espacios. Si Jo recibe el 3, estás contando filas. Aumenta el contador al imprimir cada credencial. Hay dos personas llamadas Ana.
 
 </details>
 
 ## Ejercicio 2 — calcular un total
 
-Suma `ventes = [12, 8, 15, 5]` con un bucle y muestra una vez el resultado `40`.
+La caja registra las cuatro ventas de la portada. Luego devuelve 8 a un cliente. Calcula el saldo antes y después de la devolución. ¿Qué ocurre un día sin movimientos?
+
+`[12, 8, 15, 5]`
 
 <details><summary>Una pista</summary>
 
-Crea `total = 0` antes, añade cada venta y muestra el total después del bucle.
+Escribe una [función](/es/cours/fonctions-python/) que empiece en cero en cada llamada. Registra la devolución como importe negativo y conserva la lista original.
 
 </details>
 
 <details><summary>Ver la solución explicada</summary>
 
 ```python
+def solde(mouvements):
+    total = 0
+    for montant in mouvements:
+        total += montant
+    return total
+
+
 ventes = [12, 8, 15, 5]
-total = 0
-
-for vente in ventes:
-    total += vente
-
-print(total)
-assert total == 40
+print(solde(ventes))
+print(solde(ventes + [-8]))
+assert solde(ventes) == 40
+assert solde(ventes + [-8]) == 32
+assert solde([]) == 0
+assert solde([-8]) == -8
 ```
 
-El total pasa por `12`, `20`, `35` y `40`. Inicializarlo dentro lo reiniciaría en cada vuelta. Una lista vacía debe dejar el resultado en cero.
+```text
+40
+32
+```
+
+El saldo pasa por `12 → 20 → 35 → 40 → 32`. Si acaba en −8, revisa si reinicias el total dentro del bucle. Si da 48, comprueba el signo. Hay pruebas separadas para la lista vacía y para una única devolución.
 
 </details>
 
 ## Ejercicio 3 — contar unidades de un CSV
 
-El archivo contiene dos cuadernos y tres bolígrafos: calcula las cinco unidades. La solución usa un archivo en memoria para ser autónoma. También puedes [descargar el CSV](/exemples/ventes.csv) y seguir el [tutorial de archivos](/es/tutoriels/lire-csv-point-virgule-python/).
+Hay dos líneas de venta. ¿Hay que preparar dos artículos o cinco? Descomprime el ZIP y deja [ventes.csv](/exemples/ventes.csv) junto a `exemple-03.py`. Cuenta unidades sin usar el precio.
 
 <details><summary>Una pista</summary>
 
-Usa `csv.DictReader` con `delimiter=";"` y convierte `quantite` con `int` antes de sumarlo.
+Consulta el separador en el [tutorial de CSV](/es/tutoriels/lire-csv-point-virgule-python/). Convierte cada valor de `quantite` en entero antes de sumarlo.
 
 </details>
 
@@ -77,23 +101,38 @@ Usa `csv.DictReader` con `delimiter=";"` y convierte `quantite` con `int` antes 
 
 ```python
 import csv
-from io import StringIO
+from pathlib import Path
 
-donnees = "produit;quantite;prix_unitaire\ncarnet;2;4.50\nstylo;3;1.20\n"
-lecteur = csv.DictReader(StringIO(donnees), delimiter=";")
-unites = 0
 
-for ligne in lecteur:
-    unites += int(ligne["quantite"])
+def compter(lignes):
+    unites = 0
+    for ligne in csv.DictReader(lignes, delimiter=";"):
+        unites += int(ligne["quantite"])
+    return unites
 
-print(unites)
-assert unites == 5
+
+test = ["produit;quantite", "A;2", "B;3"]
+assert compter(test) == 5
+assert compter(test + ["C;4"]) == 9
+assert compter(test + ["C;0"]) == 5
+
+chemin = Path(__file__).with_name("ventes.csv")
+with chemin.open(encoding="utf-8-sig", newline="") as fichier:
+    print(compter(fichier))
 ```
 
-Cada fila se convierte en diccionario y la cantidad llega como texto. Dos filas representan cinco unidades: contar filas no es sumar cantidades.
+```text
+5
+```
+
+Dos cuadernos y tres bolígrafos suman cinco artículos. Las pruebas usan filas independientes. La última llamada lee el archivo real, así que puedes modificar tu copia sin alterar las pruebas.
 
 </details>
 
 ## Comprobar tu comprensión
 
-Añade una fila con cantidad `4`: el resultado debe ser `9`. Prueba también cero. Crea una [función](/es/cours/fonctions-python/) para sumar cantidades y comprueba una lista vacía y otra de un solo elemento.
+Añade la siguiente línea al final del CSV, guarda y ejecuta de nuevo. Debes obtener 9. Cambia el 4 por 0. El resultado vuelve a 5 aunque siga habiendo tres líneas de venta.
+
+`gomme;4;0.80`
+
+Si la primera vez sigue dando 5, añade `print(chemin)` justo después de definir `chemin` y verifica la ruta. Si aparece `KeyError` para `quantite`, comprueba la cabecera y el separador.

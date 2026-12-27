@@ -56,6 +56,21 @@ assert game.player_score + game.computer_score <= 90
 assert game.move('invalid')['rounds'] == 90
 
 ttt = module('morpion')
+session = ttt.Game()
+initial = session.snapshot()
+session.move(0)
+assert initial['board'] == [''] * 9
+for reply in (7, 8):
+    session = ttt.Game()
+    for cell in (1, 2, 7):
+        session.move(cell - 1)
+    assert session.board == ['X', 'X', 'O', 'O', 'O', '', 'X', '', '']
+    losing = copy.deepcopy(session)
+    assert losing.move(7)['status'] == 'O'
+    with patch.object(ttt.random, 'choice', return_value=reply):
+        session.move(5)
+    assert session.move(session.board.index(''))['status'] == 'draw'
+
 for line in ttt.Game.lines:
     for symbol in ('X', 'O'):
         game = ttt.Game()

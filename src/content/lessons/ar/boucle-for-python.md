@@ -3,10 +3,10 @@ title: حلقة for في بايثون مع ثلاثة تمارين محلولة
 description: تدرّب على حلقة for بثلاثة تمارين متدرجة. اعرض قائمة واحسب مجموعًا واقرأ بيانات CSV مع تلميحات وحلول مشروحة ونتائج متوقعة.
 category: exercices
 label: تمارين · حلقة for
-minutes: 15
+minutes: 20
 order: 9
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-26
 related: [boucles-python, lire-csv-point-virgule-python]
 locale: ar
 translationKey: boucle-for-python
@@ -15,65 +15,85 @@ translationKey: boucle-for-python
 
 ## التمرين الأول — عرض الأسماء
 
-لديك القائمة `["Lina", "Sam", "Noé"]`. اعرض كل اسم في سطر مستقل بالترتيب نفسه. يجب أن تتكون النتيجة من ثلاثة أسطر.
+وصلت أربعة تسجيلات لورشة. اطبع بطاقة مرقمة لكل اسم غير فارغ حسب الترتيب، حتى لو تكرر الاسم. ما رقم بطاقة Jo؟
+
+`[" Ana ", "  ", "Jo", "Ana"]`
 
 <details><summary>تلميح</summary>
 
-اكتب حلقة تبدأ بـ`for prenom in prenoms`. تحتوي الكتلة ذات الإزاحة على تعليمة طباعة.
+استخدم `strip()` قبل أن تقرر زيادة العدّاد.
 
 </details>
 
 <details><summary>اعرض الحل المشروح</summary>
 
 ```python
-prenoms = ["Lina", "Sam", "Noé"]
-
-for prenom in prenoms:
-    print(prenom)
+prenoms = [" Ana ", "  ", "Jo", "Ana"]
+numero = 0
+for brut in prenoms:
+    prenom = brut.strip()
+    if prenom:
+        numero += 1
+        print(numero, prenom)
 ```
 
-يتلقى `prenom` العنصر التالي في كل دورة. تقع `print` داخل الحلقة لتُنفّذ ثلاث مرات.
+```text
+1 Ana
+2 Jo
+3 Ana
+```
+
+رقم Jo هو 2. الحقل الثاني مسافات فقط. إن ظهر الرقم 3 فأنت تعدّ الأسطر. زِد العدد عند إصدار بطاقة فقط. هناك شخصان باسم Ana.
 
 </details>
 
 ## التمرين الثاني — حساب مجموع المبيعات
 
-تحتوي القائمة `ventes = [12, 8, 15, 5]` على أربعة مبالغ صحيحة. احسب مجموعها بحلقة واعرض النتيجة مرة واحدة. يجب أن تحصل على `40`.
+سجّل الصندوق المبيعات الأربع في الصفحة الرئيسية، ثم استردّ زبون مبلغ 8. احسب الرصيد قبل ردّ المبلغ وبعده. ماذا يحدث في يوم بلا عمليات؟
+
+`[12, 8, 15, 5]`
 
 <details><summary>تلميح</summary>
 
-أنشئ `total = 0` قبل الحلقة. أضف البيع الحالي إلى المجموع في كل دورة وضع الطباعة بعد الحلقة.
+اكتب [دالة](/ar/cours/fonctions-python/) تبدأ من الصفر في كل استدعاء. مثّل المبلغ المسترد بعدد سالب واحتفظ بقائمة المبيعات الأصلية.
 
 </details>
 
 <details><summary>اعرض الحل المشروح</summary>
 
 ```python
+def solde(mouvements):
+    total = 0
+    for montant in mouvements:
+        total += montant
+    return total
+
+
 ventes = [12, 8, 15, 5]
-total = 0
-
-for vente in ventes:
-    total += vente
-
-print(total)
-assert total == 40
+print(solde(ventes))
+print(solde(ventes + [-8]))
+assert solde(ventes) == 40
+assert solde(ventes + [-8]) == 32
+assert solde([]) == 0
+assert solde([-8]) == -8
 ```
 
-يتغير المجموع إلى `12` ثم `20` ثم `35` ثم `40`. إذا وضعت `total = 0` داخل الحلقة فسيعود التجميع إلى الصفر كل مرة ولن يحتفظ البرنامج إلا بالبيع الأخير.
+```text
+40
+32
+```
 
-جرّب قائمة فارغة أيضًا. يجب أن يبقى المجموع `0`.
+تتبّع الرصيد `12 → 20 → 35 → 40 → 32`. إذا انتهى عند سالب 8 فتحقّق من موضع تصفير المجموع. إذا ظهر 48 فراجع الإشارة. للقائمة الفارغة ولعملية استرداد واحدة اختباران مستقلان.
 
 </details>
 
 ## التمرين الثالث — عدّ وحدات ملف CSV
 
-يحتوي ملف المبيعات على دفترين وثلاثة أقلام. مرّ على أسطره لحساب العدد الإجمالي للوحدات المباعة. النتيجة المطلوبة `5`.
-
-يستخدم الحل ملفًا في الذاكرة ليعمل مستقلًا. يمكنك أيضًا [تنزيل CSV](/exemples/ventes.csv) واتباع [تطبيق قراءة الملفات](/ar/tutoriels/lire-csv-point-virgule-python/).
+يظهر في الصندوق سطران للمبيعات. هل نجهز قطعتين أم خمسًا؟ فكّ ضغط الملف وضع [ventes.csv](/exemples/ventes.csv) بجوار `exemple-03.py`. احسب عدد القطع من دون السعر.
 
 <details><summary>تلميح</summary>
 
-استخدم `csv.DictReader` مع `delimiter=";"`. حوّل الحقل `quantite` باستخدام `int` قبل إضافته إلى العداد.
+راجع الفاصل في [درس CSV](/ar/tutoriels/lire-csv-point-virgule-python/). حوّل قيمة `quantite` إلى عدد صحيح قبل جمعها.
 
 </details>
 
@@ -81,25 +101,38 @@ assert total == 40
 
 ```python
 import csv
-from io import StringIO
+from pathlib import Path
 
-donnees = "produit;quantite;prix_unitaire\ncarnet;2;4.50\nstylo;3;1.20\n"
-lecteur = csv.DictReader(StringIO(donnees), delimiter=";")
-unites = 0
 
-for ligne in lecteur:
-    unites += int(ligne["quantite"])
+def compter(lignes):
+    unites = 0
+    for ligne in csv.DictReader(lignes, delimiter=";"):
+        unites += int(ligne["quantite"])
+    return unites
 
-print(unites)
-assert unites == 5
+
+test = ["produit;quantite", "A;2", "B;3"]
+assert compter(test) == 5
+assert compter(test + ["C;4"]) == 9
+assert compter(test + ["C;0"]) == 5
+
+chemin = Path(__file__).with_name("ventes.csv")
+with chemin.open(encoding="utf-8-sig", newline="") as fichier:
+    print(compter(fichier))
 ```
 
-يتحول كل سطر إلى قاموس. يحتوي `quantite` على نص، ولذلك نحتاج إلى التحويل. يحسب البرنامج الوحدات المباعة. يوجد سطران من البيانات يمثلان خمس وحدات إجمالًا.
+```text
+5
+```
+
+دفتران وثلاثة أقلام تعني خمس قطع. تستخدم الاختبارات أسطرًا مستقلة. يقرأ الاستدعاء الأخير الملف الفعلي، فيمكنك تعديل نسختك من دون تغيير بيانات الاختبار.
 
 </details>
 
 ## تحقق من فهمك
 
-أضف سطرًا ثالثًا إلى CSV بكمية `4`. يجب أن تصبح النتيجة `9`. غيّر هذه الكمية إلى `0` وتحقق من المجموع مرة أخرى.
+أضف السطر التالي في نهاية ملف CSV واحفظه وأعد التشغيل. يجب أن يظهر 9. استبدل 4 بصفر. يعود العدد إلى 5 رغم وجود ثلاثة أسطر مبيعات.
 
-للتوسع، اكتب [دالة](/ar/cours/fonctions-python/) تستقبل قائمة كميات وتعيد مجموعها. اختبر القائمة الفارغة وقائمة تحتوي على قيمة واحدة.
+`gomme;4;0.80`
+
+إن بقيت النتيجة 5 في المحاولة الأولى فأضف `print(chemin)` بعد تعريف `chemin` للتأكد من مسار الملف. عند ظهور `KeyError` للحقل `quantite`، راجع أسماء الأعمدة والفاصل.
